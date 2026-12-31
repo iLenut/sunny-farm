@@ -337,3 +337,18 @@
 #dialog .campaign-map .campaign-pin{width:5.2%;max-width:49px;min-width:25px;padding:0;line-height:1}
 #dialog .campaign-pin-stars{top:90%}
 .campaign-header>div:first-child{flex:1;min-width:0}
+
+/* Livestock is part of the market cargo, never part of bulk product loading. */
+#dialog.cargo-dialog{width:min(96vw,760px);box-sizing:border-box}
+.cargo-livestock{margin-top:8px;padding:6px;border:1px solid #bc9561;border-radius:9px;background:#d7ac783b}
+.cargo-livestock-label{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:4px;color:#79502b;font:800 13px system-ui}
+.cargo-livestock-label img{width:24px;height:24px;object-fit:contain}
+.cargo-animal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cargo-animal-grid .cargo-tile{background:#f9e2b9;border-color:#a57b46}
+.cargo-animal-grid .cargo-product{height:45px}
+.cargo-animal-grid .cargo-product img{width:42px;height:42px}
+.animal-cargo-price{display:flex;align-items:center;justify-content:center;gap:2px;color:#79502b;font:800 11px system-ui}
+.animal-cargo-price img{width:15px;height:15px;object-fit:contain;transform:none!important}
+#dispatchCargo.confirm-animals{border:2px solid #e8bb64;background:#ffe5a0;border-radius:10px;box-shadow:0 2px 0 #9c6c35}
+.cargo-direction img{transform:rotate(-90deg)}
+@media(max-height:500px){#dialog.cargo-dialog{padding:5px 8px 8px}.cargo-grid{min-height:44px;max-height:28dvh}.cargo-livestock{padding:3px;margin-top:4px}.cargo-livestock-label{margin:0}.cargo-livestock-label img{width:17px;height:17px}.cargo-animal-grid .cargo-product{height:30px}.cargo-animal-grid .cargo-product img{width:28px;height:28px}.cargo-actions{margin-top:4px}}

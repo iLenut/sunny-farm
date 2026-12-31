@@ -90,3 +90,18 @@ footer section{position:relative;z-index:3;align-self:end;margin:8px;max-width:n
 /* Two-sided cargo transfer. Quantities represent pending transfers until dispatch. */
 .cargo-dialog{max-width:900px!important}.transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}.transfer-panel{border:2px solid #ad7940;border-radius:14px;padding:10px;background:#f5dcad;min-width:0}.truck-panel{background:#e2edbc;border-color:#78964a}.transfer-heading{display:flex;align-items:center;gap:8px}.transfer-heading>img{width:72px;height:60px;object-fit:contain}.transfer-heading h2{margin:0;font:800 21px Georgia}.transfer-heading b{font:800 14px system-ui}.transfer-caption{font:12px system-ui;color:#76532f;padding:8px 0}.transfer-list{display:grid;gap:6px;max-height:40dvh;overflow:auto}.transfer-row{display:flex;align-items:center;gap:7px;min-width:0;padding:6px;border-radius:9px;background:#ffffff65;border:1px solid #98774c55}.transfer-item{display:flex;align-items:center;gap:6px;flex:1;min-width:0}.transfer-item>img{width:42px;height:42px;object-fit:contain}.transfer-item b{font-size:14px}.transfer-item small{display:flex;align-items:center;gap:3px;font:10px system-ui;color:#76532f}.transfer-item small img{width:15px;height:15px;object-fit:contain}.transfer-count{font:800 19px system-ui;min-width:22px;text-align:center}.transfer-buttons{display:flex;gap:4px}.transfer-buttons button{margin:0;padding:6px;min-width:30px;font:800 13px system-ui}.transfer-empty{text-align:center;color:#76532f;font:13px system-ui;padding:16px}.transfer-panel .cargo-slots{gap:3px;justify-content:flex-start}.transfer-panel .cargo-slots i{width:15px;height:12px}
 @media(max-width:620px){.transfer-grid{gap:6px}.transfer-panel{padding:5px}.transfer-heading>img{width:38px;height:40px}.transfer-heading h2{font-size:16px}.transfer-row{flex-wrap:wrap;gap:3px;padding:4px}.transfer-item>img{width:28px;height:28px}.transfer-item b{font-size:12px}.transfer-buttons{width:100%;justify-content:flex-end}.transfer-buttons button{min-height:32px}.transfer-list{max-height:37dvh}}
+
+/* Tactile feedback: preserve button identity while held, illuminate matching cargo rows. */
+button{transition:filter .12s,box-shadow .12s,transform .12s;touch-action:manipulation}
+button:not(:disabled):hover{filter:brightness(1.13) saturate(1.05);box-shadow:0 3px 0 #80552b,0 0 0 2px #ffe4a0,0 0 12px #ffe3a54d}
+button:not(:disabled):active{filter:brightness(1.22) saturate(1.12);transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 6px #67401b66,0 0 0 2px #fff3bd!important}
+button:disabled{filter:saturate(.6)}
+.transfer-row{transition:background .15s,border-color .15s;min-height:58px}.transfer-row:hover,.transfer-row:focus-within{background:#fff5d5;border-color:#b88638}.transfer-row:has(button:active){background:#ffe5a0;border-color:#ca902d;box-shadow:0 0 0 2px #f4c864}
+.truck-panel .transfer-row:hover,.truck-panel .transfer-row:focus-within{background:#f0ffce;border-color:#7ca347}
+.transfer-depleted .transfer-item,.transfer-depleted .transfer-count{opacity:.5}
+.transfer-flash{animation:transferFlash .38s ease-out}.transfer-flash .transfer-count{animation:countPop .24s ease-out}
+@keyframes transferFlash{0%{background:#fff2a1;box-shadow:0 0 0 3px #f5cd64}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes countPop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+#dispatchCargo:not(:disabled){box-shadow:0 3px #426a24,0 0 10px #8ebe5266}
+.pin:not(:disabled):active{transform:translate(-50%,-46%) scale(.97)}
+@media(prefers-reduced-motion:reduce){button,.transfer-row{transition:none}.transfer-flash,.transfer-flash .transfer-count{animation:none}}

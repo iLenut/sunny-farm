@@ -27,3 +27,8 @@ if(isFox){if(a.hits>=f.captureHits-1)sprite(c,'upgrades/cage',a.x,a.y+17,99,90);
 for(let d of f.drops){let bob=Math.sin(t*5+d.x)*3,alpha=d.life<5?.6+.4*Math.abs(Math.sin(t*7)):1;c.save();c.globalAlpha=alpha;c.fillStyle='#fff2a355';c.beginPath();c.ellipse(d.x,d.y+8,23,12,0,0,Math.PI*2);c.fill();c.restore();sprite(c,'goods/'+d.k,d.x,d.y+12,48,48,false,alpha,bob)}
 }
 export function drawMargins(c,w,h,scale,x,y){const im=images.get('terrain/farm_ground');if(!im)return;c.save();c.drawImage(im,0,0,w,h);c.fillStyle='#25471c44';c.fillRect(0,0,w,h);c.restore()}
+
+export function drawInteraction(c,hover,pressed,now){
+ const ring=(h,active)=>{if(!h)return;const r=h.r||25,ground=h.kind==='ground';c.save();c.translate(h.x,h.y+(ground?0:8));c.fillStyle=active?'#ffe89a55':'#fff0ae26';c.strokeStyle=active?'#fff5b5':'#ffe6a5bd';c.lineWidth=active?3:2;c.shadowColor='#ffda65';c.shadowBlur=active?15:7;c.beginPath();c.ellipse(0,0,r*(active?1.06:1),r*(ground?.52:.30),0,0,Math.PI*2);c.fill();c.stroke();c.restore()};
+ ring(hover,false);ring(pressed,true);
+}

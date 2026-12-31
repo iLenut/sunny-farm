@@ -1,0 +1,30 @@
+export const goods={egg:['Egg',15],milk:['Milk',35],wool:['Wool',45],cake:['Cake',45],cheese:['Cheese',85],cloth:['Cloth',105],fox:['Fox',90]};
+export const animals={hen:{name:'Hen',cost:65,product:'egg',period:7},cow:{name:'Cow',cost:180,product:'milk',period:10},sheep:{name:'Sheep',cost:230,product:'wool',period:11}};
+export const recipes=[{name:'Bakery',input:'egg',out:'cake',cost:80,period:5},{name:'Dairy',input:'milk',out:'cheese',cost:140,period:7},{name:'Weaver',input:'wool',out:'cloth',cost:160,period:7}];
+export const levels=[
+['First harvest',120,150,['hen','hen'],{egg:8,cash:230},0],
+['Fresh baking',150,190,['hen','hen'],{cake:6,cash:300},1],
+['Milk valley',160,250,['hen','cow'],{milk:6,cake:5,cash:400},2],
+['Country dairy',180,320,['hen','hen','cow'],{cheese:8,cake:6,cash:550},2],
+['Golden fleece',190,350,['hen','cow','sheep'],{wool:8,cheese:6,cash:650},3],
+['Village market',200,400,['hen','hen','cow','sheep'],{cloth:10,cake:8,cash:800},3],
+['Fox season',220,450,['hen','cow','sheep'],{fox:4,cheese:8,cloth:8,cash:950},3],
+['Farm empire',260,550,['hen','hen','cow','sheep'],{cake:14,cheese:12,cloth:12,cash:1600},3]
+].map(([name,time,cash,herd,goals,unlock])=>({name,time,cash,herd,goals,unlock}));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export class Farm{
+constructor(level=0,random=Math.random){this.level=level;this.spec=levels[level];this.random=random;this.cash=this.spec.cash;this.time=this.spec.time;this.water=5;this.refill=0;this.inventory=Object.fromEntries(Object.keys(goods).map(k=>[k,0]));this.made={};this.animals=[];this.grass=[];this.drops=[];this.foxes=[];this.machines=recipes.map(()=>({owned:false,time:0,ready:false}));this.truck=0;this.cargo=0;this.nextFox=level===6?12:32;this.status='play';this.notice='Click pasture to grow grass. Collect products before they disappear.';this.spec.herd.forEach(k=>this.spawn(k));for(let i=0;i<10;i++)this.grass.push({x:this.r(280,850),y:this.r(220,450),hp:3})}
+r(a,b){return a+this.random()*(b-a)}
+spawn(k){this.animals.push({k,x:this.r(320,800),y:this.r(230,440),hunger:80,production:0,angle:this.r(0,6.28),turn:0})}
+get count(){return Object.values(this.inventory).reduce((a,b)=>a+b,0)}
+store(k){if(this.count>=24){this.notice='Warehouse full! Sell goods.';return false}this.inventory[k]++;this.made[k]=(this.made[k]||0)+1;return true}
+buy(k){if(this.status!=='play'||!animals[k]||Object.keys(animals).indexOf(k)>Math.max(0,this.spec.unlock-1)||this.cash<animals[k].cost||this.animals.length>=12)return false;this.cash-=animals[k].cost;this.spawn(k);return true}
+plant(x,y){if(this.status!=='play'||!this.water||this.grass.length>=35||x<240||x>930||y<190||y>500)return false;this.water--;this.grass.push({x,y,hp:3});return true}
+fill(){if(this.status!=='play'||this.refill||this.water===5)return false;if(this.cash<10&&this.water>0)return false;this.cash=Math.max(0,this.cash-10);this.refill=3;return true}
+click(x,y){if(this.status!=='play')return;let f=this.foxes.find(a=>Math.hypot(x-a.x,y-a.y)<35);if(f){f.hits++;if(f.hits>=4&&this.store('fox')){this.foxes.splice(this.foxes.indexOf(f),1);this.notice='Fox captured!'}return}let d=this.drops.find(a=>Math.hypot(x-a.x,y-a.y)<25);if(d){if(this.store(d.k))this.drops.splice(this.drops.indexOf(d),1);return}this.plant(x,y)}
+machine(i){if(this.status!=='play'||i>=this.spec.unlock||!recipes[i])return false;let m=this.machines[i],r=recipes[i];if(!m.owned){if(this.cash<r.cost)return false;this.cash-=r.cost;m.owned=true;return true}if(m.ready){if(!this.store(r.out))return false;m.ready=false;return true}if(m.time||!this.inventory[r.input])return false;this.inventory[r.input]--;m.time=r.period;return true}
+sell(keys=Object.keys(goods)){if(this.status!=='play'||this.truck)return false;let n=0,value=0;for(let k of new Set(keys)){if(!goods[k])continue;let qty=Math.min(this.inventory[k],12-n);this.inventory[k]-=qty;n+=qty;value+=qty*goods[k][1]}if(!n)return false;this.cargo=value;this.truck=7;return true}
+tick(dt){if(this.status!=='play')return;this.time=Math.max(0,this.time-dt);if(this.refill){this.refill=Math.max(0,this.refill-dt);if(!this.refill)this.water=5}if(this.truck){this.truck=Math.max(0,this.truck-dt);if(!this.truck){this.cash+=this.cargo;this.notice='Market delivery: +'+this.cargo+' coins';this.cargo=0}}
+for(let a of this.animals){a.hunger-=dt*1.1;let nearest=null,dist=Infinity;for(let g of this.grass){let d=Math.hypot(g.x-a.x,g.y-a.y);if(g.hp>0&&d<dist){dist=d;nearest=g}}if(nearest&&a.hunger<85){if(dist<17){a.hunger=Math.min(100,a.hunger+dt*35);nearest.hp-=dt*.8}else{a.angle=Math.atan2(nearest.y-a.y,nearest.x-a.x);a.x+=Math.cos(a.angle)*45*dt;a.y+=Math.sin(a.angle)*45*dt}}else{a.turn-=dt;if(a.turn<=0){a.angle=this.r(0,6.28);a.turn=this.r(1,3)}a.x+=Math.cos(a.angle)*16*dt;a.y+=Math.sin(a.angle)*16*dt}a.x=clamp(a.x,250,920);a.y=clamp(a.y,200,490);if(a.hunger>15)a.production+=dt;if(a.production>=animals[a.k].period){a.production-=animals[a.k].period;this.drops.push({k:animals[a.k].product,x:clamp(a.x+this.r(-25,25),250,920),y:clamp(a.y+25,200,500),life:30})}}
+this.animals=this.animals.filter(a=>a.hunger>0);this.grass=this.grass.filter(g=>g.hp>0);for(let d of this.drops)d.life-=dt;this.drops=this.drops.filter(d=>d.life>0);this.nextFox-=dt;if(this.nextFox<=0){this.foxes.push({x:950,y:this.r(210,480),hits:0,life:24});this.nextFox=this.level===6?this.r(13,17):this.r(32,44);this.notice='Fox! Click four times to capture it.'}for(let f of this.foxes){f.life-=dt;if(f.hits>=3)continue;let a=this.animals.reduce((p,a)=>!p||Math.hypot(a.x-f.x,a.y-f.y)<Math.hypot(p.x-f.x,p.y-f.y)?a:p,null);if(a){let d=Math.hypot(a.x-f.x,a.y-f.y);if(d<20){this.animals.splice(this.animals.indexOf(a),1);f.life=0;this.notice='A fox stole an animal!'}else{let v=(f.hits?22:47)*dt/d;f.x+=(a.x-f.x)*v;f.y+=(a.y-f.y)*v}}}this.foxes=this.foxes.filter(f=>f.life>0);for(let m of this.machines)if(m.time){m.time=Math.max(0,m.time-dt);if(!m.time)m.ready=true}if(Object.entries(this.spec.goals).every(([k,v])=>(k==='cash'?this.cash:this.made[k]||0)>=v))this.status='won';else if(!this.time)this.status='lost'}
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Farm} from '../src/model.js';
+test('sales deliver exactly once and use capacity',()=>{const f=new Farm(0,()=>.5);for(let i=0;i<15;i++)f.store('egg');assert.equal(f.sell(),true);assert.equal(f.inventory.egg,3);assert.equal(f.sell(),false);f.tick(7);assert.equal(f.cash,330);f.tick(1);assert.equal(f.cash,330)});
+test('workshop consumes input and produces collectible output',()=>{const f=new Farm(1,()=>.5);f.store('egg');assert.ok(f.machine(0));assert.ok(f.machine(0));assert.equal(f.inventory.egg,0);f.tick(5);assert.ok(f.machine(0));assert.equal(f.inventory.cake,1)});
+test('water and locked animals',()=>{const f=new Farm(0,()=>.5);assert.equal(f.buy('cow'),false);assert.ok(f.plant(500,300));assert.equal(f.water,4);assert.ok(f.fill());f.tick(3);assert.equal(f.water,5)});
+test('warehouse is bounded',()=>{const f=new Farm();for(let i=0;i<24;i++)assert.ok(f.store('egg'));assert.equal(f.store('egg'),false)});
+test('goal completion and timeout',()=>{const f=new Farm();f.made.egg=8;f.cash=230;f.tick(.1);assert.equal(f.status,'won');const g=new Farm();g.time=.1;g.tick(.1);assert.equal(g.status,'lost')});

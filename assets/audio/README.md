@@ -1,11 +1,19 @@
-# Audio asset inbox
+# Sunny Farm individual audio assets
 
-Place extracted packs under these directories, retaining original filenames and license files:
+Download the original files below and place them in `assets/audio/sfx/` using the listed basename and original extension (wav/mp3/ogg). Each source is listed as CC0 on Freesound. Do not upload archives or rename the extension without converting the file.
 
-- `assets/audio/inbox/kenney-interface/` — https://kenney.nl/assets/interface-sounds
-- `assets/audio/inbox/kenney-casino/` — https://kenney.nl/assets/casino-audio
-- `assets/audio/inbox/kenney-impact/` — https://kenney.nl/assets/impact-sounds
-- `assets/audio/inbox/farm-animals/` — https://orangefreesounds.com/farm-animal-sounds-sound-pack/ (attribution required)
-- `assets/audio/inbox/ambience/` — https://bigsoundbank.com/flock-sheep-and-cows-s3220.html
+| Basename | Source |
+|---|---|
+| hen | https://freesound.org/people/Breviceps/sounds/456803/ |
+| cow | https://freesound.org/people/JarredGibb/sounds/233130/ |
+| sheep | https://freesound.org/people/mikewest/sounds/414342/ |
+| run | https://freesound.org/people/taure/sounds/575317/ |
+| water | https://freesound.org/people/qubodup/sounds/210428/ |
+| truck | https://freesound.org/people/Legnalegna55/sounds/530052/ |
+| coin | https://freesound.org/people/Phenala/sounds/478647/ |
+| click | https://freesound.org/people/GameAudio/sounds/220197/ |
+| build | https://freesound.org/people/L.i.Z.e.L.l.E_%2B/sounds/707864/ |
+| eat | https://freesound.org/people/Slowmote/sounds/406338/ |
+| win | https://freesound.org/people/el_boss/sounds/677859/ |
 
-Prefer OGG or MP3 files for web playback. Keep license/attribution documents. Do not upload sound effects ripped from commercial games. After upload, review the actual assets and wire selected clips to collect, click, purchase, sale, build, water, truck, animal and ambience events. No files are included yet.
+These recordings are not yet included or wired. Run and eat transition events are emitted by the simulation once per activity change, not per frame.

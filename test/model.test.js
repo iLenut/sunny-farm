@@ -23,3 +23,6 @@ test('cargo rejects negative and fractional quantities',()=>{let f=new Farm();f.
 test('oversized cargo cannot exceed truck capacity',()=>{let f=new Farm();for(let i=0;i<20;i++)f.store('egg');assert.ok(f.sellCargo({egg:999}));assert.equal(f.inventory.egg,8);assert.equal(f.cargo,180)});
 
 test('hens do not produce in the first five seconds',()=>{const f=new Farm(0,()=>.5);for(let i=0;i<50;i++)f.tick(.1);assert.equal(f.drops.length,0);for(let i=0;i<160;i++)f.tick(.1);assert.ok(f.drops.length<=2)});
+
+test('hungry animals run toward grass then consume it faster',()=>{let f=new Farm(0,()=>.5);f.animals=f.animals.slice(0,1);let a=f.animals[0];a.x=500;a.y=300;a.hunger=55;f.grass=[{x:580,y:300,hp:3}];f.tick(.1);assert.equal(a.activity,'run');assert.ok(a.x>508);for(let i=0;i<15;i++)f.tick(.1);assert.equal(a.activity,'eat');assert.ok(f.grass[0].hp<2);assert.ok(a.hunger>55)});
+test('grass cannot feed an animal beyond the available amount',()=>{let f=new Farm(0,()=>.5);f.animals=f.animals.slice(0,1);let a=f.animals[0];a.x=500;a.y=300;a.hunger=50;f.grass=[{x:500,y:300,hp:.1}];f.tick(.2);assert.equal(f.grass.length,0);assert.ok(a.hunger<53)});

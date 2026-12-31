@@ -1,0 +1,1599 @@
+{
+  "version": 2,
+  "viewport": [
+    1200,
+    720
+  ],
+  "sprites": {
+    "animals/hen": {
+      "path": "assets/animals/hen.webp",
+      "width": 342,
+      "height": 420,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/hen_cream": {
+      "path": "assets/animals/hen_cream.webp",
+      "width": 386,
+      "height": 409,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/cow": {
+      "path": "assets/animals/cow.webp",
+      "width": 512,
+      "height": 473,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/sheep": {
+      "path": "assets/animals/sheep.webp",
+      "width": 465,
+      "height": 458,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/pig": {
+      "path": "assets/animals/pig.webp",
+      "width": 444,
+      "height": 439,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/goat": {
+      "path": "assets/animals/goat.webp",
+      "width": 371,
+      "height": 512,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 1
+    },
+    "animals/fox": {
+      "path": "assets/animals/fox.webp",
+      "width": 480,
+      "height": 235,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "animals/fox_angry": {
+      "path": "assets/animals/fox_angry.webp",
+      "width": 490,
+      "height": 282,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "animals/bear": {
+      "path": "assets/animals/bear.webp",
+      "width": 477,
+      "height": 471,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "animals/bear_charge": {
+      "path": "assets/animals/bear_charge.webp",
+      "width": 512,
+      "height": 334,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "animals/dog": {
+      "path": "assets/animals/dog.webp",
+      "width": 475,
+      "height": 343,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "animals/rooster": {
+      "path": "assets/animals/rooster.webp",
+      "width": 502,
+      "height": 400,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 2
+    },
+    "goods/egg": {
+      "path": "assets/goods/egg.webp",
+      "width": 254,
+      "height": 225,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/eggs_basket": {
+      "path": "assets/goods/eggs_basket.webp",
+      "width": 320,
+      "height": 310,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/milk": {
+      "path": "assets/goods/milk.webp",
+      "width": 189,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/cheese": {
+      "path": "assets/goods/cheese.webp",
+      "width": 317,
+      "height": 245,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/butter": {
+      "path": "assets/goods/butter.webp",
+      "width": 320,
+      "height": 216,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/wool": {
+      "path": "assets/goods/wool.webp",
+      "width": 305,
+      "height": 265,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/yarn": {
+      "path": "assets/goods/yarn.webp",
+      "width": 222,
+      "height": 290,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/cloth": {
+      "path": "assets/goods/cloth.webp",
+      "width": 317,
+      "height": 253,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/flour": {
+      "path": "assets/goods/flour.webp",
+      "width": 289,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/bread": {
+      "path": "assets/goods/bread.webp",
+      "width": 320,
+      "height": 219,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/cake": {
+      "path": "assets/goods/cake.webp",
+      "width": 276,
+      "height": 280,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/pie": {
+      "path": "assets/goods/pie.webp",
+      "width": 262,
+      "height": 242,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/honey": {
+      "path": "assets/goods/honey.webp",
+      "width": 228,
+      "height": 295,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/corn": {
+      "path": "assets/goods/corn.webp",
+      "width": 279,
+      "height": 278,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/crate": {
+      "path": "assets/goods/crate.webp",
+      "width": 281,
+      "height": 281,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "goods/coins": {
+      "path": "assets/goods/coins.webp",
+      "width": 238,
+      "height": 228,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 3
+    },
+    "buildings/farmhouse": {
+      "path": "assets/buildings/farmhouse.webp",
+      "width": 512,
+      "height": 403,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/coop": {
+      "path": "assets/buildings/coop.webp",
+      "width": 357,
+      "height": 313,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/barn": {
+      "path": "assets/buildings/barn.webp",
+      "width": 489,
+      "height": 411,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/bakery": {
+      "path": "assets/buildings/bakery.webp",
+      "width": 444,
+      "height": 330,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/dairy": {
+      "path": "assets/buildings/dairy.webp",
+      "width": 437,
+      "height": 309,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/weaver": {
+      "path": "assets/buildings/weaver.webp",
+      "width": 464,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/well": {
+      "path": "assets/buildings/well.webp",
+      "width": 236,
+      "height": 263,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/warehouse": {
+      "path": "assets/buildings/warehouse.webp",
+      "width": 367,
+      "height": 280,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/market": {
+      "path": "assets/buildings/market.webp",
+      "width": 316,
+      "height": 267,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/truck": {
+      "path": "assets/buildings/truck.webp",
+      "width": 270,
+      "height": 220,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "buildings/cart": {
+      "path": "assets/buildings/cart.webp",
+      "width": 252,
+      "height": 224,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 4
+    },
+    "terrain/grass_1": {
+      "path": "assets/terrain/grass_1.webp",
+      "width": 328,
+      "height": 165,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/grass_2": {
+      "path": "assets/terrain/grass_2.webp",
+      "width": 327,
+      "height": 178,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/grass_3": {
+      "path": "assets/terrain/grass_3.webp",
+      "width": 329,
+      "height": 150,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/grass_worn": {
+      "path": "assets/terrain/grass_worn.webp",
+      "width": 341,
+      "height": 161,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/hay": {
+      "path": "assets/terrain/hay.webp",
+      "width": 310,
+      "height": 211,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/wheat": {
+      "path": "assets/terrain/wheat.webp",
+      "width": 241,
+      "height": 229,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/flowers": {
+      "path": "assets/terrain/flowers.webp",
+      "width": 278,
+      "height": 230,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/bush": {
+      "path": "assets/terrain/bush.webp",
+      "width": 306,
+      "height": 227,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/tree": {
+      "path": "assets/terrain/tree.webp",
+      "width": 302,
+      "height": 329,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/pine": {
+      "path": "assets/terrain/pine.webp",
+      "width": 257,
+      "height": 321,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/fence": {
+      "path": "assets/terrain/fence.webp",
+      "width": 341,
+      "height": 169,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/fence_corner": {
+      "path": "assets/terrain/fence_corner.webp",
+      "width": 287,
+      "height": 189,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/sign": {
+      "path": "assets/terrain/sign.webp",
+      "width": 192,
+      "height": 268,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/rocks": {
+      "path": "assets/terrain/rocks.webp",
+      "width": 276,
+      "height": 189,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/trough": {
+      "path": "assets/terrain/trough.webp",
+      "width": 338,
+      "height": 225,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/path": {
+      "path": "assets/terrain/path.webp",
+      "width": 333,
+      "height": 184,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/garden": {
+      "path": "assets/terrain/garden.webp",
+      "width": 384,
+      "height": 197,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/stump": {
+      "path": "assets/terrain/stump.webp",
+      "width": 328,
+      "height": 194,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/barrel": {
+      "path": "assets/terrain/barrel.webp",
+      "width": 198,
+      "height": 222,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "terrain/vegetable_crate": {
+      "path": "assets/terrain/vegetable_crate.webp",
+      "width": 376,
+      "height": 267,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 5
+    },
+    "ui/objectives_reference": {
+      "path": "assets/ui/objectives_reference.webp",
+      "width": 594,
+      "height": 405,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/coins_reference": {
+      "path": "assets/ui/coins_reference.webp",
+      "width": 393,
+      "height": 164,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/timer_reference": {
+      "path": "assets/ui/timer_reference.webp",
+      "width": 391,
+      "height": 182,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/pause": {
+      "path": "assets/ui/pause.webp",
+      "width": 174,
+      "height": 179,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/fullscreen": {
+      "path": "assets/ui/fullscreen.webp",
+      "width": 177,
+      "height": 179,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/play": {
+      "path": "assets/ui/play.webp",
+      "width": 402,
+      "height": 173,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/build": {
+      "path": "assets/ui/build.webp",
+      "width": 505,
+      "height": 171,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/sell": {
+      "path": "assets/ui/sell.webp",
+      "width": 491,
+      "height": 170,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/upgrade": {
+      "path": "assets/ui/upgrade.webp",
+      "width": 208,
+      "height": 203,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/medal": {
+      "path": "assets/ui/medal.webp",
+      "width": 276,
+      "height": 247,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/level_reference": {
+      "path": "assets/ui/level_reference.webp",
+      "width": 326,
+      "height": 261,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/alert": {
+      "path": "assets/ui/alert.webp",
+      "width": 195,
+      "height": 183,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/speech": {
+      "path": "assets/ui/speech.webp",
+      "width": 262,
+      "height": 186,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/check": {
+      "path": "assets/ui/check.webp",
+      "width": 201,
+      "height": 193,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/progress_reference": {
+      "path": "assets/ui/progress_reference.webp",
+      "width": 617,
+      "height": 148,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/water": {
+      "path": "assets/ui/water.webp",
+      "width": 198,
+      "height": 235,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/market": {
+      "path": "assets/ui/market.webp",
+      "width": 309,
+      "height": 246,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "ui/selection": {
+      "path": "assets/ui/selection.webp",
+      "width": 251,
+      "height": 226,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": 6
+    },
+    "terrain/farm_ground": {
+      "path": "assets/terrain/farm_ground.webp",
+      "width": 1440,
+      "height": 864,
+      "anchor": [
+        0,
+        0
+      ],
+      "sourceSheet": "composed"
+    },
+    "campaign/world_map": {
+      "path": "assets/campaign/world_map.webp",
+      "width": 504,
+      "height": 211,
+      "anchor": [
+        0,
+        0
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/coop_1": {
+      "path": "assets/upgrades/coop_1.webp",
+      "width": 103,
+      "height": 73,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/coop_2": {
+      "path": "assets/upgrades/coop_2.webp",
+      "width": 104,
+      "height": 79,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/coop_3": {
+      "path": "assets/upgrades/coop_3.webp",
+      "width": 120,
+      "height": 88,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/barn_1": {
+      "path": "assets/upgrades/barn_1.webp",
+      "width": 109,
+      "height": 83,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/barn_2": {
+      "path": "assets/upgrades/barn_2.webp",
+      "width": 116,
+      "height": 100,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/barn_3": {
+      "path": "assets/upgrades/barn_3.webp",
+      "width": 130,
+      "height": 107,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/sheep_pen_1": {
+      "path": "assets/upgrades/sheep_pen_1.webp",
+      "width": 104,
+      "height": 85,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/sheep_pen_2": {
+      "path": "assets/upgrades/sheep_pen_2.webp",
+      "width": 106,
+      "height": 101,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/sheep_pen_3": {
+      "path": "assets/upgrades/sheep_pen_3.webp",
+      "width": 132,
+      "height": 110,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/bakery_1": {
+      "path": "assets/upgrades/bakery_1.webp",
+      "width": 104,
+      "height": 94,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/bakery_2": {
+      "path": "assets/upgrades/bakery_2.webp",
+      "width": 109,
+      "height": 98,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/bakery_3": {
+      "path": "assets/upgrades/bakery_3.webp",
+      "width": 120,
+      "height": 104,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/dairy_1": {
+      "path": "assets/upgrades/dairy_1.webp",
+      "width": 107,
+      "height": 98,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/dairy_2": {
+      "path": "assets/upgrades/dairy_2.webp",
+      "width": 106,
+      "height": 95,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/dairy_3": {
+      "path": "assets/upgrades/dairy_3.webp",
+      "width": 112,
+      "height": 99,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/weaver_1": {
+      "path": "assets/upgrades/weaver_1.webp",
+      "width": 104,
+      "height": 90,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/weaver_2": {
+      "path": "assets/upgrades/weaver_2.webp",
+      "width": 105,
+      "height": 104,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/weaver_3": {
+      "path": "assets/upgrades/weaver_3.webp",
+      "width": 126,
+      "height": 94,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/truck_1": {
+      "path": "assets/upgrades/truck_1.webp",
+      "width": 117,
+      "height": 70,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/truck_2": {
+      "path": "assets/upgrades/truck_2.webp",
+      "width": 144,
+      "height": 89,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/incubator": {
+      "path": "assets/upgrades/incubator.webp",
+      "width": 83,
+      "height": 94,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/well": {
+      "path": "assets/upgrades/well.webp",
+      "width": 117,
+      "height": 133,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/water_tower": {
+      "path": "assets/upgrades/water_tower.webp",
+      "width": 67,
+      "height": 108,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/cage": {
+      "path": "assets/upgrades/cage.webp",
+      "width": 91,
+      "height": 97,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/helicopter": {
+      "path": "assets/upgrades/helicopter.webp",
+      "width": 142,
+      "height": 94,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/cart": {
+      "path": "assets/upgrades/cart.webp",
+      "width": 90,
+      "height": 63,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "upgrades/windmill": {
+      "path": "assets/upgrades/windmill.webp",
+      "width": 107,
+      "height": 140,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/hen_00": {
+      "path": "assets/animation_reference/hen_00.webp",
+      "width": 45,
+      "height": 48,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/hen_01": {
+      "path": "assets/animation_reference/hen_01.webp",
+      "width": 42,
+      "height": 44,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/hen_02": {
+      "path": "assets/animation_reference/hen_02.webp",
+      "width": 44,
+      "height": 48,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/hen_03": {
+      "path": "assets/animation_reference/hen_03.webp",
+      "width": 41,
+      "height": 46,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/hen_04": {
+      "path": "assets/animation_reference/hen_04.webp",
+      "width": 44,
+      "height": 46,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/cow_00": {
+      "path": "assets/animation_reference/cow_00.webp",
+      "width": 68,
+      "height": 49,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/cow_01": {
+      "path": "assets/animation_reference/cow_01.webp",
+      "width": 54,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/cow_02": {
+      "path": "assets/animation_reference/cow_02.webp",
+      "width": 51,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/cow_03": {
+      "path": "assets/animation_reference/cow_03.webp",
+      "width": 47,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/cow_04": {
+      "path": "assets/animation_reference/cow_04.webp",
+      "width": 45,
+      "height": 45,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/sheep_00": {
+      "path": "assets/animation_reference/sheep_00.webp",
+      "width": 54,
+      "height": 46,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/sheep_01": {
+      "path": "assets/animation_reference/sheep_01.webp",
+      "width": 52,
+      "height": 48,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/sheep_02": {
+      "path": "assets/animation_reference/sheep_02.webp",
+      "width": 48,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/sheep_03": {
+      "path": "assets/animation_reference/sheep_03.webp",
+      "width": 47,
+      "height": 46,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/sheep_04": {
+      "path": "assets/animation_reference/sheep_04.webp",
+      "width": 46,
+      "height": 44,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/pig_00": {
+      "path": "assets/animation_reference/pig_00.webp",
+      "width": 59,
+      "height": 41,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/pig_01": {
+      "path": "assets/animation_reference/pig_01.webp",
+      "width": 54,
+      "height": 41,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/pig_02": {
+      "path": "assets/animation_reference/pig_02.webp",
+      "width": 48,
+      "height": 41,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/pig_03": {
+      "path": "assets/animation_reference/pig_03.webp",
+      "width": 49,
+      "height": 41,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/pig_04": {
+      "path": "assets/animation_reference/pig_04.webp",
+      "width": 57,
+      "height": 41,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/fox_00": {
+      "path": "assets/animation_reference/fox_00.webp",
+      "width": 100,
+      "height": 61,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/fox_01": {
+      "path": "assets/animation_reference/fox_01.webp",
+      "width": 66,
+      "height": 57,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/fox_02": {
+      "path": "assets/animation_reference/fox_02.webp",
+      "width": 60,
+      "height": 56,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "animation_reference/fox_03": {
+      "path": "assets/animation_reference/fox_03.webp",
+      "width": 60,
+      "height": 50,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/duck": {
+      "path": "assets/extras/duck.webp",
+      "width": 71,
+      "height": 69,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/turkey": {
+      "path": "assets/extras/turkey.webp",
+      "width": 92,
+      "height": 77,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/rabbit": {
+      "path": "assets/extras/rabbit.webp",
+      "width": 65,
+      "height": 72,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/raccoon": {
+      "path": "assets/extras/raccoon.webp",
+      "width": 87,
+      "height": 67,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/feather": {
+      "path": "assets/extras/feather.webp",
+      "width": 64,
+      "height": 58,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/meat": {
+      "path": "assets/extras/meat.webp",
+      "width": 69,
+      "height": 54,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/carrots": {
+      "path": "assets/extras/carrots.webp",
+      "width": 79,
+      "height": 56,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "extras/apples": {
+      "path": "assets/extras/apples.webp",
+      "width": 71,
+      "height": 55,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_play": {
+      "path": "assets/campaign/ui_play.webp",
+      "width": 148,
+      "height": 60,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_shop": {
+      "path": "assets/campaign/ui_shop.webp",
+      "width": 141,
+      "height": 56,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_upgrades": {
+      "path": "assets/campaign/ui_upgrades.webp",
+      "width": 149,
+      "height": 58,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_map": {
+      "path": "assets/campaign/ui_map.webp",
+      "width": 119,
+      "height": 56,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_music": {
+      "path": "assets/campaign/ui_music.webp",
+      "width": 49,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_sound": {
+      "path": "assets/campaign/ui_sound.webp",
+      "width": 49,
+      "height": 47,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_fullscreen": {
+      "path": "assets/campaign/ui_fullscreen.webp",
+      "width": 49,
+      "height": 48,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_pause": {
+      "path": "assets/campaign/ui_pause.webp",
+      "width": 54,
+      "height": 52,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_resume": {
+      "path": "assets/campaign/ui_resume.webp",
+      "width": 53,
+      "height": 53,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_close": {
+      "path": "assets/campaign/ui_close.webp",
+      "width": 52,
+      "height": 52,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_star": {
+      "path": "assets/campaign/ui_star.webp",
+      "width": 50,
+      "height": 49,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_lock": {
+      "path": "assets/campaign/ui_lock.webp",
+      "width": 41,
+      "height": 43,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_check": {
+      "path": "assets/campaign/ui_check.webp",
+      "width": 43,
+      "height": 38,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_arrow": {
+      "path": "assets/campaign/ui_arrow.webp",
+      "width": 52,
+      "height": 53,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_spark": {
+      "path": "assets/campaign/ui_spark.webp",
+      "width": 67,
+      "height": 61,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_dust": {
+      "path": "assets/campaign/ui_dust.webp",
+      "width": 65,
+      "height": 49,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "campaign/ui_coin": {
+      "path": "assets/campaign/ui_coin.webp",
+      "width": 53,
+      "height": 50,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "terrain/soil_1": {
+      "path": "assets/terrain/soil_1.webp",
+      "width": 75,
+      "height": 63,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "terrain/soil_2": {
+      "path": "assets/terrain/soil_2.webp",
+      "width": 74,
+      "height": 61,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "terrain/soil_3": {
+      "path": "assets/terrain/soil_3.webp",
+      "width": 75,
+      "height": 62,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    },
+    "terrain/soil_4": {
+      "path": "assets/terrain/soil_4.webp",
+      "width": 74,
+      "height": 61,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "sourceSheet": "expansion"
+    }
+  }
+}

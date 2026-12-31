@@ -229,3 +229,27 @@
 #dialog .mission-actions button:hover{filter:brightness(1.09);outline:2px solid #fff2bd;outline-offset:3px}
 #dialog .mission-actions button:active{transform:translateY(2px)}
 #tooltip .tip-direction{transform:rotate(-90deg);flex:0 0 23px}
+
+/* Illustrated pause menu, matching the victory screen. */
+#dialog.pause-dialog{width:min(92vw,440px);padding:0;overflow:auto;background:radial-gradient(ellipse at 50% 12%,#fff4cf,#ebc88e 60%,#d4a36a);border:5px solid #98622e;box-shadow:0 0 0 2px #f4d48a,inset 0 0 0 3px #ffe4a3,0 20px 70px #17170ecc}
+.pause-screen{padding:18px 22px 24px;text-align:center;color:#68411f}
+.pause-ribbon{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 10px;background:linear-gradient(#b47d41,#81502a);border:2px solid #f6d58a;border-radius:12px 12px 20px 20px;box-shadow:0 4px 0 #69401f}
+#dialog .pause-ribbon h1{margin:0;color:#fff4ce;font:900 clamp(25px,6vw,35px)/1.15 Georgia,serif;text-shadow:0 2px #69401f}
+.pause-bars{display:block;width:25px;height:29px;border-left:8px solid #ffebac;border-right:8px solid #ffebac;box-sizing:border-box;filter:drop-shadow(0 2px #68411f)}
+.pause-level{display:flex;justify-content:center;align-items:center;gap:7px;margin:17px auto 13px;font:800 19px system-ui}
+.pause-level img{width:28px;height:28px;object-fit:contain}
+.pause-level-divider{height:24px;width:1px;background:#a77b4577;margin:0 7px}
+#dialog .pause-resume{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;margin:0 0 16px;padding:14px 12px;border:2px solid #f7e3a1;border-radius:14px;background:linear-gradient(#b6df74,#62973b 70%,#51822e);box-shadow:0 5px 0 #42682c,inset 0 1px 2px #e4f6b9;color:#fffbe2;font:900 clamp(22px,5vw,29px) Georgia,serif;text-shadow:0 2px #43662d}
+.pause-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#dialog .pause-grid button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;box-sizing:border-box;width:100%;min-width:0;min-height:84px;margin:0;padding:8px 4px;border:2px solid #f7dca1;border-radius:12px;background:linear-gradient(#fff0c3,#dfb77a);box-shadow:0 3px 0 #9c6c35;color:#76502b;font:800 15px Georgia,serif}
+.pause-grid button img,.pause-grid button svg{display:block;width:42px;height:42px;object-fit:contain}
+.pause-grid button svg{color:#95602c}
+#dialog .pause-grid button:hover,#dialog .pause-resume:hover{outline:2px solid #fff6cf;outline-offset:2px;filter:brightness(1.05)}
+#dialog .pause-grid button:active,#dialog .pause-resume:active{transform:translateY(2px);box-shadow:0 1px 0 #80552b}
+.pause-switch{position:absolute;top:7px;right:7px;width:24px;height:13px;border-radius:12px;background:#a28b70;border:1px solid #8b6a45}
+.pause-switch:after{content:'';position:absolute;top:1px;left:1px;width:9px;height:9px;border-radius:50%;background:#fff4d5;box-shadow:0 1px 2px #62472d}
+#soundToggle[data-audio-state="on"] .pause-switch{background:#75a944;border-color:#528330}
+#soundToggle[data-audio-state="on"] .pause-switch:after{left:12px}
+#soundToggle[data-audio-state="off"] img{filter:grayscale(1);opacity:.5}
+#soundToggle[data-audio-state="locked"] img,#soundToggle[data-audio-state="unavailable"] img{opacity:.65}
+@media(max-height:460px){.pause-screen{padding:9px 16px 13px}.pause-ribbon{padding:7px}.pause-level{margin:8px auto}.pause-grid{gap:7px}#dialog .pause-resume{padding:8px;margin-bottom:10px}#dialog .pause-grid button{min-height:55px;flex-direction:row}.pause-grid button img,.pause-grid button svg{width:30px;height:30px}}

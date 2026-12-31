@@ -36,6 +36,8 @@ function panel(id,html){let el=$(id);if(el.dataset.html!==html){if(el.querySelec
 function sendCargo(){if(!selected.size){farm.notice='Select goods in the warehouse first.';return false}if(farm.sellCargo(Object.fromEntries(selected))){selected.clear();return true}return false}
 function changeCargo(k,delta){selected=new Map(Object.entries(adjustCargo(farm.inventory,Object.fromEntries(selected),farm.truckCapacity,goods,k,delta)))}
 function closeCargo(){selected.clear();paused=false;last=performance.now();$('overlay').hidden=true;$('dialog').classList.remove('cargo-dialog');render()}
+// Only dismiss the cargo dialog when clicking its backdrop, never its contents.
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay')&&!$('overlay').hidden&&$('dialog').classList.contains('cargo-dialog')){e.stopPropagation();closeCargo()}});
 function openCargo(){if(!farm||paused||farm.truck||farm.status!=='play')return;transferFlash=null;selected.clear();paused=true;pointer=null;effects.unlock();cargoScreen()}
 let transferFlash=null;
 function cargoScreen(){

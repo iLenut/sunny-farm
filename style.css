@@ -70,3 +70,5 @@ footer section{position:relative;z-index:3;align-self:end;margin:8px;max-width:n
 #overlay{grid-column:1/-1;grid-row:1/-1}
 }
 @media(max-width:700px){#sound{font-size:10px;min-width:38px;padding:5px}#goals span{padding-bottom:6px}.goal-meter{left:23px}#stock{min-width:90px}}
+
+.work-unit{display:flex;flex-direction:column;gap:4px;min-width:0}.work-unit>button{width:100%}.work-unit .mini{font-size:11px;padding:5px;background:linear-gradient(#c6e98b,#83b84d);color:#365521}.logistics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.logistics button{font-size:10px!important;display:block!important;text-align:center!important}.logistics button img{margin:auto!important;width:40px!important;height:32px!important}@media(min-width:1050px) and (min-height:540px){#work{max-height:100%;overflow:auto;align-self:center}#work .work-unit>button{min-height:40px}#work .mini{min-height:24px!important}#work .logistics button{min-height:55px}}

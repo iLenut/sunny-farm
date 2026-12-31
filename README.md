@@ -24,3 +24,6 @@ Earn up to three stars per level. Replaying a level awards only the improvement 
 
 ## Controls
 Click or drag over products to collect them. Click bare pasture to plant grass, the well to refill, and workshops to build or process goods. Sound is synthesized locally and can be toggled in the HUD. Desktop layout uses side controls; compact screens retain a bottom tray.
+
+## Advanced production (levels 4–8)
+Upgrade owned workshops with mission coins, then switch between basic and advanced recipes when idle. Bakery: cake + flour → pie. Dairy: cheese → butter. Weaver: cloth → yarn. Helicopter delivers four flour for 35 coins; incubator hatches a hen from one egg and 20 coins. Existing campaign medals remain valid.

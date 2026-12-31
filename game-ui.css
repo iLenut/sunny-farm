@@ -219,3 +219,13 @@
 @keyframes result-rays{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-height:520px){.result-screen{padding:9px 16px 13px}.result-ribbon{padding:7px;font-size:23px}.result-level{width:25px;height:25px;font-size:14px}.result-stars{min-height:75px}.result-star{width:53px;height:53px}.result-star:nth-child(2){width:72px;height:72px}.result-goals{margin:5px 0 9px}.result-goal>img{width:26px;height:26px}.result-stats>div{min-height:35px}.result-award{margin-bottom:5px}.result-stats{margin-bottom:5px}}
 @media(prefers-reduced-motion:reduce){.result-confetti{display:none}.result-star.earned img,.result-new,.result-win .result-stars:before{animation:none}}
+
+/* Equal circular mission actions, with a language-independent play symbol. */
+#dialog .mission-actions{gap:24px;align-items:center}
+#dialog .mission-actions button{display:grid;place-items:center;box-sizing:border-box;width:64px;height:64px;min-width:64px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none}
+#dialog .mission-actions button img{display:block;width:64px;height:64px;object-fit:contain}
+#dialog .mission-actions #begin{background:radial-gradient(ellipse at 42% 23%,#c9ef81 0%,#8bc646 38%,#518e26 72%,#366b1b 100%);border:3px solid #e6ca82;box-shadow:0 0 0 2px #79552f,inset 0 0 0 2px #e2ee9c,0 3px 0 #80562d}
+.mission-play-symbol{display:block;width:0;height:0;margin-left:5px;border-top:15px solid transparent;border-bottom:15px solid transparent;border-left:23px solid #fff9d8;filter:drop-shadow(0 2px 1px #345d24)}
+#dialog .mission-actions button:hover{filter:brightness(1.09);outline:2px solid #fff2bd;outline-offset:3px}
+#dialog .mission-actions button:active{transform:translateY(2px)}
+#tooltip .tip-direction{transform:rotate(-90deg);flex:0 0 23px}

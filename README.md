@@ -32,4 +32,4 @@ Upgrade owned workshops with mission coins, then switch between basic and advanc
 Missions open with a briefing. First-time players have an untimed practical introduction to planting, collecting and selling. Default speed is 0.65×; toggle 1× or 0.4× in the HUD. Guide pauses the simulation. Hover or keyboard-focus controls for contextual recipes, prices and requirements.
 
 ## Market loading
-Click the truck (or press S) to pause the farm and open the cargo manifest. Select precise quantities, inspect ingredient labels and expected proceeds, then dispatch. Existing warehouse quantity shortcuts remain available.
+Click the truck (or press S) to pause the farm and open the cargo manifest. Select precise quantities, inspect ingredient labels and expected proceeds, then dispatch. Click a warehouse product or the Sell button to open the same paused manifest. Selection starts empty; Cancel or Escape discards it without selling. Only Send truck removes goods and resumes the simulation.

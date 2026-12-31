@@ -33,3 +33,5 @@ Missions open with a briefing. First-time players have an untimed practical intr
 
 ## Market loading
 Click the truck (or press S) to pause the farm and open the cargo manifest. Select precise quantities, inspect ingredient labels and expected proceeds, then dispatch. Click a warehouse product or the Sell button to open the same paused manifest. Selection starts empty; Cancel or Escape discards it without selling. Only Send truck removes goods and resumes the simulation.
+
+The market has separate Warehouse and Truck panels. All loads as many units of one product as fit; All on the truck returns that product to the warehouse. Counts are previews until dispatch; cancelling preserves the inventory.

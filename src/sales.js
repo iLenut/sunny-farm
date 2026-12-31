@@ -5,3 +5,8 @@ export function adjustCargo(inventory,requested,capacity,goods,key,delta){
  const next=Math.max(0,Math.min(inventory[key]||0,old+delta,old+capacity-plan.count));
  const result={...plan.items};if(next)result[key]=next;else delete result[key];return result;
 }
+
+export function cargoView(inventory,requested,capacity,goods){
+ const plan=cargoPlan(inventory,requested,capacity,goods);
+ return {...plan,remaining:Object.fromEntries(Object.keys(goods).map(k=>[k,(inventory[k]||0)-(plan.items[k]||0)]))};
+}

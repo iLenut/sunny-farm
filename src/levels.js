@@ -1,0 +1,29 @@
+const original=[
+ {name:'First harvest',time:125,cash:150,herd:['hen','hen'],goals:{egg:8,cash:230},unlock:0,animals:['hen'],intro:'grass'},
+ {name:'Fresh baking',time:115,cash:190,herd:['hen','hen'],goals:{cake:6,cash:300},unlock:1,animals:['hen'],intro:'bakery'},
+ {name:'Milk valley',time:185,cash:300,herd:['hen','cow'],goals:{milk:6,cheese:4,cash:400},unlock:2,animals:['hen','cow'],intro:'cow'},
+ {name:'Country dairy',time:245,cash:320,herd:['hen','hen','cow'],goals:{cheese:8,cake:6,cash:550},unlock:2,animals:['hen','cow'],hatch:true,intro:'incubator'},
+ {name:'Golden fleece',time:280,cash:390,herd:['hen','cow','sheep'],goals:{wool:8,cloth:5,cheese:4,cash:650},unlock:3,animals:['hen','cow','sheep'],hatch:true,intro:'sheep'},
+ {name:'Village market',time:300,cash:430,herd:['hen','hen','cow','sheep'],goals:{cloth:8,pie:3,cash:800},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0],intro:'pie'},
+ {name:'Fox season',time:310,cash:500,herd:['hen','cow','sheep'],goals:{fox:6,butter:6,cloth:9,cash:1200},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0,1],fox:[24,38,48],intro:'fox'},
+ {name:'Farm empire',time:380,cash:600,herd:['hen','hen','cow','sheep'],goals:{pie:10,butter:9,yarn:10,cash:2500},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0,1,2],fox:[30,32,45],intro:'yarn'}
+];
+
+const mixed={unlock:3,animals:['hen','cow','sheep'],hatch:true};
+const advanced={...mixed,flour:true,advanced:[0,1,2]};
+const valley=[
+ {...mixed,name:'Morning market',time:230,cash:420,herd:['hen','hen','cow'],goals:{egg:10,cheese:5,cash:650},intro:'cow'},
+ {...mixed,name:'Wool and wheels',time:285,cash:450,herd:['hen','cow','sheep','sheep'],goals:{wool:12,cloth:8,cash:850},intro:'sheep'},
+ {...mixed,name:'Butter business',time:300,cash:550,herd:['hen','cow','cow','sheep'],advanced:[1],goals:{butter:9,cake:5,cash:1050},intro:'butter'},
+ {...advanced,name:'Village bakery',time:340,cash:600,herd:['hen','hen','hen','cow'],goals:{cake:8,pie:8,cash:1150},intro:'pie'},
+ {...mixed,name:'Forest watch',time:310,cash:520,herd:['hen','cow','sheep'],fox:[25,30,40],goals:{fox:7,cheese:6,cash:1000},intro:'fox'},
+ {...advanced,name:'Fine textiles',time:350,cash:650,herd:['hen','cow','sheep','sheep'],goals:{cloth:7,yarn:10,cash:1500},intro:'yarn'},
+ {...advanced,name:'Market rush',time:400,cash:750,herd:['hen','hen','cow','cow','sheep'],goals:{pie:8,butter:8,cloth:7,cash:2100},intro:'pie'},
+ {...advanced,name:'Valley festival',time:490,cash:950,herd:['hen','hen','cow','cow','sheep','sheep'],fox:[35,40,52],goals:{pie:12,butter:12,yarn:12,fox:5,cash:3000},intro:'yarn'}
+];
+export const levels=[...original,...valley].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
+export const chapters=[
+ {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',start:0,end:8},
+ {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',start:8,end:16}
+];
+export const chapterFor=i=>Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));

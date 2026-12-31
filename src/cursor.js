@@ -25,3 +25,10 @@ export function drawGameCursor(c,p,waterAvailable=true){
  }
  c.restore();
 }
+
+// Native CSS cursors are composited by the browser, not the game frame loop.
+const cursorImage=(body,x,y)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">'+body+'</svg>')+'") '+x+' '+y+', auto';
+const pointerCursor=cursorImage('<path d="M3 2L6 27L13 19L19 29L24 26L18 16L29 15Z" fill="#ffe2a0" stroke="#674224" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 5L8 22L13 16" fill="none" stroke="#fff3c8" stroke-width="1.2"/>',3,2);
+const dropletCursor=color=>cursorImage('<path d="M16 29C12 23 5 17 5 11A11 10 0 0 1 27 11C27 17 20 23 16 29Z" fill="'+color+'" stroke="#59452d" stroke-width="2.5"/><ellipse cx="11" cy="10" rx="2.5" ry="4" fill="#e7ffff"/>',16,29);
+const wetCursor=dropletCursor('#74d4f0'),dryCursor=dropletCursor('#b8b2a1');
+export function nativeGameCursor(target,waterAvailable=true){return !target?'default':target.kind==='ground'?(waterAvailable?wetCursor:dryCursor):pointerCursor}

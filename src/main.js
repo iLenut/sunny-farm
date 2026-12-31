@@ -13,7 +13,7 @@ function shop(){paused=true;const available=unlockedLevel(save);
 const introArt=[['terrain/grass_1','ui/water','goods/egg'],['buildings/bakery','goods/egg','goods/cake'],['animals/cow','goods/milk','goods/cheese'],['upgrades/incubator','goods/egg','animals/hen'],['animals/sheep','goods/wool','goods/cloth'],['upgrades/bakery_2','goods/cake','goods/flour','goods/pie'],['animals/fox','upgrades/cage','goods/butter'],['upgrades/weaver_2','goods/wool','goods/yarn']];
 function start(i){paused=true;step=-1;const l=levels[i],d=descriptions[i],targets=medalTargets(l);
  const goals=Object.entries(l.goals).map(([k,n])=>'<div>'+icon(k==='cash'?'goods/coins':k==='fox'?'animals/fox':'goods/'+k)+'<b>'+n+'</b></div>').join('');
- show('<div class="mission-emblem">'+icon('campaign/ui_star')+'<b>'+(i+1)+'</b></div><div class="mission-intro">'+introArt[i].map(k=>icon(k)).join('')+'</div><div class="brief-goals">'+goals+'</div><div class="mission-medals"><span>'+icon('campaign/ui_star').repeat(3)+formatTime(targets.gold)+'</span><span>'+icon('campaign/ui_star').repeat(2)+formatTime(targets.silver)+'</span><span>'+icon('campaign/ui_star')+'∞</span></div><div class="mission-actions"><button id="back" aria-label="Back to campaign">'+icon('campaign/ui_close')+'</button><button id="begin" aria-label="Start mission">'+icon('campaign/ui_play')+'</button></div>');
+ show('<div class="mission-emblem">'+icon('campaign/ui_star')+'<b>'+(i+1)+'</b></div><div class="mission-intro">'+introArt[i].map(k=>icon(k)).join('')+'</div><div class="brief-goals">'+goals+'</div><div class="mission-medals"><span>'+icon('campaign/ui_star').repeat(3)+formatTime(targets.gold)+'</span><span>'+icon('campaign/ui_star').repeat(2)+formatTime(targets.silver)+'</span><span>'+icon('campaign/ui_star')+'∞</span></div><div class="mission-actions"><button id="back" aria-label="Back to campaign">'+icon('campaign/ui_close')+'</button><button id="begin" aria-label="Start mission">'+'<span class="mission-play-symbol" aria-hidden="true"></span>'+'</button></div>');
  $('begin').onclick=()=>begin(i,i===0&&!save.best[0]);$('back').onclick=menu
 }
 function begin(i,training){effects.unlock();effects.setScene('play');effects.resetFarm();last=performance.now();farm=new Farm(i,Math.random,save.owned);farm.training=training;step=training?0:-1;selected.clear();paused=false;$('overlay').hidden=true;render()}
@@ -48,7 +48,7 @@ canvas.addEventListener('pointerleave',()=>{hoverPoint=null;canvas.style.cursor=
 const TIP_DELAY=650;let tipTimer=null,tipKind=null,tipWorld=false;
 function hideTip(){clearTimeout(tipTimer);tipTimer=null;$('tooltip').hidden=true;tipTarget=null;tipKind=null;tipPoint=null}
 const item=(k,n)=>'<span class="tip-item">'+icon(k)+(n===undefined?'':'<strong>'+n+'</strong>')+'</span>';
-const arrow=()=>icon('campaign/ui_arrow','tip-arrow');
+const arrow=()=>icon('campaign/ui_arrow','tip-arrow tip-direction');
 const good=k=>k==='fox'?'animals/fox':'goods/'+k;
 const row=(...parts)=>'<div class="tip-row">'+parts.join('')+'</div>';
 const recipeIcons=r=>row(item(good(r.input),1),r.extra?'<span>+</span>'+item(good(r.extra),1):'',arrow(),item(good(r.out),1));

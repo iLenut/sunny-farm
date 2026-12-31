@@ -38,3 +38,6 @@ The market has separate Warehouse and Truck panels. All loads as many units of o
 
 ## Timing and difficulty
 The mission timer counts up. Gold and silver have visible target times; bronze is awarded for completion regardless of duration. Practice and paused menus do not count. Animal production is slower and staggered; well-fed animals are required to produce. Medal targets use simulation time (not wall-clock time when speed is changed).
+
+## Rendering polish
+Interactive objects use cached alpha-mask outlines on hover and press. The original terrain stays centered within a matte frame; side areas do not reuse stretched terrain. Animals can be inspected without accidentally planting grass.

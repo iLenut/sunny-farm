@@ -3,16 +3,7 @@ export const goods={egg:['Egg',15],milk:['Milk',35],wool:['Wool',45],cake:['Cake
 export const animals={hen:{name:'Hen',cost:65,product:'egg',period:18},cow:{name:'Cow',cost:180,product:'milk',period:24},sheep:{name:'Sheep',cost:230,product:'wool',period:28}};
 export const recipes=[{name:'Bakery',input:'egg',out:'cake',cost:80,period:5},{name:'Dairy',input:'milk',out:'cheese',cost:140,period:7},{name:'Weaver',input:'wool',out:'cloth',cost:160,period:7}];
 export const advancedRecipes=[{input:'cake',extra:'flour',out:'pie',period:7},{input:'milk',out:'butter',period:9},{input:'wool',out:'yarn',period:9}];
-export const levels=[
- {name:'First harvest',time:125,cash:150,herd:['hen','hen'],goals:{egg:8,cash:230},unlock:0,animals:['hen'],intro:'grass'},
- {name:'Fresh baking',time:115,cash:190,herd:['hen','hen'],goals:{cake:6,cash:300},unlock:1,animals:['hen'],intro:'bakery'},
- {name:'Milk valley',time:185,cash:300,herd:['hen','cow'],goals:{milk:6,cheese:4,cash:400},unlock:2,animals:['hen','cow'],intro:'cow'},
- {name:'Country dairy',time:245,cash:320,herd:['hen','hen','cow'],goals:{cheese:8,cake:6,cash:550},unlock:2,animals:['hen','cow'],hatch:true,intro:'incubator'},
- {name:'Golden fleece',time:280,cash:390,herd:['hen','cow','sheep'],goals:{wool:8,cloth:5,cheese:4,cash:650},unlock:3,animals:['hen','cow','sheep'],hatch:true,intro:'sheep'},
- {name:'Village market',time:300,cash:430,herd:['hen','hen','cow','sheep'],goals:{cloth:8,pie:3,cash:800},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0],intro:'pie'},
- {name:'Fox season',time:310,cash:500,herd:['hen','cow','sheep'],goals:{fox:6,butter:6,cloth:9,cash:1200},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0,1],fox:[24,38,48],intro:'fox'},
- {name:'Farm empire',time:380,cash:600,herd:['hen','hen','cow','sheep'],goals:{pie:10,butter:9,yarn:10,cash:2500},unlock:3,animals:['hen','cow','sheep'],hatch:true,flour:true,advanced:[0,1,2],fox:[30,32,45],intro:'yarn'}
-].map(l=>({...l,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
+import {levels} from './levels.js';export {levels};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class Farm{
 constructor(level=0,random=Math.random,upgrades={}){this.upgrades=Object.fromEntries(['warehouse','truck','well','bakery','dairy','weaver','cage'].map(k=>[k,Math.max(0,Math.min(2,Math.floor(Number(upgrades[k])||0)))]));this.capacity=24+8*this.upgrades.warehouse;this.waterMax=5+2*this.upgrades.well;this.truckCapacity=12+4*this.upgrades.truck;this.truckDuration=7-this.upgrades.truck*1.5;this.captureHits=4-this.upgrades.cage;this.level=level;this.spec=levels[level];this.random=random;this.cash=this.spec.cash;this.time=0;this.water=this.waterMax;this.refill=0;this.inventory=Object.fromEntries(Object.keys(goods).map(k=>[k,0]));this.made={};this.events=[];this.elapsed=0;this.training=false;this.animals=[];this.grass=[];this.drops=[];this.foxes=[];this.machines=recipes.map(()=>({owned:false,time:0,ready:false,stage:1,output:null,duration:0}));this.truck=0;this.cargo=0;this.supply=0;this.incubator=0;this.incubatorReady=false;this.nextFox=this.spec.fox?.[0]??Infinity;this.status='play';this.notice='Click pasture to grow grass. Collect products before they disappear.';this.spec.herd.forEach(k=>this.spawn(k));for(let i=0;i<10;i++)this.grass.push({x:this.r(280,850),y:this.r(220,450),hp:3})}

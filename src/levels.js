@@ -12,20 +12,20 @@ const original=[
 const mixed={unlock:3,animals:['hen','cow','sheep'],hatch:true};
 const advanced={...mixed,flour:true,advanced:[0,1,2]};
 const valley=[
- {...mixed,name:'Morning market',time:230,cash:420,herd:['hen','hen','cow'],goals:{egg:10,cheese:5,cash:650},intro:'cow'},
- {...mixed,name:'Wool and wheels',time:285,cash:450,herd:['hen','cow','sheep','sheep'],goals:{wool:12,cloth:8,cash:850},intro:'sheep'},
- {...mixed,name:'Butter business',time:300,cash:550,herd:['hen','cow','cow','sheep'],advanced:[1],goals:{butter:9,cake:5,cash:1050},intro:'butter'},
- {...advanced,name:'Village bakery',time:340,cash:600,herd:['hen','hen','hen','cow'],goals:{cake:8,pie:8,cash:1150},intro:'pie'},
+ {...mixed,name:'Morning market',time:235,cash:240,herd:['hen','hen','cow'],goals:{egg:16,cheese:9,cash:1050},intro:'cow'},
+ {...mixed,name:'Wool and wheels',time:285,cash:300,herd:['hen','cow','sheep','sheep'],goals:{wool:16,cloth:12,cash:1250},intro:'sheep'},
+ {...mixed,name:'Butter business',time:300,cash:350,herd:['hen','cow','cow','sheep'],advanced:[1],goals:{butter:14,cake:10,cash:1600},intro:'butter'},
+ {...advanced,name:'Village bakery',time:340,cash:330,herd:['hen','hen','hen','cow'],goals:{cake:15,pie:18,cash:2200},intro:'pie'},
  {...mixed,name:'Forest watch',time:310,cash:520,herd:['hen','cow','sheep'],fox:[25,30,40],goals:{fox:7,cheese:6,cash:1000},intro:'fox'},
  {...advanced,name:'Fine textiles',time:350,cash:650,herd:['hen','cow','sheep','sheep'],goals:{cloth:7,yarn:10,cash:1500},intro:'yarn'},
- {...advanced,name:'Market rush',time:400,cash:750,herd:['hen','hen','cow','cow','sheep'],goals:{pie:8,butter:8,cloth:7,cash:2100},intro:'pie'},
- {...advanced,name:'Valley festival',time:490,cash:950,herd:['hen','hen','cow','cow','sheep','sheep'],fox:[35,40,52],goals:{pie:12,butter:12,yarn:12,fox:5,cash:3000},intro:'yarn'}
+ {...advanced,name:'Market rush',time:400,cash:450,herd:['hen','hen','cow','cow','sheep'],goals:{pie:14,butter:14,cloth:12,cash:3100},intro:'pie'},
+ {...advanced,name:'Valley festival',time:490,cash:550,herd:['hen','hen','cow','cow','sheep','sheep'],fox:[35,40,52],goals:{pie:20,butter:18,yarn:18,fox:8,cash:4500},intro:'yarn'}
 ];
 const hills=[
- {...mixed,name:'A fresh start',time:320,cash:95,herd:[],grass:0,water:3,goals:{egg:10,cake:5,cash:400},intro:'grass'},
+ {...mixed,name:'A fresh start',time:420,cash:95,herd:[],grass:0,water:3,goals:{egg:10,cake:5,cash:400},intro:'grass'},
  {...mixed,name:'Dry pasture',time:340,cash:25,herd:['hen','hen','cow'],grass:0,water:0,goals:{egg:10,milk:8,cash:500},intro:'cow'},
  {...mixed,name:'Trading places',time:400,cash:20,herd:['hen','sheep','sheep'],grass:2,water:2,goals:{cheese:8,cloth:6,cash:850},intro:'sheep'},
- {...mixed,name:'The last coins',time:450,cash:15,herd:[],grass:0,water:0,stock:{egg:5},goals:{egg:12,cake:10,cash:650},intro:'bakery'},
+ {...mixed,name:'The last coins',time:550,cash:15,herd:[],grass:0,water:0,stock:{egg:5},goals:{egg:12,cake:10,cash:650},intro:'bakery'},
  {...mixed,name:'Foxwood watch',time:410,cash:85,herd:['hen','cow'],grass:1,water:1,fox:[35,24,36],goals:{fox:10,cheese:8,cash:1200},intro:'fox'},
  {...advanced,name:'From flour to fortune',chains:true,time:560,cash:180,herd:['hen','hen'],grass:0,water:2,goals:{cake:8,pie:8,festival_cake:3,cash:1600},intro:'pie'},
  {...advanced,name:'Small farm, big orders',chains:true,time:650,cash:300,herd:['cow','sheep'],grass:2,water:1,goals:{butter:8,yarn:10,scarf:5,cash:2300},intro:'yarn'},

@@ -112,3 +112,44 @@ button:disabled{filter:saturate(.6)}
 
 /* Matte frame, not duplicated landscape. Keep the original farm untouched. */
 body,#game{background:#26382d}footer{background:#233329;border-top:1px solid #6d7150}#game #notice{background:#27382de8;border-color:#77734e}#goals,footer section{border-width:1px;border-color:#b9a172;box-shadow:0 3px 10px #10190e50}footer section{background:linear-gradient(#82633e,#5f4931)}button:not(:disabled):hover{filter:none;outline:2px solid #ffe6a1;outline-offset:1px;box-shadow:0 2px 0 #80552b}button:not(:disabled):active{filter:none;outline:3px solid #fff5b8;outline-offset:0;box-shadow:inset 0 1px 3px #67401b44!important}.transfer-row:has(button:active){background:inherit;outline:2px solid #c9a25b;box-shadow:none}.transfer-flash{animation:none}.transfer-flash .transfer-count{animation:countPop .16s ease-out}
+
+/* Unified central game surface, with all controls in the same visual column. */
+#game{display:flex;align-items:center;justify-content:center;padding:0;background:radial-gradient(ellipse at 50% 35%,#3b4c3b,#192820)}
+#farm-shell{width:min(100%,max(720px,calc((100dvh - 196px)*1.666667)));max-width:1440px;height:100%;display:grid;grid-template-rows:48px 80px minmax(0,1fr) 108px;min-width:0;background:#293b2e;box-shadow:0 0 42px #111c16aa;border-inline:1px solid #6f7250;overflow:hidden}
+#farm-shell header{position:relative;inset:auto;grid-column:auto;grid-row:auto;padding:5px 10px;gap:8px;min-width:0;border-bottom:1px solid #bca16b;background:linear-gradient(#785a36,#4f3924);box-shadow:none}
+#farm-shell .brand{font-size:clamp(16px,2vw,24px);white-space:nowrap}#farm-shell .brand small{font-size:7px;letter-spacing:1px}
+#farm-shell #mission{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#farm-shell .stats{gap:4px;flex-wrap:nowrap;min-width:0}
+#farm-shell .stats strong{padding:4px 8px;border-width:1px;min-height:32px}
+#farm-shell #money{min-width:70px}#farm-shell #money img{width:24px;height:24px}
+#farm-shell #clock{min-width:88px}#farm-shell .elapsed-clock{font-size:15px}
+#farm-shell #pause,#farm-shell #full{width:32px;height:32px}
+#farm-shell #guide,#farm-shell #speed,#farm-shell #sound{padding:5px;font-size:10px;min-width:0}
+#farm-top{display:flex;align-items:stretch;justify-content:space-between;gap:8px;min-width:0;padding:5px 8px;background:linear-gradient(#4b5940,#34452f);border-bottom:1px solid #9a8b5a}
+#farm-top #goals{position:relative;inset:auto;grid-column:auto;grid-row:auto;display:flex;align-items:center;gap:9px;min-width:0;max-width:none;margin:0;padding:5px 8px;background:#574328;border:1px solid #b69b64;border-radius:8px;box-shadow:none;overflow-x:auto;overflow-y:hidden;flex:1}
+#farm-top #goals>b{display:none}#farm-top #goals>span{display:grid;grid-template-columns:30px auto;align-items:center;gap:3px;padding:3px 4px 9px;min-width:70px;font-size:12px}#farm-top #goals span img{width:30px;height:30px}#farm-top #goals strong{font-size:13px;white-space:nowrap}#farm-top .goal-meter{left:4px;right:4px;bottom:2px}
+#farm-top #shop{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:5px;margin:0;padding:0;min-width:0;max-width:55%;overflow-x:auto;grid-column:auto;grid-row:auto}
+#farm-top #shop h3{display:none}#farm-top #shop button{flex:0 0 auto;min-width:56px;padding:3px 5px;font-size:10px;line-height:1.05}#farm-top #shop button>img{display:block;width:32px;height:30px;object-fit:contain;margin:0 auto 2px}#farm-top #shop .price{padding:0 4px;font-size:10px}#farm-top #shop .price img{width:13px!important;height:13px!important}
+#farm-stage{position:relative;min-width:0;min-height:0;overflow:hidden}#farm-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#farm-stage #notice{position:absolute;inset:auto auto 8px 50%;transform:translateX(-50%);width:max-content;max-width:94%;height:auto;min-height:0;max-height:54px;margin:0;z-index:2;padding:6px 12px;font-size:12px}
+#farm-shell footer{position:relative;inset:auto;grid-column:auto;grid-row:auto;display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:6px;padding:6px 8px;min-width:0;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0;background:linear-gradient(#42513a,#2e3e30);border-top:1px solid #a68d58}
+#farm-shell footer section{position:relative;grid-column:auto;grid-row:auto;align-self:stretch;margin:0;padding:5px 6px;max-width:none;min-width:0;flex:0 0 auto;box-shadow:none;border-radius:8px;overflow:hidden}
+#farm-shell footer h3{font-size:9px;letter-spacing:.5px;line-height:1.2}
+#farm-shell #work{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;max-width:55%;overflow-x:auto;overflow-y:hidden}
+#farm-shell #work[hidden]{display:none}#farm-shell #work h3{display:none}#farm-shell #work .work-unit{flex:0 0 auto;min-width:58px;gap:1px}
+#farm-shell #work button{display:block;min-height:0!important;padding:2px 4px;font-size:9px;line-height:1.1}#farm-shell #work button>img{width:29px;height:26px;margin:0 auto 1px}#farm-shell #work .mini{min-height:0!important;padding:2px;font-size:9px}#farm-shell #work .recipe-preview img{width:14px;height:14px}
+#farm-shell #stock{flex:1 1 190px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:100px;max-width:520px;gap:4px}
+#farm-shell #stock h3{display:flex;justify-content:space-between;gap:5px}
+#farm-shell #stock .stock-list{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-height:36px;gap:4px}
+#farm-shell #stock .stock-tile{flex:0 0 auto;min-width:42px;padding:1px}
+#farm-shell #stock .stock-tile>button{min-height:32px;padding:0 2px}
+#farm-shell #stock .stock-tile>button img{width:26px!important;height:26px!important}
+#farm-shell #stock .stock-tile>button b{font-size:12px}
+#farm-shell #market{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:62px;gap:3px}
+#farm-shell #market button{padding:3px 5px;font-size:10px}#farm-shell #market button img{width:35px;height:30px}
+.stock-meter{height:10px;min-height:10px;border:1px solid #c5a36d;border-radius:7px;overflow:hidden;background:#35291d;box-shadow:inset 0 1px 3px #0006}
+.stock-meter>i{display:block;height:100%;background:linear-gradient(180deg,#c8e982,#76a53f);border-radius:5px;transition:width .25s ease,background .2s ease}
+.stock-meter.near-full>i{background:linear-gradient(#ffda79,#d89435)}.stock-meter.full>i{background:linear-gradient(#ff9d79,#bd4d35);animation:warehouse-full 1.4s ease-in-out infinite}
+@keyframes warehouse-full{50%{opacity:.68}}@media(prefers-reduced-motion:reduce){.stock-meter>i{transition:none;animation:none!important}}
+@media(max-width:720px){#farm-shell{width:100%;border:0;grid-template-rows:42px 72px minmax(0,1fr) 100px}#farm-shell header{padding:3px 5px;gap:3px}#farm-shell .brand small,#farm-shell #mission{display:none}#farm-shell .brand{font-size:14px}#farm-shell .stats{gap:3px}#farm-shell #money{min-width:42px}#farm-shell #money img{width:18px;height:18px}#farm-shell #clock{min-width:56px}#farm-shell .elapsed-clock{font-size:12px}#farm-shell .medal-clock{font-size:8px;min-width:0}#farm-shell .stats strong{padding:3px 4px}#farm-shell #guide,#farm-shell #speed,#farm-shell #sound{padding:4px;font-size:9px}#farm-shell #pause,#farm-shell #full{width:24px;height:24px}#farm-top{padding:4px;gap:4px}#farm-top #goals{gap:3px;padding:2px;min-width:0}#farm-top #goals>span{min-width:54px;grid-template-columns:22px auto;padding:2px 2px 7px}#farm-top #goals span img{width:22px;height:22px}#farm-top #goals strong{font-size:10px}#farm-top #shop{max-width:52%;gap:3px}#farm-top #shop button{min-width:43px;font-size:9px}#farm-top #shop button>img{width:25px;height:25px}#farm-shell footer{padding:4px;gap:4px}#farm-shell #work{max-width:45%}#farm-shell #stock{min-width:75px}#farm-shell #market{min-width:48px}}
+@media(max-height:500px) and (min-width:721px){#farm-shell{grid-template-rows:40px 64px minmax(0,1fr) 82px}#farm-top #shop button>img{width:24px;height:24px}#farm-shell #stock .stock-list{min-height:28px}}

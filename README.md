@@ -41,3 +41,9 @@ The mission timer counts up. Gold and silver have visible target times; bronze i
 
 ## Rendering polish
 Interactive objects use cached alpha-mask outlines on hover and press. The original terrain stays centered within a matte frame; side areas do not reuse stretched terrain. Animals can be inspected without accidentally planting grass.
+
+## Central HUD
+The farm uses a centered shell containing the top money, time, objectives, animal shop and bottom workshops, warehouse and market controls. The warehouse capacity meter is persistent, animates on inventory changes, and turns amber at 80% and red when full. Existing storage limits are 24/32/40 units with upgrades.
+
+## Audio assets
+Upload sound packs to `assets/audio/inbox/` with their original filenames and license files. See `assets/audio/README.md` for recommended sources. The current synthesized audio remains until recordings are selected and wired to events.

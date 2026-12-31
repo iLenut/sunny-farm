@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Farm} from '../src/model.js';import {tutorialStep,details} from '../src/guide.js';
+test('practice progresses only after real actions',()=>{let f=new Farm(0,()=>.5);assert.equal(tutorialStep(f,0),0);f.plant(280,200);assert.equal(tutorialStep(f,0),1);f.store('egg');assert.equal(tutorialStep(f,1),2);f.sell();assert.equal(tutorialStep(f,2),3);f.tick(7);assert.equal(tutorialStep(f,3),4)});
+test('workshop details expose ingredient and output even before construction',()=>{let f=new Farm(1);assert.ok(details(f,'machine',0).join(' ').includes('1 Egg → 1 Cake'))});

@@ -27,3 +27,6 @@ Click or drag over products to collect them. Click bare pasture to plant grass, 
 
 ## Advanced production (levels 4–8)
 Upgrade owned workshops with mission coins, then switch between basic and advanced recipes when idle. Bakery: cake + flour → pie. Dairy: cheese → butter. Weaver: cloth → yarn. Helicopter delivers four flour for 35 coins; incubator hatches a hen from one egg and 20 coins. Existing campaign medals remain valid.
+
+## Learning and pace
+Missions open with a briefing. First-time players have an untimed practical introduction to planting, collecting and selling. Default speed is 0.65×; toggle 1× or 0.4× in the HUD. Guide pauses the simulation. Hover or keyboard-focus controls for contextual recipes, prices and requirements.

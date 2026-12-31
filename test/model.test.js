@@ -19,3 +19,5 @@ test('first mission practice has no deadline or predators',()=>{let f=new Farm(0
 
 test('exact cargo quantities preserve unselected stock',()=>{let f=new Farm();for(let i=0;i<5;i++)f.store('egg');for(let i=0;i<3;i++)f.store('milk');assert.equal(f.sellCargo({}),false);assert.ok(f.sellCargo({egg:2,milk:1}));assert.equal(f.inventory.egg,3);assert.equal(f.inventory.milk,2);assert.equal(f.cargo,65);assert.equal(f.sellCargo({egg:1}),false);f.tick(7);assert.equal(f.cash,215)});
 test('cargo rejects negative and fractional quantities',()=>{let f=new Farm();f.store('egg');assert.equal(f.sellCargo({egg:-1}),false);assert.equal(f.sellCargo({egg:.5}),false);assert.equal(f.inventory.egg,1)});
+
+test('oversized cargo cannot exceed truck capacity',()=>{let f=new Farm();for(let i=0;i<20;i++)f.store('egg');assert.ok(f.sellCargo({egg:999}));assert.equal(f.inventory.egg,8);assert.equal(f.cargo,180)});

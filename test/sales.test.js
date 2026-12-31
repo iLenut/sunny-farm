@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {cargoPlan,adjustCargo} from '../src/sales.js';
+const goods={egg:['Egg',15],milk:['Milk',35]};
+test('cargo loading respects available quantities and capacity',()=>{let s=adjustCargo({egg:5,milk:4},{egg:4},5,goods,'milk',3);assert.equal(s.egg,4);assert.equal(s.milk,1);assert.equal(cargoPlan({egg:5,milk:4},s,5,goods).value,95);s=adjustCargo({egg:5,milk:4},s,5,goods,'egg',-2);assert.equal(s.egg,2);});
+test('cargo is reconciled if an ingredient was consumed',()=>{let s=adjustCargo({egg:1,milk:5},{egg:4},5,goods,'milk',9);assert.equal(s.egg,1);assert.equal(s.milk,4);});

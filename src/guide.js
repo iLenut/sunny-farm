@@ -10,12 +10,13 @@ export const descriptions=[
 ['Farm empire','Final challenge: All advanced recipes.']
 ];
 export function tutorialStep(f,step){if(step===0&&f.water<f.waterMax)return 1;if(step===1&&(f.made.egg||0)>=1)return 2;if(step===2&&f.truck>0)return 3;if(step===3&&f.truck===0)return 4;return step}
-export const lessons=['Click an empty patch of dirt to plant grass. Each patch uses one water.','Wait for an egg to appear, then click it to collect it.','Click an egg in the warehouse, then Send.','Watch the truck return with your coins.','You are ready! Collect 8 eggs and earn 230 coins to finish.'];
+export const lessons=['Click an empty patch of dirt to plant grass. Each patch uses one water.','Wait for an egg to appear, then click it to collect it.','Click the truck. Load one egg, then Send truck.','Watch the truck return with your coins.','You are ready! Collect 8 eggs and earn 230 coins to finish.'];
 export function recipeText(r){return '1 '+goods[r.input][0]+(r.extra?' + 1 '+goods[r.extra][0]:'')+' → 1 '+goods[r.out][0]}
 export function details(f,type,key){switch(type){
+case 'goal':{const target=f.spec.goals[key],current=key==='cash'?f.cash:f.made[key]||0;return [key==='cash'?'Coins':goods[key][0],Math.min(current,target)+' / '+target,key==='cash'?'Keep this amount in your balance.':'Collect this many during the mission. Selling does not remove progress.']}
 case 'buy':{let a=animals[key];return [a.name,'Price: '+a.cost+' coins','Produces '+goods[a.product][0]+' every '+a.period+' farm seconds. Eats grass.']}
-case 'animal':{let a=key;return [animals[a.k].name,'Hunger: '+Math.round(a.hunger)+'%','Next '+goods[animals[a.k].product][0]+': '+Math.ceil(animals[a.k].period-a.production)+' farm seconds.']}
-case 'stock':return [goods[key][0],'In warehouse: '+f.inventory[key]+' · Sell price: '+goods[key][1],'Click to load one unit; use + and − to adjust. Process ingredients in a workshop for more value.'];
+case 'animal':{let a=key;return [animals[a.k].name,'Fed: '+Math.max(0,Math.round(a.hunger))+'%','Next '+goods[animals[a.k].product][0]+': '+Math.ceil(animals[a.k].period-a.production)+' farm seconds.']}
+case 'stock':return [goods[key][0],'In warehouse: '+f.inventory[key]+' · Sell price: '+goods[key][1],'Click to load one unit; use + and − to adjust.',...(recipes.slice(0,f.spec.unlock).flatMap((r,i)=>[r,...(f.level>=3?[advancedRecipes[i]]:[])]).filter(r=>r.input===key||r.extra===key).map(r=>'Ingredient: '+recipeText(r)))];
 case 'drop':return [goods[key.k][0],'Sell price: '+goods[key.k][1]+' coins','Click to collect · disappears in '+Math.ceil(key.life)+' farm seconds.'];
 case 'machine':{let i=Number(key),m=f.machines[i],r=f.recipe(i),base=recipes[i];let state=i>=f.spec.unlock?'Locked until a later mission':!m.owned?'Build: '+base.cost+' coins':m.ready?'Ready to collect '+goods[m.output][0]:m.time?'Working: '+Math.ceil(m.time)+' farm seconds remaining':'Available ingredients: '+f.inventory[r.input]+' '+goods[r.input][0]+(r.extra?', '+f.inventory[r.extra]+' '+goods[r.extra][0]:'');return [base.name,recipeText(r),state,'Base production: '+r.period+' farm seconds · Output sells for '+goods[r.out][1]+' coins.']}
 case 'upgradeMachine':return [recipes[key].name+' upgrade','Cost: '+f.upgradeCost(Number(key))+' coins',recipeText(advancedRecipes[key]),'Unlocks a second recipe and reduces production duration by 15%.'];

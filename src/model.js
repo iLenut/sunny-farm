@@ -1,5 +1,5 @@
 import {cargoPlan} from './sales.js';
-export const goods={egg:['Egg',15],milk:['Milk',35],wool:['Wool',45],cake:['Cake',45],cheese:['Cheese',85],cloth:['Cloth',105],fox:['Fox',90],flour:['Flour',12],pie:['Pie',105],butter:['Butter',155],yarn:['Yarn',185],festival_cake:['Festival cake',350],scarf:['Scarf',360]};
+export const goods={egg:['Egg',15],milk:['Milk',35],wool:['Wool',45],cake:['Cake',45],cheese:['Cheese',85],cloth:['Cloth',245],fox:['Fox',90],flour:['Flour',12],pie:['Pie',105],butter:['Butter',155],yarn:['Yarn',185],festival_cake:['Festival cake',350],scarf:['Scarf',560]};
 export const animals={hen:{name:'Hen',cost:65,product:'egg',period:18,hungerRate:.95,biteRate:1.9,nutrition:29,walk:23,run:82,feedAt:70,finishAt:96,producePose:.65},cow:{name:'Cow',cost:180,product:'milk',period:24,hungerRate:1.25,biteRate:1.15,nutrition:25,walk:12,run:58,feedAt:76,finishAt:98,producePose:1.4},sheep:{name:'Sheep',cost:230,product:'wool',period:28,hungerRate:1.05,biteRate:1.45,nutrition:27,walk:18,run:67,feedAt:73,finishAt:97,producePose:1.1}};
 export const recipes=[{name:'Bakery',input:'egg',out:'cake',cost:80,period:5},{name:'Dairy',input:'milk',out:'cheese',cost:140,period:7},{name:'Weaver',input:'wool',out:'cloth',cost:160,period:7}];
 export const advancedRecipes=[{input:'cake',extra:'flour',out:'pie',period:7},{input:'milk',out:'butter',period:9},{input:'wool',out:'yarn',period:9}];
@@ -16,7 +16,8 @@ store(k){if(this.count>=this.capacity){this.notice='Warehouse full! Sell goods.'
 buy(k){if(this.status!=='play'||!animals[k]||!this.spec.animals.includes(k)||this.cash<animals[k].cost||this.animals.length>=12)return false;this.cash-=animals[k].cost;this.spawn(k);this.emit('buy',{k});return true}
  animalSalePrice(k){return Object.hasOwn(animals,k)?Math.floor(animals[k].cost*.6):0}
  cargoStock(){const stock={...this.inventory};if(!this.training)for(const k of Object.keys(animals))stock['animal_'+k]=this.animals.filter(a=>a.k===k).length;return stock}
- cargoPrices(){return {...goods,...Object.fromEntries(Object.keys(animals).map(k=>['animal_'+k,[animals[k].name,this.animalSalePrice(k)]]))}}
+ productPrices(){return this.spec.chains?{...goods,yarn:['Yarn',90]}:{...goods,cloth:['Cloth',105]}}
+ cargoPrices(){return {...this.productPrices(),...Object.fromEntries(Object.keys(animals).map(k=>['animal_'+k,[animals[k].name,this.animalSalePrice(k)]]))}}
  cargoSelection(requested){const stock=this.cargoStock(),prices=this.cargoPrices();const plan=cargoPlan(stock,requested,this.truckCapacity,prices);let allowed=Math.max(0,this.animals.length-1);const items={...plan.items};for(const k of Object.keys(animals)){const key='animal_'+k;if(!items[key])continue;items[key]=Math.min(items[key],allowed);allowed-=items[key];if(!items[key])delete items[key]}return cargoPlan(stock,items,this.truckCapacity,prices)}
 
 plant(x,y){if(this.status!=='play'||x<240||x>930||y<190||y>500)return false;if(!this.water){this.wellHintUntil=this.elapsed+2;return false}const patch=this.grass.find(g=>Math.hypot(g.x-x,g.y-y)<22);if(!patch&&this.grass.length>=35)return false;this.water--;if(patch){patch.hp+=3}else this.grass.push({x,y,hp:3});this.emit('plant',{x,y});return true}

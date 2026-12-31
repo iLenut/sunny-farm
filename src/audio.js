@@ -56,6 +56,7 @@ export const clips={
     "sheep2.mp3",
     "sheep3.mp3"
   ],
+  "helicopter": ["helicopter.mp3"],
   "truck": [
     "truck1.mp3",
     "truck2.mp3"
@@ -69,13 +70,13 @@ export const clips={
     "win2.mp3"
   ]
 };
-const volumes={hen:.24,cow:.26,sheep:.24,fox:.25,bear:.25,dog:.25,click:.20,pickup:.36,coin:.36,build:.32,cage:.25,water:.26,truck:.30,win:.42,ready:.25,danger:.35,eat:.19,step:.15};
-const cooldown={hen:2.5,cow:4,sheep:4,fox:5,click:.075,pickup:.08,coin:.4,water:.5,build:.5,cage:.14,truck:2,win:3,step:1.2,eat:2};
+const volumes={hen:.24,cow:.26,sheep:.24,fox:.25,bear:.25,dog:.25,click:.20,pickup:.36,coin:.36,build:.32,cage:.25,water:.26,truck:.30,helicopter:.30,win:.42,ready:.25,danger:.35,eat:.19,step:.15};
+const cooldown={hen:2.5,cow:4,sheep:4,fox:5,click:.075,pickup:.08,coin:.4,water:.5,build:.5,cage:.14,truck:2,helicopter:1,win:3,step:1.2,eat:2};
 export function eventSound(type,k){
  switch(type){
  case 'collect':return 'pickup';case 'sale':return 'coin';case 'buy':return k&&clips[k]?k:'coin';
  case 'produce':return {egg:'hen',milk:'cow',wool:'sheep'}[k]||'pickup';
- case 'plant':case 'water':return 'water';case 'depart':return 'truck';case 'hit':return 'cage';
+ case 'plant':case 'water':return 'water';case 'depart':return 'truck';case 'helicopter':return 'helicopter';case 'hit':return 'cage';
  case 'danger':return clips.danger?'danger':'fox';case 'build':return 'build';case 'ready':return 'pickup';
  case 'run':return 'step';case 'eat':return 'eat';case 'win':return 'win';case 'click':return 'click';default:return null;
  }}
@@ -100,7 +101,7 @@ export class AudioBank{
  stopLoops(){for(const entry of this.loops.values())this.stop(entry);this.loops.clear();this.loadingLoops.clear()}
  stopAll(){this.stopLoops();for(const entry of this.active)this.stop(entry);this.active.clear();this.times.clear()}
  async play(group){if(!group||this.muted||!clips[group])return false;if(this.state!=='on'&&(!this.pending||!await this.unlock()))return false;const now=this.context.currentTime,previous=this.times.get(group)??-Infinity;if(now-previous<(cooldown[group]||.3)||this.active.size>=8)return false;this.times.set(group,now);const gen=this.generation,buffer=await this.loadGroup(group);if(!buffer||this.state!=='on'||gen!==this.generation||this.context.currentTime-now>3||this.active.size>=8)return false;
- const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;source.playbackRate.value=.96+this.random()*.08;gain.gain.value=volumes[group]||.25;source.connect(gain);gain.connect(this.master);const entry={source,gain};this.active.add(entry);source.onended=()=>{this.active.delete(entry);source.disconnect();gain.disconnect()};source.start();source.stop(this.context.currentTime+Math.min(buffer.duration/source.playbackRate.value,group==='win'?8:group==='truck'?4:2.5));return true}
+ const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;source.playbackRate.value=.96+this.random()*.08;gain.gain.value=volumes[group]||.25;source.connect(gain);gain.connect(this.master);const entry={source,gain};this.active.add(entry);source.onended=()=>{this.active.delete(entry);source.disconnect();gain.disconnect()};source.start();source.stop(this.context.currentTime+Math.min(buffer.duration/source.playbackRate.value,group==='win'?8:group==='helicopter'?6:group==='truck'?4:2.5));return true}
  syncLoops(){if(this.state!=='on'||this.scene==='hidden')return;this.startLoop('music',this.scene==='play'?.085:.065);if(this.scene==='play')this.startLoop('ambient',.13)}
  async startLoop(group,volume){if(this.loops.has(group)||this.loadingLoops.has(group)||!clips[group])return;const gen=this.generation,token={};this.loadingLoops.set(group,token);const buffer=await this.loadGroup(group);if(this.loadingLoops.get(group)!==token)return;this.loadingLoops.delete(group);if(!buffer){if(gen===this.generation&&this.state==='on')setTimeout(()=>{if(gen===this.generation)this.syncLoops()},3000);return}if(this.state!=='on'||gen!==this.generation)return;const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;source.loop=group==='ambient';gain.gain.value=volume;source.connect(gain);gain.connect(this.master);const entry={source,gain};this.loops.set(group,entry);source.onended=()=>{source.disconnect();gain.disconnect();if(this.loops.get(group)!==entry)return;this.loops.delete(group);if(gen===this.generation)this.syncLoops()};source.start()}
 }

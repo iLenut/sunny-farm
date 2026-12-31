@@ -37,3 +37,36 @@ article h1{color:#75451f;font-size:clamp(28px,5vw,47px);text-shadow:0 2px #fff4d
 .upgrade-card img{width:100%;height:82px;object-fit:contain}.upgrade-card small{font:12px system-ui;min-height:32px}.upgrade-card b{font-size:17px}
 .pips{display:flex;gap:5px}.pips i{width:18px;height:9px;border-radius:6px;background:#a57346}.pips .on{background:#68a43a;box-shadow:inset 0 1px #c9ef9a}
 @media(max-width:700px){header{padding:5px 7px}#goals{top:56px;max-width:130px;padding:4px 6px;font-size:10px}#goals img{width:18px;height:18px}#pause,#full{width:32px;height:32px}footer{max-height:35dvh}footer button img{width:33px;height:27px}footer button{min-width:42px;font-size:10px}footer section{padding:3px;gap:3px}.upgrade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pin{min-width:25px;border-width:2px}.pin small{font-size:9px}}
+
+/* Fullscreen composition: compact top HUD, integrated side tools, fixed stock tray. */
+#game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+canvas{grid-column:1;min-width:0}
+#goals{left:12px;max-width:180px;background:linear-gradient(135deg,#a76934,#704320);padding:10px}
+#goals span{position:relative;padding-bottom:8px;white-space:nowrap}
+.goal-meter{position:absolute;height:4px;left:32px;right:0;bottom:2px;background:#57391b;border-radius:4px;overflow:hidden}
+.goal-meter i{display:block;height:100%;background:linear-gradient(#ddf899,#71b238);border-radius:4px}
+#sound{font:700 12px system-ui;padding:7px 9px;min-width:52px}
+footer{justify-content:center;align-items:stretch}
+footer section{border-radius:10px;justify-content:center}
+#stock{min-width:150px;max-width:420px}
+#stock button:disabled{opacity:.45}
+#stock button{min-width:49px}
+#notice{min-height:24px;line-height:1.2}
+@media(min-width:1050px) and (min-height:540px){
+#game{grid-template-columns:minmax(145px,12vw) minmax(0,1fr) minmax(145px,12vw);grid-template-rows:auto minmax(0,1fr) auto auto}
+header{grid-column:1/-1}
+canvas{grid-column:1/-1;grid-row:2}
+#goals{grid-column:1;grid-row:2;position:relative;top:auto;left:auto;align-self:start;margin:12px 8px;z-index:3;max-width:none;min-width:0;box-shadow:0 4px 12px #24301977}
+footer{display:contents}
+footer section{position:relative;z-index:3;align-self:end;margin:8px;max-width:none;box-shadow:0 5px 15px #1e301b88}
+#shop{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:end}
+#shop h3,#work h3{grid-column:1/-1;text-align:center}
+#work{grid-column:3;grid-row:2;display:grid;grid-template-columns:1fr;align-content:end;align-self:center}
+#work button{display:flex;align-items:center;gap:8px;text-align:left;min-height:54px}
+#work button img{margin:0;width:48px;height:44px}
+#stock{grid-column:2;grid-row:4;justify-self:center;min-width:260px;max-width:100%;margin:0 0 8px}
+#market{grid-column:3;grid-row:4;margin:0 8px 8px}
+#notice{grid-column:1/-1;grid-row:3}
+#overlay{grid-column:1/-1;grid-row:1/-1}
+}
+@media(max-width:700px){#sound{font-size:10px;min-width:38px;padding:5px}#goals span{padding-bottom:6px}.goal-meter{left:23px}#stock{min-width:90px}}

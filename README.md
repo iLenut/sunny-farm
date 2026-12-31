@@ -21,3 +21,6 @@ Initial playable foundation; visual polish and campaign balancing require browse
 
 ## Campaign upgrades
 Earn up to three stars per level. Replaying a level awards only the improvement over your best medal. Buy permanent improvements on the campaign map. Saves are local to the browser. Artwork is bundled in assets/.
+
+## Controls
+Click or drag over products to collect them. Click bare pasture to plant grass, the well to refill, and workshops to build or process goods. Sound is synthesized locally and can be toggled in the HUD. Desktop layout uses side controls; compact screens retain a bottom tray.

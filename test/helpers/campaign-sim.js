@@ -16,12 +16,12 @@ export function simulateCampaignLevel(Farm,level,seed,owned={}){
  for(const a of f.animals)if(a.hunger<78&&f.water&&!f.grass.some(g=>g.hp>0&&Math.hypot(g.x-a.x,g.y-a.y)<35))f.plant(a.x,a.y);
  if(!f.water&&f.animals.length)f.fill();
  if(needs.flour&&!f.inventory.flour)f.orderFlour();
- for(let i=0;i<f.workshops.length;i++){
+ for(let i=f.workshops.length-1;i>=0;i--){
  const m=f.machines[i],options=recipes.filter(r=>r.i===i&&needs[r.out]>0);
  if(m.ready){f.machine(i);continue}if(m.time||!options.length)continue;
  if(!m.owned){if(f.cash>=10+f.recipe(i).cost)f.machine(i);continue}
  const r=options.filter(r=>f.inventory[r.input]&&(!r.extra||f.inventory[r.extra]))[0];
- if(r){f.machine(i)}
+ if(r){const downstream=recipes.filter(v=>v.i!==i&&needs[v.out]>0&&(v.input===r.input||v.extra===r.input));if(downstream.some(v=>v.i>i&&f.machines[v.i].owned&&(f.inventory[r.input]||0)<2&&(f.inventory[v.input]||0)>0&&(v.extra===r.input||v.extra&&(f.inventory[v.extra]||0)>0)))continue;f.machine(i)}
  }
  if(!f.truck){
  const req={};for(const [k,v] of Object.entries(f.inventory)){const keep=f.cash<30?0:Math.min(3,needs[k]||0);if(v>keep)req[k]=v-keep}

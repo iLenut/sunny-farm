@@ -14,7 +14,7 @@ export function missionWorkshops(spec){
  if(spec.chains&&i===0)list.push({input:'pie',extra:'butter',out:'festival_cake',period:12,cost:180,family,art:'upgrades/bakery_3'});
  if(spec.chains&&i===2)list.push({input:'cloth',extra:'yarn',out:'scarf',period:12,cost:240,family,art:'upgrades/weaver_3'});
  return list});
- return [...base,...extra].map((r,i)=>({...r,x:i<3?320+160*i: i<6?350+160*(i-3):430+180*(i-6),y:i<3?588:i<6?305:150,scale:i<3?1:.78}));
+ return [...base,...extra].map((r,i)=>({...r,x:i<3?320+160*i:250+175*(i-3),y:i<3?588:172,scale:i<3?1:.82}));
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class Farm{

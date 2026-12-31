@@ -253,3 +253,47 @@
 #soundToggle[data-audio-state="off"] img{filter:grayscale(1);opacity:.5}
 #soundToggle[data-audio-state="locked"] img,#soundToggle[data-audio-state="unavailable"] img{opacity:.65}
 @media(max-height:460px){.pause-screen{padding:9px 16px 13px}.pause-ribbon{padding:7px}.pause-level{margin:8px auto}.pause-grid{gap:7px}#dialog .pause-resume{padding:8px;margin-bottom:10px}#dialog .pause-grid button{min-height:55px;flex-direction:row}.pause-grid button img,.pause-grid button svg{width:30px;height:30px}}
+
+/* Campaign atlas: chapter navigation, clear progression and illustrated controls. */
+#dialog.campaign-dialog{width:min(96vw,960px);max-width:960px;padding:0;overflow:auto;background:radial-gradient(ellipse at 50% 0,#fff3cb,#e5c28a 75%,#cda36e);border:5px solid #98622e;box-shadow:0 0 0 2px #f4d48a,inset 0 0 0 3px #ffe4a3,0 20px 70px #17170ecc}
+.campaign-screen{padding:18px 22px 22px;color:#68411f}
+.campaign-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 9px;text-align:left}
+#dialog .campaign-header h1{margin:0;color:#75451f;font:900 clamp(28px,5vw,46px)/1 Georgia,serif;text-shadow:0 2px #fff0bc}
+.campaign-header p{margin:5px 0 0;font:800 11px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#916132}
+.campaign-wallet{display:flex;align-items:center;gap:6px;padding:7px 12px;border:2px solid #e8c278;border-radius:20px;background:linear-gradient(#8f643a,#5c3c26);box-shadow:inset 0 1px 3px #492c19;color:#fff4ce;font:900 23px system-ui}
+.campaign-wallet img{width:32px;height:32px;object-fit:contain}
+.campaign-overview{display:flex;align-items:center;gap:12px;margin:2px 0 12px;font:800 14px system-ui}
+.campaign-overview>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.campaign-overview img{width:22px;height:22px;object-fit:contain}
+.campaign-progress{flex:1;height:13px;border:2px solid #b98b51;border-radius:12px;background:#725338;box-shadow:inset 0 2px 3px #452b19;overflow:hidden}
+.campaign-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(#c0e67b,#6aa13d);box-shadow:inset 0 1px #e8f8c5}
+.campaign-tabs{display:flex;gap:8px;margin:0 0 9px}
+#dialog .campaign-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;margin:0;padding:6px 9px;border:2px solid #b88a50;border-radius:11px;background:linear-gradient(#f9e3b2,#d7ad72);color:#79502b;box-shadow:0 2px 0 #9c6c35;text-align:left}
+#dialog .campaign-tab.selected{background:linear-gradient(#fff6d4,#f2d69a);border-color:#e4b85e;box-shadow:0 2px 0 #976029, inset 0 0 0 2px #fff2c2}
+.campaign-tab>img{width:52px;height:39px;object-fit:contain}
+.campaign-tab span{display:grid;gap:2px;min-width:0}
+.campaign-tab b{font:800 clamp(12px,2.1vw,17px) Georgia;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.campaign-tab small{font:800 11px system-ui;color:#966336}
+.campaign-tab .chapter-lock{width:19px;height:19px;flex:none;margin-left:2px}
+#dialog .campaign-map{position:relative;aspect-ratio:504/211;border:4px solid #946035;border-radius:13px;overflow:hidden;box-shadow:0 4px 0 #c3975c,inset 0 0 15px #3c260f80}
+.campaign-map.chapter-1{background-color:#b6b16b}
+.campaign-map.chapter-1:before{content:'';position:absolute;inset:0;background:#f8bc4824;pointer-events:none}
+.campaign-map-label{position:absolute;left:8px;top:8px;z-index:1;padding:5px 12px;border:1px solid #f4d58c;border-radius:8px;background:#5d4029de;color:#fff1ce;font:900 clamp(11px,2vw,17px) Georgia;box-shadow:0 2px 5px #0004}
+#dialog .campaign-pin{width:5.7%;min-width:28px;max-width:54px;aspect-ratio:1;border:3px solid #ffe4a3;box-shadow:0 3px 0 #79411b,0 3px 8px #0006;z-index:2;font:900 clamp(12px,2vw,22px) Georgia}
+#dialog .campaign-pin.current{z-index:3;box-shadow:0 3px 0 #79411b,0 0 0 4px #fff8ac,0 0 20px 5px #ffcf39;animation:campaign-current 1.8s ease-in-out infinite}
+.campaign-pin-stars{position:absolute;top:87%;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:0;pointer-events:none}
+#dialog .campaign-pin-stars img{width:clamp(9px,1.3vw,15px);height:clamp(9px,1.3vw,15px);object-fit:contain;filter:drop-shadow(0 1px 1px #5f3b1b)}
+#dialog .campaign-pin-stars img.unlit{filter:grayscale(1) brightness(.6);opacity:.65}
+#dialog .campaign-pin:disabled .campaign-pin-stars{display:none}
+.campaign-footer{display:flex;align-items:stretch;justify-content:center;gap:10px;margin-top:15px}
+#dialog .campaign-tool,#dialog .campaign-start{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;border:2px solid #f8dda0;border-radius:12px;box-shadow:0 4px 0 #95632f;color:#79502b}
+#dialog .campaign-tool{flex:0 1 124px;min-width:0;flex-direction:column;padding:7px;background:linear-gradient(#fff0c3,#dfb77a);font:800 13px Georgia}
+.campaign-tool img{width:32px;height:32px;object-fit:contain}
+#dialog .campaign-start{flex:1;max-width:360px;min-width:0;padding:8px 12px;gap:15px;background:linear-gradient(#b8e278,#5d913d);box-shadow:0 5px 0 #3f642b;color:#fffbe4;text-shadow:0 2px #43662d}
+.campaign-start>span:last-child{display:grid;text-align:left;gap:3px;min-width:0}
+.campaign-start b{font:900 clamp(20px,4vw,27px) Georgia}
+.campaign-start small{font:700 12px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes campaign-current{50%{box-shadow:0 3px 0 #79411b,0 0 0 3px #fff8ac,0 0 13px 2px #ffcf39}}
+@media(max-width:600px){.campaign-screen{padding:10px 10px 14px}.campaign-header p{font-size:9px}.campaign-wallet{font-size:17px;padding:4px 8px}.campaign-wallet img{width:24px;height:24px}.campaign-overview{gap:6px;font-size:11px}.campaign-overview img{width:17px;height:17px}.campaign-tab>img{width:30px;height:29px}.campaign-tab .chapter-lock{width:13px;height:13px}.campaign-tab{gap:4px!important}.campaign-footer{gap:6px}.campaign-tool img{width:25px;height:25px}.campaign-tool span{font-size:10px}.campaign-start small{font-size:10px}.campaign-map-label{padding:3px 6px}}
+@media(max-height:500px) and (min-width:600px){#dialog.campaign-dialog{width:min(94vw,730px)}.campaign-screen{padding:8px 14px 12px}.campaign-header h1{font-size:27px!important}.campaign-header p{display:none}.campaign-overview{margin-bottom:5px}.campaign-tab>img{height:28px}.campaign-footer{margin-top:8px}.campaign-tool img{height:24px;width:24px}}
+@media(prefers-reduced-motion:reduce){#dialog .campaign-pin.current{animation:none}}

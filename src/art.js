@@ -1,4 +1,5 @@
 // Illustrated sprite renderer. All world positions use the simulation's 1200×720 coordinate system.
+import {animals} from './model.js';
 export const WIDTH=1200,HEIGHT=720;
 const images=new Map();
 export const asset=key=>new URL('../assets/'+key+'.webp',import.meta.url).href;
@@ -22,7 +23,7 @@ for(let g of f.grass){let w=38+g.hp*12;sprite(c,'terrain/grass_'+(1+Math.floor(g
 const list=[...f.animals,...f.foxes.map(a=>({...a,k:'fox'}))].sort((a,b)=>a.y-b.y);
 for(let a of list){let isFox=a.k==='fox',moving=isFox?a.hits<f.captureHits-1:a.moving,faceRight=Math.cos(a.angle||0)>=0;let key='animals/'+(isFox&&a.hits?'fox_angry':a.k);let w=a.k==='hen'?68:isFox?100:a.k==='cow'?115:100;let bob=moving?-Math.abs(Math.sin(t*9+a.x))*4:a.eating?Math.sin(t*7)*2:Math.sin(t*2+a.x)*.8;
 sprite(c,key,a.x,a.y+14,w,a.k==='hen'?68:100,a.k==='cow'||a.k==='sheep'?faceRight:!faceRight,1,bob);
-if(isFox){if(a.hits>=f.captureHits-1)sprite(c,'upgrades/cage',a.x,a.y+17,99,90);label(c,a.hits+'/'+f.captureHits,a.x,a.y-65,true)}else {if(a.hunger<70)meter(c,a.x,a.y-(a.k==='hen'?53:77),a.hunger/100);if(a.production/({hen:7,cow:10,sheep:11}[a.k])>.8){c.save();c.fillStyle='#ffe2a1';c.beginPath();c.arc(a.x+20,a.y-25,5,0,Math.PI*2);c.fill();c.restore()}}}
+if(isFox){if(a.hits>=f.captureHits-1)sprite(c,'upgrades/cage',a.x,a.y+17,99,90);label(c,a.hits+'/'+f.captureHits,a.x,a.y-65,true)}else {if(a.hunger<70)meter(c,a.x,a.y-(a.k==='hen'?53:77),a.hunger/100);if(a.production/animals[a.k].period>.8){c.save();c.fillStyle='#ffe2a1';c.beginPath();c.arc(a.x+20,a.y-25,5,0,Math.PI*2);c.fill();c.restore()}}}
 // Pickups are rendered above animals, matching collection priority.
 for(let d of f.drops){let bob=Math.sin(t*5+d.x)*3,alpha=d.life<5?.6+.4*Math.abs(Math.sin(t*7)):1;c.save();c.globalAlpha=alpha;c.fillStyle='#fff2a355';c.beginPath();c.ellipse(d.x,d.y+8,23,12,0,0,Math.PI*2);c.fill();c.restore();sprite(c,'goods/'+d.k,d.x,d.y+12,48,48,false,alpha,bob)}
 }
@@ -30,5 +31,5 @@ export function drawMargins(c,w,h,scale,x,y){const im=images.get('terrain/farm_g
 
 export function drawInteraction(c,hover,pressed,now){
  const ring=(h,active)=>{if(!h)return;const r=h.r||25,ground=h.kind==='ground';c.save();c.translate(h.x,h.y+(ground?0:8));c.fillStyle=active?'#ffe89a55':'#fff0ae26';c.strokeStyle=active?'#fff5b5':'#ffe6a5bd';c.lineWidth=active?3:2;c.shadowColor='#ffda65';c.shadowBlur=active?15:7;c.beginPath();c.ellipse(0,0,r*(active?1.06:1),r*(ground?.52:.30),0,0,Math.PI*2);c.fill();c.stroke();c.restore()};
- ring(hover,false);ring(pressed,true);
+ if(hover&&(!pressed||Math.hypot(hover.x-pressed.x,hover.y-pressed.y)>8))ring(hover,false);ring(pressed,true);
 }

@@ -3,7 +3,7 @@ test('sales deliver exactly once and use capacity',()=>{const f=new Farm(0,()=>.
 test('workshop consumes input and produces collectible output',()=>{const f=new Farm(1,()=>.5);f.store('egg');assert.ok(f.machine(0));assert.ok(f.machine(0));assert.equal(f.inventory.egg,0);f.tick(5);assert.ok(f.machine(0));assert.equal(f.inventory.cake,1)});
 test('water and locked animals',()=>{const f=new Farm(0,()=>.5);assert.equal(f.buy('cow'),false);assert.ok(f.plant(500,300));assert.equal(f.water,4);assert.ok(f.fill());f.tick(3);assert.equal(f.water,5)});
 test('warehouse is bounded',()=>{const f=new Farm();for(let i=0;i<24;i++)assert.ok(f.store('egg'));assert.equal(f.store('egg'),false)});
-test('goal completion and timeout',()=>{const f=new Farm();f.made.egg=8;f.cash=230;f.tick(.1);assert.equal(f.status,'won');const g=new Farm();g.time=.1;g.tick(.1);assert.equal(g.status,'lost')});
+test('goal completion remains possible after medal targets',()=>{const f=new Farm();f.time=f.spec.time*2;f.tick(.1);assert.equal(f.status,'play');f.made.egg=8;f.cash=230;f.tick(.1);assert.equal(f.status,'won')});
 test('captured fox stays bounded when warehouse is full',()=>{const f=new Farm();for(let i=0;i<24;i++)f.store('egg');f.foxes.push({x:500,y:300,hits:3,life:20});for(let i=0;i<8;i++)f.click(500,300);assert.equal(f.foxes[0].hits,4);f.sell();f.click(500,300);assert.equal(f.foxes.length,0);assert.equal(f.inventory.fox,1)});
 
 test('permanent upgrades affect simulation',()=>{const f=new Farm(5,()=>.5,{warehouse:2,truck:2,well:2,bakery:2,cage:2});assert.equal(f.capacity,40);assert.equal(f.water,9);assert.equal(f.truckCapacity,20);assert.equal(f.captureHits,2);f.store('egg');f.machine(0);f.machine(0);assert.equal(f.machines[0].time,3);f.store('egg');f.sell();assert.equal(f.truck,4)});
@@ -15,9 +15,11 @@ test('advanced production consumes both ingredients and retains output while war
 test('helicopter delivers exactly four flour and incubator produces one hen',()=>{let f=new Farm(3,()=>.5);f.cash=500;let n=f.animals.length;assert.ok(f.orderFlour());assert.equal(f.orderFlour(),false);f.store('egg');assert.ok(f.hatch());assert.equal(f.hatch(),false);f.tick(6);assert.equal(f.inventory.flour,4);f.tick(6);assert.ok(f.hatch());assert.equal(f.animals.length,n+1);assert.equal(f.hatch(),false);assert.equal(f.inventory.flour,4)});
 test('early missions do not unlock advanced logistics',()=>{let f=new Farm(0);assert.equal(f.hatch(),false);assert.equal(f.orderFlour(),false);assert.equal(f.upgradeMachine(0),false)});
 
-test('first mission practice has no deadline or predators',()=>{let f=new Farm(0,()=>.5);f.training=true;f.tick(1);assert.equal(f.time,120);assert.equal(f.nextFox,Infinity);f.training=false;f.tick(1);assert.equal(f.time,119)});
+test('first mission practice has no deadline or predators',()=>{let f=new Farm(0,()=>.5);f.training=true;f.tick(1);assert.equal(f.time,0);assert.equal(f.nextFox,Infinity);f.training=false;f.tick(1);assert.equal(f.time,1)});
 
 test('exact cargo quantities preserve unselected stock',()=>{let f=new Farm();for(let i=0;i<5;i++)f.store('egg');for(let i=0;i<3;i++)f.store('milk');assert.equal(f.sellCargo({}),false);assert.ok(f.sellCargo({egg:2,milk:1}));assert.equal(f.inventory.egg,3);assert.equal(f.inventory.milk,2);assert.equal(f.cargo,65);assert.equal(f.sellCargo({egg:1}),false);f.tick(7);assert.equal(f.cash,215)});
 test('cargo rejects negative and fractional quantities',()=>{let f=new Farm();f.store('egg');assert.equal(f.sellCargo({egg:-1}),false);assert.equal(f.sellCargo({egg:.5}),false);assert.equal(f.inventory.egg,1)});
 
 test('oversized cargo cannot exceed truck capacity',()=>{let f=new Farm();for(let i=0;i<20;i++)f.store('egg');assert.ok(f.sellCargo({egg:999}));assert.equal(f.inventory.egg,8);assert.equal(f.cargo,180)});
+
+test('hens do not produce in the first five seconds',()=>{const f=new Farm(0,()=>.5);for(let i=0;i<50;i++)f.tick(.1);assert.equal(f.drops.length,0);for(let i=0;i<160;i++)f.tick(.1);assert.ok(f.drops.length<=2)});

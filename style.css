@@ -105,3 +105,7 @@ button:disabled{filter:saturate(.6)}
 #dispatchCargo:not(:disabled){box-shadow:0 3px #426a24,0 0 10px #8ebe5266}
 .pin:not(:disabled):active{transform:translate(-50%,-46%) scale(.97)}
 @media(prefers-reduced-motion:reduce){button,.transfer-row{transition:none}.transfer-flash,.transfer-flash .transfer-count{animation:none}}
+
+/* Stable HUD geometry and gentle click feedback. */
+#clock{display:flex;align-items:center;justify-content:center;gap:6px;min-width:108px;font-variant-numeric:tabular-nums;white-space:nowrap}.medal-clock{color:#ffdc76;font-size:12px;min-width:34px}.elapsed-clock{font:800 17px system-ui}#notice{height:40px;min-height:40px;max-height:40px;overflow:hidden}canvas{contain:layout paint}button:not(:disabled):active{filter:brightness(1.08);transform:translateY(1px)}#goals{pointer-events:auto}
+@media(max-width:700px){#clock{min-width:75px;gap:3px}.elapsed-clock{font-size:12px}.medal-clock{font-size:9px;min-width:23px}#notice{height:36px;min-height:36px;max-height:36px}}

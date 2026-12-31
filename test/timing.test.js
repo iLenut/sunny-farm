@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {medalFor,medalTargets,formatTime} from '../src/timing.js';
+test('medals have inclusive thresholds and no bronze deadline',()=>{let s={time:160};assert.equal(medalFor(s,160),3);assert.equal(medalFor(s,160.01),2);assert.equal(medalFor(s,240),2);assert.equal(medalFor(s,240.01),1);assert.equal(medalFor(s,10000),1);assert.equal(formatTime(160),'2:40')});

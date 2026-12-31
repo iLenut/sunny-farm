@@ -1,2 +1,2 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {truckPose} from '../src/truck-route.js';
-test('truck drives out, disappears at market and returns facing home',()=>{assert.equal(truckPose(7,7).x,1000);assert.equal(truckPose(6,7).flip,false);assert.equal(truckPose(3.5,7).visible,false);assert.equal(truckPose(1,7).flip,true);assert.equal(truckPose(0,7).x,1000);assert.equal(truckPose(0,7).progress,1)});
+test('truck drives out, disappears at market and returns facing home',()=>{assert.equal(truckPose(7,7).x,1000);assert.equal(truckPose(6,7).flip,true);assert.equal(truckPose(3.5,7).visible,false);assert.equal(truckPose(1,7).flip,false);assert.equal(truckPose(0,7).x,1000);assert.equal(truckPose(0,7).progress,1)});

@@ -1,7 +1,7 @@
 import {levels} from './levels.js';
 export const upgrades=[
-{key:'warehouse',name:'Warehouse',image:'buildings/warehouse',description:'Storage: 24 → 32 → 40 goods',costs:[2,4],values:['24','32','40']},
-{key:'truck',name:'Market truck',image:'buildings/truck',description:'Capacity: 12 → 16 → 20; faster trips',costs:[2,4],values:['12','16','20']},
+{key:'warehouse',name:'Warehouse',image:'buildings/warehouse',description:'Storage: 48 → 64 → 80 space',costs:[2,4],values:['48','64','80']},
+{key:'truck',name:'Market truck',image:'buildings/truck',description:'Capacity: 24 → 32 → 40 space; faster trips',costs:[2,4],values:['24','32','40']},
 {key:'well',name:'Water supply',image:'buildings/well',description:'Water: 5 → 7 → 9; faster refill',costs:[2,3],values:['5','7','9']},
 {key:'bakery',name:'Bakery',image:'buildings/bakery',description:'Production time reduced by 20% / 40%',costs:[2,3],unlock:1,values:['100%','80%','60%']},
 {key:'dairy',name:'Dairy',image:'buildings/dairy',description:'Production time reduced by 20% / 40%',costs:[2,3],unlock:2,values:['100%','80%','60%']},

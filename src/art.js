@@ -1,5 +1,5 @@
 // Illustrated sprite renderer. All world positions use the simulation's 1200×720 coordinate system.
-import {animals} from './model.js';import {waterRatio,approachFill} from './water-gauge.js';import {outlineMask,sameTarget} from './outline.js';
+import {animals} from './model.js';import {flightPose} from './flight.js';import {waterRatio,approachFill} from './water-gauge.js';import {outlineMask,sameTarget} from './outline.js';
 export const WIDTH=1200,HEIGHT=720;
 const images=new Map(),outlines=new Map();let hoverTarget=null,activeTarget=null;
 export const asset=key=>new URL('../assets/'+key+'.webp',import.meta.url).href;
@@ -64,3 +64,5 @@ export function drawInteraction(c,hover,pressed){
  const h=pressed?.kind==='ground'?pressed:hover?.kind==='ground'?hover:null;if(!h)return;
  c.save();c.strokeStyle='#e7d8ac';c.lineWidth=1.5;c.beginPath();c.arc(h.x,h.y,12,0,Math.PI*2);c.stroke();c.restore()
 }
+
+export function drawCollection(c,flights){for(const f of flights){const p=flightPose(f);const key=f.k==='fox'?'animals/fox':'goods/'+f.k;sprite(c,key,p.x,p.y+p.size*.42,p.size,p.size,false,p.alpha)}}

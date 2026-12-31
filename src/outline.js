@@ -8,4 +8,4 @@ export function outlineMask(image,w,h,thickness,color,makeCanvas){
  c.globalCompositeOperation='destination-out';c.drawImage(image,pad,pad,w,h);c.globalCompositeOperation='source-over';
  return {canvas:cv,pad};
 }
-export function sameTarget(a,b){if(!a||!b||a.kind!==b.kind)return false;if(a.entity||b.entity)return a.entity===b.entity;if(a.kind==='machine')return a.key===b.key;return a.kind!=='ground'}
+export function sameTarget(a,b){if(!a||!b||a.kind!==b.kind)return false;if(a.entity||b.entity)return a.entity===b.entity;if(a.kind==='machine'||a.kind==='output')return a.key===b.key;return a.kind!=='ground'}

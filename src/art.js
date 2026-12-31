@@ -1,10 +1,10 @@
 // Illustrated sprite renderer. All world positions use the simulation's 1200×720 coordinate system.
-import {animals} from './model.js';import {outlineMask,sameTarget} from './outline.js';
+import {animals,recipes} from './model.js';import {truckPose} from './truck-route.js';import {workshopOutput,workProgress} from './workshop.js';import {flightPose} from './flight.js';import {waterRatio,approachFill} from './water-gauge.js';import {outlineMask,sameTarget} from './outline.js';
 export const WIDTH=1200,HEIGHT=720;
 const images=new Map(),outlines=new Map();let hoverTarget=null,activeTarget=null;
 export const asset=key=>new URL('../assets/'+key+'.webp',import.meta.url).href;
 const names=['bakery','dairy','weaver'];
-const keys=['goods/coins','ui/build','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
+const keys=['ui/water','goods/coins','ui/build','campaign/ui_arrow','campaign/ui_spark','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
 export async function preload(){await Promise.all(keys.map(key=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images.set(key,img);resolve()};img.onerror=()=>reject(new Error('Missing artwork: '+key));img.src=asset(key)})))}
 function makeCanvas(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
 function sprite(c,key,x,y,w,maxHeight=Infinity,flip=false,alpha=1,bob=0,target=null,pose=null){const im=images.get(key);if(!im)return;let h=w*im.height/im.width;if(h>maxHeight){w*=maxHeight/h;h=maxHeight}c.save();c.translate(x,y+bob);c.scale(flip?-1:1,1);if(pose){c.rotate(pose.tilt||0);c.scale(1,pose.squash||1)}
@@ -18,23 +18,70 @@ function sprite(c,key,x,y,w,maxHeight=Infinity,flip=false,alpha=1,bob=0,target=n
 function label(c,text,x,y,good=false){c.font='bold 14px system-ui';c.textAlign='center';c.textBaseline='middle';let w=c.measureText(text).width+18;c.fillStyle=good?'#35792a':'#704627';c.strokeStyle='#ffdc86';c.lineWidth=2;c.beginPath();c.roundRect(x-w/2,y-11,w,22,10);c.fill();c.stroke();c.fillStyle='#fff7d9';c.fillText(text,x,y)}
 function price(c,x,y,n,build=false){c.save();let g=c.createLinearGradient(0,y-14,0,y+14);g.addColorStop(0,'#e1c59a');g.addColorStop(.38,'#9b7955');g.addColorStop(1,'#59422e');c.fillStyle=g;c.strokeStyle='#ffdfa0';c.lineWidth=2;c.beginPath();c.roundRect(x-40,y-13,80,26,13);c.fill();c.stroke();c.restore();if(build){c.save();c.translate(x-25,y);c.rotate(-.5);c.fillStyle='#704225';c.beginPath();c.roundRect(-2,-3,4,14,1);c.fill();c.fillStyle='#e7e0ce';c.strokeStyle='#473e35';c.lineWidth=1;c.beginPath();c.roundRect(-10,-9,20,8,2);c.fill();c.stroke();c.restore()}else sprite(c,'goods/coins',x-25,y+9,22,22);c.font='bold 15px system-ui';c.fillStyle='#fff9dc';c.textAlign='center';c.textBaseline='middle';c.fillText(String(n),x+8,y)}
 function meter(c,x,y,v){c.fillStyle='#51341f';c.beginPath();c.roundRect(x-23,y,46,6,3);c.fill();if(v>0){c.fillStyle=v<.25?'#ed6540':'#9edf53';c.beginPath();c.roundRect(x-22,y+1,44*Math.min(1,v),4,2);c.fill()}}
-let backdrop;
+let backdrop,warehouseFill=0,warehouseLastFarm=null,warehouseLastTime=0;
+let wellFill=1,wellFarm=null,wellTime=0;
+function wellGauge(c,f,t){
+ const ratio=waterRatio(f);
+ if(wellFarm!==f){wellFarm=f;wellFill=ratio;wellTime=t}
+ wellFill=f.refill?ratio:approachFill(wellFill,ratio,t-wellTime);wellTime=t;
+ const x=180,y=482,w=86,h=20;
+ c.save();c.beginPath();c.roundRect(x-w/2-3,y-h/2-3,w+6,h+6,10);c.fillStyle='#59422d';c.fill();c.strokeStyle='#e6c58e';c.lineWidth=2;c.stroke();
+ c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,7);c.clip();c.fillStyle='#213e45';c.fillRect(x-w/2,y-h/2,w,h);
+ if(wellFill>0){const edge=x-w/2+w*wellFill;const grad=c.createLinearGradient(0,y-h/2,0,y+h/2);grad.addColorStop(0,'#a2edfa');grad.addColorStop(.38,'#4eafd4');grad.addColorStop(1,'#176d9c');c.fillStyle=grad;c.beginPath();c.moveTo(x-w/2,y-h/2);for(let i=0;i<=6;i++){const yy=y-h/2+i*h/6;const ripple=wellFill>=.999?0:Math.sin(t*7+i*.95)*1.5*Math.min(1,wellFill*5);c.lineTo(edge+ripple,yy)}c.lineTo(x-w/2,y+h/2);c.closePath();c.fill();c.fillStyle='#dbfaff77';c.fillRect(x-w/2+3,y-h/2+3,Math.max(0,w*wellFill-6),2);}
+ c.restore();
+}
+
+function warehouseGauge(c,f,t){const ratio=f.count/f.capacity;if(warehouseLastFarm!==f){warehouseLastFarm=f;warehouseFill=ratio;warehouseLastTime=t}const dt=Math.max(0,Math.min(.2,t-warehouseLastTime));warehouseLastTime=t;warehouseFill+=(ratio-warehouseFill)*Math.min(1,dt*10);if(Math.abs(ratio-warehouseFill)<.005)warehouseFill=ratio;c.save();const x=1000,y=414,w=104;c.fillStyle='#503721';c.strokeStyle='#e6c187';c.lineWidth=2;c.beginPath();c.roundRect(x-w/2,y-13,w,34,8);c.fill();c.stroke();c.font='bold 14px system-ui';c.fillStyle='#fff4d5';c.textAlign='center';c.textBaseline='middle';c.fillText(f.count+' / '+f.capacity,x,y-3);c.fillStyle='#231d16';c.fillRect(x-w/2+7,y+6,w-14,8);c.fillStyle=ratio>=1?'#de6a46':ratio>=.8?'#efb94d':'#94ca5a';c.fillRect(x-w/2+7,y+6,(w-14)*warehouseFill,8);c.restore()}
+
 function scenery(){let cv=document.createElement('canvas');cv.width=WIDTH;cv.height=HEIGHT;let c=cv.getContext('2d');c.fillStyle='#6b9b42';c.fillRect(0,0,WIDTH,HEIGHT);c.drawImage(images.get('terrain/farm_ground'),0,0,WIDTH,HEIGHT);
 for(const [k,x,y,w] of [['pine',55,220,140],['tree',140,170,170],['tree',1010,155,170],['pine',1150,210,150],['bush',85,340,125],['flowers',1100,380,100],['rocks',65,560,95],['hay',1120,510,105],['flowers',780,690,130],['bush',70,705,145]])sprite(c,'terrain/'+k,x,y,w,170);
 sprite(c,'buildings/farmhouse',600,172,255,170);sprite(c,'buildings/coop',350,175,145,120);sprite(c,'buildings/barn',850,175,160,130);sprite(c,'buildings/warehouse',1000,513,155,120);sprite(c,'buildings/market',1090,690,145,110);return cv}
+
+function recipePlaque(c,x,y,r,available){
+ const w=r.extra?104:76;c.save();c.fillStyle='#59422b';c.strokeStyle=available?'#d9bc7a':'#9e8a68';c.lineWidth=1.5;c.beginPath();c.roundRect(x-w/2,y-14,w,28,9);c.fill();c.stroke();c.restore();
+ sprite(c,'goods/'+r.input,x-w/2+15,y+10,23,23,false,available?1:.5);
+ if(r.extra)sprite(c,'goods/'+r.extra,x-w/2+39,y+10,23,23,false,available?1:.5);
+ sprite(c,'campaign/ui_arrow',x+8,y+7,15,15);sprite(c,'goods/'+r.out,x+w/2-14,y+11,26,26,false,available?1:.55);
+}
+function workAnimation(c,i,x,t,progress){
+ c.save();c.globalAlpha=.12+.05*Math.sin(t*5);c.fillStyle='#ffcb6f';c.beginPath();c.ellipse(x,555,37,22,0,0,Math.PI*2);c.fill();c.restore();
+ for(let j=0;j<4;j++){const p=(t*.75+j*.25)%1;c.save();c.globalAlpha=(1-p)*.58;
+ if(i===0){c.fillStyle='#f8efd9';c.beginPath();c.ellipse(x+26+Math.sin(p*5)*9,474-p*48,5+p*10,4+p*7,0,0,Math.PI*2);c.fill()}
+ else if(i===1){c.fillStyle='#d5efff';c.beginPath();c.ellipse(x+Math.sin(t*5+j*2)*16,534-p*26,3+p*2,5+p*2,0,0,Math.PI*2);c.fill()}
+ else {c.strokeStyle='#e7d79a';c.lineWidth=2;c.beginPath();c.moveTo(x-25+50*p,541);c.lineTo(x-21+50*p,552);c.stroke()}c.restore();}
+ const y=600;c.save();c.fillStyle='#4b3320';c.strokeStyle='#d9b677';c.lineWidth=1.5;c.beginPath();c.roundRect(x-42,y-6,84,12,6);c.fill();c.stroke();if(progress>0){c.fillStyle='#a5d363';c.beginPath();c.roundRect(x-39,y-3,78*progress,6,3);c.fill()}c.restore();
+}
+function readyProduct(c,o,t){
+ const bob=Math.sin(t*5)*3;c.save();c.fillStyle='#8c6237';c.strokeStyle='#e8ca85';c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y+20,29,9,0,0,Math.PI*2);c.fill();c.stroke();c.restore();
+ sprite(c,'goods/'+o.k,o.x,o.y+19,55,50,false,1,bob,{kind:'output',key:o.key});
+ sprite(c,'campaign/ui_spark',o.x+24,o.y-12,18,18,false,.6+.4*Math.sin(t*6)**2);
+}
 export function draw(c,f,t,hover=null,pressed=null){hoverTarget=hover;activeTarget=pressed;if(!images.size)return;if(!backdrop&&images.has('terrain/farm_ground'))backdrop=scenery();if(backdrop)c.drawImage(backdrop,0,0);if(!f)return;
 // Warehouse capacity is visible even without opening its menu.
-label(c,f.count+'/'+f.capacity,1000,414,f.count<f.capacity);meter(c,1000,427,f.count/f.capacity);
-sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});label(c,f.refill?Math.ceil(f.refill)+'s':f.water+'/'+f.waterMax,180,484);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);
-for(let i=0;i<f.spec.unlock;i++){let x=320+160*i,m=f.machines[i],k=names[i],n=f.upgrades[k];sprite(c,m.owned&&(n||m.advanced)?'upgrades/'+k+'_'+Math.min(3,1+n+(m.advanced?1:0)):'buildings/'+k,x,588,150,130,false,m.owned?1:.48,0,{kind:'machine',key:i});if(!m.owned)price(c,x,598,[80,140,160][i],true);else label(c,m.ready?'Collect!':m.time?Math.ceil(m.time)+'s':'▶',x,598,m.ready);if(m.time)meter(c,x,615,1-m.time/m.duration);if(m.ready&&m.output)sprite(c,'goods/'+m.output,x,490,48,48,false,1,Math.sin(t*5)*3)}
-let p=f.truck?1-f.truck/f.truckDuration:0,dx=f.truck?Math.sin(p*Math.PI)*310:0;let truckKey=f.upgrades.truck?'upgrades/truck_2':'buildings/truck';sprite(c,truckKey,1000+dx,588,145,110,p<.5,1,0,f.truck?null:{kind:'sell'});if(!f.truck)label(c,'Load',1000,599,true);else if(dx<140)label(c,'Returning '+Math.ceil(f.truck)+'s',1000+dx,599);
-if(f.level>=3){sprite(c,'upgrades/incubator',830,600,115,100,false,1,0,{kind:'hatch'});if(f.incubatorReady)label(c,'Hen ready!',830,610,true);else if(f.incubator)label(c,Math.ceil(f.incubator)+'s',830,610);if(f.supply>0)sprite(c,'upgrades/helicopter',1120-((6-f.supply)/6)*330,210,155,100,false,1,Math.sin(t*12)*3)}
-for(let g of f.grass){let w=16+g.hp*19;sprite(c,'terrain/grass_'+(1+Math.floor(g.x+g.y)%3),g.x,g.y+10,w,40)}
+warehouseGauge(c,f,t);
+sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);if(!f.refill&&!f.water){const urgent=t<(f.wellHintUntil||0);sprite(c,'ui/water',180,354,urgent?48:34,48,false,.8+.2*Math.sin(t*5),-Math.abs(Math.sin(t*4))*8);}
+for(let i=0;i<f.spec.unlock;i++){
+ const x=320+160*i,m=f.machines[i],k=names[i],n=f.upgrades[k],r=f.recipe(i);
+ sprite(c,m.owned&&(n||m.advanced)?'upgrades/'+k+'_'+Math.min(3,1+n+(m.advanced?1:0)):'buildings/'+k,x,588,150,130,false,m.owned?1:.48,0,{kind:'machine',key:i});
+ if(!m.owned){price(c,x,598,recipes[i].cost,true);continue}
+ if(m.time){workAnimation(c,i,x,t,workProgress(m));continue}
+ if(!m.ready)recipePlaque(c,x,598,r,!!f.inventory[r.input]&&(!r.extra||!!f.inventory[r.extra]));
+}
+const trip=truckPose(f.truck,f.truckDuration),truckKey=f.upgrades.truck?'upgrades/truck_2':'buildings/truck';
+ c.save();c.beginPath();c.rect(0,0,WIDTH,HEIGHT);c.clip();
+ if(trip.visible){if(f.truck){for(let j=0;j<3;j++){const v=(t*4+j/3)%1;c.save();c.globalAlpha=(1-v)*.28;c.fillStyle='#e2c18b';c.beginPath();c.ellipse(trip.x+(trip.flip?1:-1)*(48+v*34),590,4+v*9,3+v*4,0,0,Math.PI*2);c.fill();c.restore()}}
+ sprite(c,truckKey,trip.x,588,145,110,trip.flip,1,f.truck?-Math.abs(Math.sin(t*18))*1.6:0,f.truck?null:{kind:'sell'});}
+ c.restore();
+ if(!f.truck)sprite(c,'campaign/ui_arrow',1000,615,32,28);
+ else{c.save();c.globalAlpha=.55;sprite(c,truckKey,1000,583,68,54);c.restore();c.save();c.lineWidth=5;c.strokeStyle='#59442a';c.beginPath();c.arc(1000,550,34,0,Math.PI*2);c.stroke();c.strokeStyle='#f0da86';c.beginPath();c.arc(1000,550,34,-Math.PI/2,-Math.PI/2+Math.PI*2*trip.progress);c.stroke();c.restore();}
+if(f.spec.hatch){sprite(c,'upgrades/incubator',830,600,115,100,false,1,0,{kind:'hatch'});if(f.incubatorReady)sprite(c,'animals/hen',830,550,48,48,false,1,Math.sin(t*5)*3);else if(f.incubator)meter(c,830,610,1-f.incubator/12);if(f.supply>0)sprite(c,'upgrades/helicopter',1120-((6-f.supply)/6)*330,210,155,100,false,1,Math.sin(t*12)*3)}
+for(let g of f.grass){let w=16+Math.min(4.5,g.hp)*19;sprite(c,'terrain/grass_'+(1+Math.floor(g.x+g.y)%3),g.x,g.y+10,w,40)}
 const list=[...f.animals.map(a=>({a,isFox:false})),...f.foxes.map(a=>({a,isFox:true}))].sort((p,q)=>p.a.y-q.a.y);
 for(let {a,isFox} of list){let moving=isFox?a.hits<f.captureHits-1:a.moving,faceRight=Math.cos(a.angle||0)>=0;let key='animals/'+(isFox&&a.hits?'fox_angry':a.k);let w=a.k==='hen'?68:isFox?100:a.k==='cow'?115:100;const running=isFox?moving:a.activity==='run',eating=!isFox&&a.activity==='eat';const phase=t*(running?19:eating?13:8)+a.x*.04;let bob=running?-Math.abs(Math.sin(phase))*8:moving?-Math.abs(Math.sin(phase))*2:eating?0:Math.sin(t*2+a.x)*.6;const pose={tilt:eating?.13+.15*Math.sin(phase):running?.12:0,squash:eating?1-.12*(.5+.5*Math.sin(phase)):1};if(running){c.save();c.fillStyle='#c6a67477';for(let j=0;j<3;j++){const p=(t*3+j/3)%1;c.globalAlpha=(1-p)*.6;c.beginPath();c.arc(a.x-Math.cos(a.angle||0)*(12+p*28),a.y-Math.sin(a.angle||0)*(12+p*28)+10,2+p*4,0,Math.PI*2);c.fill()}c.restore()}
 sprite(c,key,a.x,a.y+14,w,a.k==='hen'?68:100,a.k==='cow'||a.k==='sheep'?faceRight:!faceRight,1,bob,{kind:isFox?'fox':'animal',entity:a},pose);
 if(isFox){if(a.hits>=f.captureHits-1)sprite(c,'upgrades/cage',a.x,a.y+17,99,90,false,1,0,{kind:'fox',entity:a});label(c,a.hits+'/'+f.captureHits,a.x,a.y-65,true)}else {if(eating){c.save();c.fillStyle='#8cbd42';for(let j=0;j<3;j++){let p=(t*5+j/3)%1;c.globalAlpha=1-p;c.beginPath();c.ellipse(a.x+(faceRight?1:-1)*(12+p*10),a.y-8-p*17,3,1.8,p*3,0,Math.PI*2);c.fill()}c.restore()}if(a.hunger<70)meter(c,a.x,a.y-(a.k==='hen'?53:77),a.hunger/100);if(a.production/animals[a.k].period>.8){c.save();c.fillStyle='#ffe2a1';c.beginPath();c.arc(a.x+20,a.y-25,5,0,Math.PI*2);c.fill();c.restore()}}}
-// Pickups are rendered above animals, matching collection priority.
+for(let i=0;i<f.spec.unlock;i++){const o=workshopOutput(f,i);if(o)readyProduct(c,o,t)}
+// Ground pickups render last, matching hit priority.
 for(let d of f.drops){let bob=Math.sin(t*5+d.x)*3,alpha=d.life<5?.6+.4*Math.abs(Math.sin(t*7)):1;sprite(c,'goods/'+d.k,d.x,d.y+12,48,48,false,alpha,bob,{kind:'drop',entity:d})}
 }
 // No repeated terrain: a quiet, matte olive surround frames the original map.
@@ -46,7 +93,6 @@ export function drawMargins(c,w,h,scale,x,y){
  const fw=WIDTH*scale,fh=HEIGHT*scale;g.shadowColor='#080e0b99';g.shadowBlur=22;g.fillStyle='#19291e';g.fillRect(x-2,y-2,fw+4,fh+4);g.shadowBlur=0;g.strokeStyle='#a99a6d';g.lineWidth=1;g.strokeRect(x-.5,y-.5,fw+1,fh+1);surround={key,cv}}
  c.drawImage(surround.cv,0,0);
 }
-export function drawInteraction(c,hover,pressed){
- const h=pressed?.kind==='ground'?pressed:hover?.kind==='ground'?hover:null;if(!h)return;
- c.save();c.strokeStyle='#e7d8ac';c.lineWidth=1.5;c.beginPath();c.arc(h.x,h.y,12,0,Math.PI*2);c.stroke();c.restore()
-}
+// Cursor rendering is handled independently of sprite highlights.
+
+export function drawCollection(c,flights){for(const f of flights){const p=flightPose(f);const key=f.k==='fox'?'animals/fox':'goods/'+f.k;sprite(c,key,p.x,p.y+p.size*.42,p.size,p.size,false,p.alpha)}}

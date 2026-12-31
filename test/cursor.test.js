@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {cursorPose,drawGameCursor} from '../src/cursor.js';
+test('cursor follows the actual pointer, not target center',()=>{const p=cursorPose({kind:'machine',x:320,y:580},{x:299,y:530},false,1000);assert.equal(p.x,299);assert.equal(p.y,530);assert.equal(p.plant,false);assert.equal(p.scale,1)});
+test('plant cursor reacts to press without changing hotspot',()=>{const p=cursorPose({kind:'ground'},{x:500,y:300},true,1200);assert.equal(p.plant,true);assert.equal(p.scale,.88);assert.equal(p.x,500);assert.equal(p.y,300);assert.equal(cursorPose(null,{x:1,y:2},false,0),null)});
+test('both cursor modes render with balanced canvas state',()=>{let depth=0;const c=new Proxy({save(){depth++},restore(){depth--}},{get(o,k){return o[k]||(()=>{})}});for(const kind of ['ground','drop']){drawGameCursor(c,cursorPose({kind},{x:10,y:20},true,1000));assert.equal(depth,0)}});

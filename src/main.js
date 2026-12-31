@@ -88,7 +88,7 @@ const good=k=>k==='fox'?'animals/fox':'goods/'+k;
 const row=(...parts)=>'<div class="tip-row">'+parts.join('')+'</div>';
 const recipeIcons=r=>row(item(good(r.input),1),r.extra?'<span>+</span>'+item(good(r.extra),1):'',arrow(),item(good(r.out),1));
 function visualTip(f,type,key){switch(type){
-case 'machine':{const i=Number(key),m=f.machines[i],r=f.recipe(i);return recipeIcons(r)+(!m.owned?row(item('ui/hammer'),item('goods/coins',recipes[i].cost)):m.ready?row(item(good(m.output)),icon('campaign/ui_check','tip-arrow')):m.time?row(item('ui/timer_reference',Math.ceil(m.time))):row(item('buildings/warehouse'),item(good(r.input),f.inventory[r.input]),r.extra?item(good(r.extra),f.inventory[r.extra]):''))+row(item('ui/timer_reference',r.period),item('goods/coins',goods[r.out][1]));}
+case 'machine':{const i=Number(key),m=f.machines[i],r=f.recipe(i);return recipeIcons(r)+(!m.owned?row(item('ui/hammer'),item('goods/coins',recipes[i].cost)):m.ready?row(item(good(m.output)),icon('campaign/ui_check','tip-arrow')):m.time?row(item('ui/timer_reference',Math.ceil(m.time))):row(item('buildings/warehouse'),item(good(r.input),f.inventory[r.input]),r.extra?item(good(r.extra),f.inventory[r.extra]):''))+row(item('ui/timer_reference',r.period),item('goods/coins',f.productPrices()[r.out][1]));}
 case 'upgradeMachine':return recipeIcons(f.recipeOptions(Number(key))[1])+row(item('ui/hammer'),item('goods/coins',f.upgradeCost(Number(key))));
 case 'stage':return recipeIcons(f.recipe(Number(key)))+recipeIcons(f.recipeOptions(Number(key))[f.nextStage(Number(key))-1]);
 case 'buy':{const a=animals[key];return row(item('goods/coins',a.cost),arrow(),item('animals/'+key))+row(item('animals/'+key),arrow(),item(good(a.product)),item('ui/timer_reference',a.period));}

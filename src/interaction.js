@@ -5,7 +5,7 @@ export function worldTarget(f,x,y){
  const i=Math.round((x-320)/160);
  if(y>460&&y<625&&i>=0&&i<f.spec.unlock&&Math.abs(x-(320+i*160))<65)return {kind:'machine',key:i,x:320+i*160,y:575,r:70};
  if(f.level>=3&&x>775&&x<885&&y>515&&y<625)return {kind:'hatch',x:830,y:588,r:60};
- if(x>925&&x<1075&&y>500&&y<625&&!f.truck)return {kind:'sell',x:1000,y:575,r:70};
+ if(x>925&&x<1075&&y>513&&y<615&&!f.truck)return {kind:'sell',x:1000,y:575,r:70};
  const animal=f.animals?.find(a=>Math.abs(x-a.x)<35&&y>a.y-65&&y<a.y+20);if(animal)return {kind:'animal',entity:animal,x:animal.x,y:animal.y};
  if(x>=240&&x<=930&&y>=190&&y<=500)return {kind:'ground',x,y,r:23};
  return null;

@@ -5,7 +5,7 @@
 #farm-stage{width:100%;height:100%;position:relative;overflow:hidden}
 #farm-stage #field{position:absolute;inset:0;width:100%;height:100%}
 #game-hud{position:absolute;z-index:3;pointer-events:none;--u:1px;color:#fff4cf;font-family:Georgia,serif}
-#game-hud button,#game-hud #goals,#game-hud #stock,#game-hud #money,#game-hud #clock{pointer-events:auto}
+ #game-hud button,#game-hud #goals,#game-hud #money,#game-hud #clock{pointer-events:auto}
 #game-hud button{touch-action:manipulation}
 #game-hud .mission-ribbon{position:absolute;top:calc(7 * var(--u));left:50%;transform:translateX(-50%);white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis;font:bold clamp(11px,calc(19 * var(--u)),23px) Georgia;letter-spacing:.3px;color:#fff0bd;background:linear-gradient(#725232,#442e1b);border:1px solid #d5ad69;border-radius:4px 4px 11px 11px;padding:calc(4 * var(--u)) calc(20 * var(--u));box-shadow:0 3px 4px #35241455;text-shadow:0 1px #352414}
 #game-hud #farm-top{position:absolute;inset:calc(40 * var(--u)) calc(20 * var(--u)) auto;display:flex;align-items:flex-start;justify-content:space-between;gap:calc(12 * var(--u));background:none;border:0;padding:0;min-width:0}
@@ -17,7 +17,6 @@
 #game-hud #shop{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:calc(10 * var(--u));max-width:none;min-width:0;flex:1;overflow:visible}
 #game-hud #shop .animal-token{position:relative;flex:0 0 calc(82 * var(--u));width:calc(82 * var(--u));min-width:0;height:calc(85 * var(--u));padding:0;background:radial-gradient(ellipse at 50% 65%,#fbebb9 0%,#d1a76b 66%,#805832 100%);border:2px solid #f0d091;border-radius:calc(18 * var(--u));box-shadow:inset 0 0 0 2px #8b5a31,0 3px 4px #362b1966}
 #game-hud #shop .animal-token>img{width:88%;height:77%;object-fit:contain;margin:0 auto;filter:drop-shadow(0 2px 1px #56391b44)}
-#game-hud .herd-count{position:absolute;right:2px;top:2px;min-width:calc(18 * var(--u));padding:0 3px;color:#fff6ce;background:#52673a;border:1px solid #d7ce92;border-radius:10px;font:800 clamp(9px,calc(13 * var(--u)),16px) system-ui}
 #game-hud #shop .price{position:absolute;bottom:calc(-7 * var(--u));left:50%;transform:translateX(-50%);font:800 clamp(9px,calc(16 * var(--u)),20px) system-ui;white-space:nowrap;padding:1px calc(7 * var(--u));min-width:70%;border:1px solid #f3d28b;background:linear-gradient(#9b7245,#4b321f)}
 #game-hud #shop .price img{width:calc(19 * var(--u))!important;height:calc(19 * var(--u))!important}
 #game-hud .game-tools{position:absolute;right:calc(20 * var(--u));top:calc(102 * var(--u));display:flex;gap:calc(4 * var(--u));padding:0;background:none;flex-wrap:nowrap}
@@ -34,17 +33,7 @@
 #game-hud #work .mini{font-size:clamp(7px,calc(9 * var(--u)),11px)}
 #game-hud #work .recipe-preview{padding:0;font-size:10px}#game-hud #work .recipe-preview img{width:calc(15 * var(--u));height:calc(15 * var(--u))}
 #game-hud #work .logistics{display:flex;flex-direction:column}
-#game-hud #stock{flex:1 1 calc(230 * var(--u));max-width:calc(430 * var(--u));display:flex;flex-direction:column;gap:calc(4 * var(--u));justify-content:center;align-items:stretch}
-#game-hud #stock h3{display:flex;justify-content:space-between;margin:0;font:800 clamp(9px,calc(13 * var(--u)),15px) system-ui;text-transform:none;color:#fce5b5}
-#game-hud #stock .stock-list{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:calc(3 * var(--u));min-height:0}
-#game-hud #stock .stock-tile{min-width:0;flex:0 0 auto;padding:0;border:1px solid #b98b51;border-radius:5px;background:#442d1c99}
-#game-hud #stock .stock-tile>button{padding:1px;min-height:0;min-width:0;gap:1px}
-#game-hud #stock .stock-tile>button img{width:calc(29 * var(--u))!important;height:calc(29 * var(--u))!important}
-#game-hud #stock .stock-tile>button b{font:800 clamp(9px,calc(15 * var(--u)),18px) system-ui}
 #game-hud .stock-meter{height:calc(10 * var(--u));min-height:5px}
-#game-hud #market{flex:0 0 calc(75 * var(--u));display:grid;place-items:center;padding:0;background:none;border:0;box-shadow:none}
-#game-hud #market .truck-token{display:grid;place-items:center;padding:2px;width:100%;height:100%;background:linear-gradient(#d8e899,#87ae4a)!important;border:2px solid #f2dda4;border-radius:calc(12 * var(--u));font:800 clamp(10px,calc(15 * var(--u)),18px) system-ui}
-#game-hud #market .truck-token img{width:90%;height:calc(43 * var(--u));object-fit:contain}
 #game-hud #goals{display:flex;align-items:center;justify-content:center;flex:0 1 auto;gap:calc(4 * var(--u));min-width:0;max-width:36%;overflow-x:auto;overflow-y:hidden}
 #game-hud #goals>b{display:none}
 #game-hud #goals>span{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:1px;padding:1px 3px 6px;min-width:calc(49 * var(--u));flex:0 0 auto;font-size:0}
@@ -66,6 +55,16 @@
 #game-hud .game-tools{top:calc(-72 * var(--u));right:0}
 #game-hud #farm-bottom{bottom:calc(-110 * var(--u));max-height:none;min-height:calc(95 * var(--u));flex-wrap:wrap}
 #game-hud #work{max-width:100%;flex-basis:100%}
-#game-hud #stock{min-width:70px}#game-hud #goals{max-width:45%}
 #game-hud #notice{bottom:calc(30 * var(--u))}
 }
+
+/* World-first controls: animal art and a price plaque, no redundant store buttons. */
+#game-hud #shop .animal-token{border:0;background:transparent;box-shadow:none;border-radius:8px;height:calc(87 * var(--u))}
+#game-hud #shop .animal-token>img{width:100%;height:90%;filter:drop-shadow(0 2px 2px #30210c66)}
+#game-hud #shop .animal-token .price{bottom:0;min-width:60%;padding:1px calc(7 * var(--u))}
+#game-hud #shop .animal-token:not(:disabled):hover{outline:0}
+#game-hud #shop .animal-token:not(:disabled):hover>img{filter:drop-shadow(1px 0 #ffe6a1) drop-shadow(-1px 0 #ffe6a1) drop-shadow(0 1px #ffe6a1) drop-shadow(0 -1px #ffe6a1)}
+#game-hud #shop .animal-token:not(:disabled):active{outline:0}
+#game-hud #shop .animal-token:not(:disabled):active>img{filter:drop-shadow(2px 0 #fff5b8) drop-shadow(-2px 0 #fff5b8) drop-shadow(0 2px #fff5b8) drop-shadow(0 -2px #fff5b8)}
+#game-hud #farm-bottom{justify-content:space-between}
+#game-hud #goals{margin-left:auto}

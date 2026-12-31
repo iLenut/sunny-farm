@@ -77,3 +77,28 @@
 #overlay[hidden]{display:none}
 #dialog{width:min(94vw,520px);max-height:92dvh;overflow:auto}
 #dialog.wide{width:min(94vw,880px)}
+
+/* Icon-first world HUD. */
+#game-hud .mission-ribbon{display:flex;align-items:center;gap:4px;padding:2px 8px;top:3px}
+#game-hud .mission-ribbon img{width:calc(24 * var(--u));height:calc(24 * var(--u));object-fit:contain}
+#game-hud #clock{display:grid;grid-template-columns:calc(26 * var(--u)) auto;grid-template-rows:auto auto;gap:1px 3px}
+#game-hud #clock>img{grid-row:1/3;width:100%;height:auto;object-fit:contain}
+#game-hud .medal-clock{display:flex;justify-content:center;gap:1px}
+#game-hud .medal-clock img{width:calc(14 * var(--u));height:calc(14 * var(--u));object-fit:contain}
+#game-hud .game-tools button:not(#speed){width:calc(35 * var(--u));height:calc(35 * var(--u));padding:0;background:transparent;border:0;box-shadow:none;font-size:0}
+#game-hud .game-tools button img{width:100%;height:100%;object-fit:contain}
+#game-hud .game-tools #sound[data-audio-state="off"] img{filter:grayscale(1);opacity:.5}
+#game-hud .game-tools #sound[data-audio-state="locked"] img{opacity:.7}
+#game-hud #goals>span .goal-check{position:absolute;right:0;top:0;width:calc(18 * var(--u));height:calc(18 * var(--u))}
+#game-hud #farm-bottom #work{background:none;border:0;box-shadow:none;max-width:60%;padding:0}
+#game-hud #work .work-unit{flex:0 0 auto}
+#game-hud #work .art-action{position:relative;width:calc(70 * var(--u));height:calc(64 * var(--u));background:none;border:0;box-shadow:none;padding:0}
+#game-hud #work .art-action>img{width:100%;height:88%;object-fit:contain}
+#game-hud #work .art-action .price{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(9px,calc(13 * var(--u)),16px)}
+#game-hud #work .art-action .price img{width:calc(15 * var(--u))!important;height:calc(15 * var(--u))!important}
+#game-hud #work .art-action .action-mark{position:absolute;bottom:0;right:0;width:30%;height:30%}
+#game-hud #farm-bottom{bottom:calc(8 * var(--u));flex-wrap:nowrap}
+#dialog .transfer-heading h2{font:bold 20px Georgia}
+#dialog .transfer-caption{display:none}
+#dialog .transfer-row{background:#fff0c966;border-color:#bb935c}
+#dialog .transfer-buttons button{border-radius:8px}

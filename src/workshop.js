@@ -1,0 +1,3 @@
+export function workshopOutput(f,i){const m=f.machines?.[i];return m?.ready&&m.output?{kind:'output',key:i,x:320+160*i,y:483,k:m.output}:null}
+export function outputAt(f,x,y){for(let i=0;i<f.spec.unlock;i++){const o=workshopOutput(f,i);if(o&&Math.abs(x-o.x)<=30&&Math.abs(y-o.y)<=30)return o}return null}
+export function workProgress(m){return m.time>0&&m.duration>0?Math.max(0,Math.min(1,1-m.time/m.duration)):0}

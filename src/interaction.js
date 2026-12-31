@@ -1,6 +1,8 @@
+import {outputAt} from './workshop.js';
 // Shared world hit regions for pointer feedback and interaction.
 export function worldTarget(f,x,y){
  const hit=f.target(x,y);if(hit)return {...hit,x:hit.entity.x,y:hit.entity.y,r:hit.kind==='fox'?48:27};
+ const output=outputAt(f,x,y);if(output)return output;
  if(x>115&&x<245&&y>345&&y<520)return {kind:'fill',x:180,y:465,r:65};
  const i=Math.round((x-320)/160);
  if(y>460&&y<625&&i>=0&&i<f.spec.unlock&&Math.abs(x-(320+i*160))<65)return {kind:'machine',key:i,x:320+i*160,y:575,r:70};

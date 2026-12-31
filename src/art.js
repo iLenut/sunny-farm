@@ -47,11 +47,15 @@ for(const [k,x,y,w] of [['pine',55,220,140],['tree',140,170,170],['tree',1010,15
 sprite(c,'buildings/farmhouse',600,172,255,170);sprite(c,'buildings/coop',350,175,145,120);sprite(c,'buildings/barn',850,175,160,130);sprite(c,'buildings/warehouse',1000,513,155,120);sprite(c,'buildings/market',1090,690,145,110);return cv}
 
 function recipePlaque(c,x,y,r,available){
- const w=r.extra?104:76;c.save();c.fillStyle='#59422b';c.strokeStyle=available?'#d9bc7a':'#9e8a68';c.lineWidth=1.5;c.beginPath();c.roundRect(x-w/2,y-14,w,28,9);c.fill();c.stroke();c.restore();
- sprite(c,'goods/'+r.input,x-w/2+15,y+10,23,23,false,available?1:.5);
- if(r.extra)sprite(c,'goods/'+r.extra,x-w/2+39,y+10,23,23,false,available?1:.5);
- sprite(c,'campaign/ui_arrow',x+8,y+7,15,15);sprite(c,'goods/'+r.out,x+w/2-14,y+11,26,26,false,available?1:.55);
+ const w=r.extra?136:96;
+ c.save();c.fillStyle='#59422b';c.strokeStyle=available?'#d9bc7a':'#9e8a68';c.lineWidth=1.5;c.beginPath();c.roundRect(x-w/2,y-14,w,28,9);c.fill();c.stroke();c.restore();
+ const left=x-w/2,arrowX=r.extra?x+20:x;
+ sprite(c,'goods/'+r.input,left+16,y+10,23,23,false,available?1:.5);
+ if(r.extra){sprite(c,'goods/'+r.extra,left+47,y+10,23,23,false,available?1:.5);c.save();c.fillStyle='#ffdf91';c.font='bold 11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('+',left+32,y);c.restore()}
+ c.save();c.translate(arrowX,y);c.fillStyle='#c9ef81';c.strokeStyle='#405d25';c.lineWidth=1;c.lineJoin='round';c.beginPath();c.moveTo(-9,-3);c.lineTo(1,-3);c.lineTo(1,-7);c.lineTo(9,0);c.lineTo(1,7);c.lineTo(1,3);c.lineTo(-9,3);c.closePath();c.fill();c.stroke();c.restore();
+ sprite(c,'goods/'+r.out,x+w/2-16,y+11,26,26,false,available?1:.55);
 }
+
 function workAnimation(c,i,x,t,progress){
  c.save();c.globalAlpha=.12+.05*Math.sin(t*5);c.fillStyle='#ffcb6f';c.beginPath();c.ellipse(x,555,37,22,0,0,Math.PI*2);c.fill();c.restore();
  for(let j=0;j<4;j++){const p=(t*.75+j*.25)%1;c.save();c.globalAlpha=(1-p)*.58;
@@ -78,7 +82,7 @@ for(let i=0;i<f.spec.unlock;i++){
 }
 const trip=truckPose(f.truck,f.truckDuration),truckKey=f.upgrades.truck?'upgrades/truck_2':'buildings/truck';
  c.save();c.beginPath();c.rect(0,0,WIDTH,HEIGHT);c.clip();
- if(trip.visible){if(f.truck){for(let j=0;j<3;j++){const v=(t*4+j/3)%1;c.save();c.globalAlpha=(1-v)*.28;c.fillStyle='#e2c18b';c.beginPath();c.ellipse(trip.x+(trip.flip?1:-1)*(48+v*34),590,4+v*9,3+v*4,0,0,Math.PI*2);c.fill();c.restore()}}
+ if(trip.visible){if(f.truck){for(let j=0;j<3;j++){const v=(t*4+j/3)%1;c.save();c.globalAlpha=(1-v)*.28;c.fillStyle='#e2c18b';c.beginPath();c.ellipse(trip.x+(trip.phase==='outbound'?-1:1)*(48+v*34),590,4+v*9,3+v*4,0,0,Math.PI*2);c.fill();c.restore()}}
  sprite(c,truckKey,trip.x,588,145,110,trip.flip,1,f.truck?-Math.abs(Math.sin(t*18))*1.6:0,f.truck?null:{kind:'sell'});}
  c.restore();
  if(!f.truck)sprite(c,'campaign/ui_arrow',1000,615,32,28);

@@ -96,6 +96,23 @@ warehouseGauge(c,f,t);
 sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);if(!f.refill&&!f.water&&t<(f.wellHintUntil||0)){sprite(c,'ui/water',180,354,48,48,false,.8+.2*Math.sin(t*5),-Math.abs(Math.sin(t*4))*8);}
 for(let i=0;i<f.workshops.length;i++){
  const r=f.recipe(i),x=r.x,m=f.machines[i];c.save();c.translate(x,r.y);c.scale(r.scale,r.scale);c.translate(-x,-588);
+ const age=m.buildAt==null?Infinity:f.elapsed-m.buildAt;
+ if(age<1.2){
+  const p=Math.max(0,age/1.2),rise=1-Math.pow(1-p,3);
+  c.save();
+  c.fillStyle='#77503455';c.beginPath();c.ellipse(x,586,65,13,0,0,Math.PI*2);c.fill();
+  // Reveal the building from its foundation upward, with timber scaffold and dust.
+  c.save();c.beginPath();c.rect(x-80,588-135*rise,160,135*rise+2);c.clip();
+  sprite(c,r.art,x,588,150,130,false,1,0);c.restore();
+  c.globalAlpha=Math.min(1,(1-p)*3);c.strokeStyle='#a26c37';c.lineWidth=4;c.lineCap='round';
+  for(const dx of [-60,60]){c.beginPath();c.moveTo(x+dx,588);c.lineTo(x+dx,588-95*rise);c.stroke()}
+  c.beginPath();c.moveTo(x-64,588-45*rise);c.lineTo(x+64,588-45*rise);c.moveTo(x-64,588-90*rise);c.lineTo(x+64,588-90*rise);c.stroke();
+  c.globalAlpha=1;
+  for(let j=0;j<10;j++){const v=(p*2.1+j*.137)%1,dx=Math.sin(j*2.4)* (24+v*47);c.globalAlpha=(1-v)*.55*Math.min(1,(1-p)*4);c.fillStyle=j%2?'#e7c591':'#c6a06b';c.beginPath();c.ellipse(x+dx,583-v*24,5+v*10,3+v*6,0,0,Math.PI*2);c.fill()}
+  c.globalAlpha=1;
+  c.save();c.translate(x+43,588-105*rise);c.rotate(Math.sin(p*32)*.45);sprite(c,'ui/hammer',0,14,30,30,false,Math.min(1,(1-p)*5));c.restore();
+  c.restore();c.restore();continue;
+ }
  sprite(c,r.art,x,588,150,130,false,m.owned?1:.48,0,{kind:'machine',key:i});
  if(!m.owned){price(c,x,598,r.cost,true);c.restore();continue}
  if(m.time){workAnimation(c,names.indexOf(r.family),x,t,workProgress(m));c.restore();continue}

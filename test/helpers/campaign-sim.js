@@ -24,9 +24,9 @@ export function simulateCampaignLevel(Farm,level,seed,owned={}){
  if(r){const downstream=recipes.filter(v=>v.i!==i&&needs[v.out]>0&&(v.input===r.input||v.extra===r.input));if(downstream.some(v=>v.i>i&&f.machines[v.i].owned&&(f.inventory[r.input]||0)<2&&(f.inventory[v.input]||0)>0&&(v.extra===r.input||v.extra&&(f.inventory[v.extra]||0)>0)))continue;f.machine(i)}
  }
  if(!f.truck){
- const req={};for(const [k,v] of Object.entries(f.inventory)){const keep=f.cash<30?0:Math.min(3,needs[k]||0);if(v>keep)req[k]=v-keep}
+ const req={};for(const [k,v] of Object.entries(f.inventory)){const keep=f.cash<30?0:Math.min(f.count>f.capacity-8?1:3,needs[k]||0);if(v>keep)req[k]=v-keep}
  const count=Object.values(req).reduce((a,b)=>a+b,0);
- if(count>=3||f.count>f.capacity-4||count>0&&f.cash<80||count>0&&Object.entries(goals).every(([k,v])=>k==='cash'||(f.made[k]||0)>=v))f.sellCargo(req);
+ if(count>=3||f.count>f.capacity-8||count>0&&f.cash<80||count>0&&Object.entries(goals).every(([k,v])=>k==='cash'||(f.made[k]||0)>=v))f.sellCargo(req);
  }
  f.drainEvents();
  }return f;

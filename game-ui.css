@@ -321,3 +321,13 @@
 .livestock-arrow{font:bold 30px system-ui;color:#609a35}
 #game-hud #shop .livestock-token>img{object-fit:contain}
 @media(max-height:400px){.livestock-card>img,.livestock-trade>img{height:48px;width:48px}#dialog.livestock-dialog{padding:5px 9px 10px}#dialog .livestock-dialog .mission-actions{margin-top:5px}}
+
+/* Audio controls remain interactive even if the browser blocks audio playback. */
+#game-hud .game-tools{z-index:8;pointer-events:auto}
+#game-hud .game-tools #sound{pointer-events:auto;position:relative;touch-action:manipulation;cursor:pointer}
+#dialog .campaign-sound{display:grid;place-items:center;flex:none;width:42px;height:42px;min-width:42px;padding:4px;margin:0;border:2px solid #e6c286;border-radius:12px;background:linear-gradient(#fff0c3,#dfb77a);box-shadow:0 3px 0 #97632e}
+#dialog .campaign-sound img{width:30px;height:30px;object-fit:contain}
+#sound[data-enabled="false"] img,#campaignSound[data-enabled="false"] img,#soundToggle[data-enabled="false"] img{filter:grayscale(1);opacity:.5}
+#sound[data-enabled="true"] img,#campaignSound[data-enabled="true"] img,#soundToggle[data-enabled="true"] img{filter:none;opacity:1}
+#soundToggle[data-enabled="true"] .pause-switch{background:#75a944;border-color:#528330}
+#soundToggle[data-enabled="true"] .pause-switch:after{left:12px}

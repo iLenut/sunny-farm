@@ -4,7 +4,7 @@ export const WIDTH=1200,HEIGHT=720;
 const images=new Map(),outlines=new Map();let hoverTarget=null,activeTarget=null;
 export const asset=key=>new URL('../assets/'+key+'.webp',import.meta.url).href;
 const names=['bakery','dairy','weaver'];
-const keys=['ui/water','goods/coins','ui/hammer','campaign/ui_arrow','campaign/ui_spark','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
+const keys=['ui/water','ui/water_fill','goods/coins','ui/hammer','campaign/ui_arrow','campaign/ui_spark','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
 export async function preload(){await Promise.all(keys.map(key=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images.set(key,img);resolve()};img.onerror=()=>reject(new Error('Missing artwork: '+key));img.src=asset(key)})))}
 function makeCanvas(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
 function sprite(c,key,x,y,w,maxHeight=Infinity,flip=false,alpha=1,bob=0,target=null,pose=null){const im=images.get(key);if(!im)return;let h=w*im.height/im.width;if(h>maxHeight){w*=maxHeight/h;h=maxHeight}c.save();c.translate(x,y+bob);c.scale(flip?-1:1,1);if(pose){c.rotate(pose.tilt||0);c.scale(1,pose.squash||1)}
@@ -27,7 +27,16 @@ function wellGauge(c,f,t){
  const x=180,y=482,w=86,h=20;
  c.save();c.beginPath();c.roundRect(x-w/2-3,y-h/2-3,w+6,h+6,10);c.fillStyle='#59422d';c.fill();c.strokeStyle='#e6c58e';c.lineWidth=2;c.stroke();
  c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,7);c.clip();c.fillStyle='#213e45';c.fillRect(x-w/2,y-h/2,w,h);
- if(wellFill>0){const edge=x-w/2+w*wellFill;const grad=c.createLinearGradient(0,y-h/2,0,y+h/2);grad.addColorStop(0,'#a2edfa');grad.addColorStop(.38,'#4eafd4');grad.addColorStop(1,'#176d9c');c.fillStyle=grad;c.beginPath();c.moveTo(x-w/2,y-h/2);for(let i=0;i<=6;i++){const yy=y-h/2+i*h/6;const ripple=wellFill>=.999?0:Math.sin(t*7+i*.95)*1.5*Math.min(1,wellFill*5);c.lineTo(edge+ripple,yy)}c.lineTo(x-w/2,y+h/2);c.closePath();c.fill();c.fillStyle='#dbfaff77';c.fillRect(x-w/2+3,y-h/2+3,Math.max(0,w*wellFill-6),2);}
+ if(wellFill>0){
+ const left=x-w/2,top=y-h/2,edge=left+w*wellFill;
+ c.save();c.beginPath();c.moveTo(left,top);
+ for(let i=0;i<=12;i++){const yy=top+i*h/12;const ripple=wellFill>=.999?0:Math.sin(t*5+i*.48)*1.1*Math.min(1,wellFill*5);c.lineTo(edge+ripple,yy)}
+ c.lineTo(left,top+h);c.closePath();c.clip();
+ const im=images.get('ui/water_fill');
+ const offset=((t*5)%w+w)%w;
+ c.drawImage(im,left-offset,top,w,h);c.drawImage(im,left-offset+w,top,w,h);
+ c.restore();
+ }
  c.restore();
 }
 

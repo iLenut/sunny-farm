@@ -31,10 +31,32 @@ const hills=[
  {...advanced,name:'Small farm, big orders',chains:true,time:650,cash:300,herd:['cow','sheep'],grass:2,water:1,goals:{butter:8,yarn:10,scarf:5,cash:2300},intro:'yarn'},
  {...advanced,name:'Harvest summit',chains:true,time:850,cash:180,herd:['hen','cow','sheep'],grass:0,water:0,fox:[45,28,40],goals:{festival_cake:8,scarf:8,fox:10,cash:4000},intro:'yarn'}
 ];
-export const levels=[...original,...valley,...hills].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
+// Append challenge missions so existing numeric save keys never change.
+const meadowChallenges=[
+ {...mixed,name:'Bakery on a budget',cash:95,herd:['hen','hen'],grass:0,water:2,unlock:1,animals:['hen'],goals:{cake:8,cash:420},time:135,intro:'bakery'},
+ {...mixed,name:'Dairy express',cash:85,herd:['cow','cow'],unlock:2,animals:['hen','cow'],built:['cheese'],grass:4,water:3,goals:{cheese:10,cash:650},time:125,intro:'cow'},
+ {...mixed,name:'Little warehouse',cash:220,herd:['hen','cow','sheep'],storage:24,transport:12,goals:{cloth:7,cheese:7,cash:800},time:205,intro:'sheep'},
+ {...advanced,name:'Sunday harvest',cash:300,herd:['hen','hen','cow','sheep'],built:['cake','cheese'],stock:{flour:4},goals:{pie:8,butter:6,cloth:6,cash:1500},time:160,intro:'pie'}
+];
+const valleyChallenges=[
+ {...advanced,chains:true,name:'Festival kitchen',cash:190,herd:['hen','hen','cow','cow'],built:['cake','cheese'],stock:{flour:4},goals:{festival_cake:5,cash:1600},time:175,intro:'pie'},
+ {...advanced,chains:true,name:'Tailor express',cash:140,herd:['sheep','sheep','sheep'],built:['yarn'],storage:32,transport:16,goals:{scarf:6,cash:1600},time:180,intro:'yarn'},
+ {...advanced,chains:true,name:'Butter for the bakery',cash:80,herd:['hen','hen','cow','cow'],built:['cake','cheese','pie'],stock:{flour:4,butter:2},water:2,grass:3,goals:{festival_cake:6,butter:5,cash:2200},time:175,intro:'butter'},
+ {...advanced,chains:true,name:'Grand valley fair',cash:350,herd:['hen','hen','cow','cow','sheep','sheep'],built:['cake','cheese','yarn'],storage:40,transport:18,fox:[45,45,65],goals:{festival_cake:6,scarf:6,cash:3500},time:205,intro:'yarn'}
+];
+const hillsChallenges=[
+ {...mixed,name:'Empty barn',cash:15,herd:[],grass:0,water:0,stock:{cheese:3},goals:{cake:6,cloth:5,cash:850},time:430,intro:'grass'},
+ {...advanced,chains:true,name:'No room to waste',cash:180,herd:['hen','hen','cow','sheep','sheep'],built:['cake','yarn'],storage:34,transport:14,goals:{scarf:5,pie:6,cash:1800},time:170,intro:'yarn'},
+ {...advanced,chains:true,name:'Forest freight',cash:120,herd:['cow','cow','sheep','sheep'],built:['cheese','yarn'],grass:2,water:1,transport:16,fox:[20,24,34],goals:{butter:8,scarf:5,fox:8,cash:2200},time:240,intro:'fox'},
+ {...advanced,chains:true,name:'Harvest crown',cash:100,herd:['hen','hen','cow','cow','sheep','sheep'],built:['cake','cheese','yarn'],grass:0,water:0,storage:42,transport:18,fox:[35,30,45],goals:{festival_cake:8,scarf:8,fox:8,cash:4200},time:270,intro:'yarn'}
+];
+export const levels=[...original,...valley,...hills,...meadowChallenges,...valleyChallenges,...hillsChallenges].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
 export const chapters=[
  {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',map:'campaign/sunny_meadow',pins:[[15.7,83],[34.5,84],[40,64],[35.8,46],[52,60],[72,67],[72,39],[85,25]],start:0,end:8},
  {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:8,end:16},
  {name:'Market Hills',subtitle:'Build from almost nothing',icon:'buildings/warehouse',map:'campaign/market_hills',pins:[[14,82],[23,66],[41,86],[65,76],[86,67],[46,54],[68,33],[88,25]],start:16,end:24}
 ];
-export const chapterFor=i=>Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));
+export const chapterLevels=c=>[...Array.from({length:8},(_,k)=>c*8+k),...Array.from({length:4},(_,k)=>24+c*4+k)];
+export const chapterFor=i=>i>=24?Math.min(2,Math.floor((i-24)/4)):Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));
+export const missionOrder=chapters.flatMap((_,i)=>chapterLevels(i));
+export const nextMission=i=>missionOrder[missionOrder.indexOf(i)+1]??null;

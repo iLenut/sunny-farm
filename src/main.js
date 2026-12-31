@@ -13,7 +13,7 @@ function menu(){
  const currentChapter=chapterFor(unlocked);if(campaignChapter===null)campaignChapter=currentChapter;
  const ch=chapters[campaignChapter],completed=levels.filter((_,i)=>save.best[i]).length,totalStars=Object.values(save.best).reduce((a,b)=>a+b,0);
  const pins=ch.pins;
- const chapterTabs=chapters.map((c,j)=>'<button data-chapter="'+j+'" class="campaign-tab '+(j===campaignChapter?'selected':'')+'" aria-pressed="'+(j===campaignChapter)+'">'+icon(c.icon)+'<span><b>'+c.name+'</b><small>'+chapterLevels(j).filter(i=>save.best[i]).length+'/'+chapterLevels(j).length+'</small></span>'+(j>currentChapter?icon('campaign/ui_lock','chapter-lock'):'')+'</button>').join('');
+ const chapterTabs=chapters.map((c,j)=>'<button data-chapter="'+j+'" class="campaign-tab '+(j===campaignChapter?'selected':'')+'" aria-pressed="'+(j===campaignChapter)+'">'+icon(c.icon)+'<span><b>'+c.name+'</b><small>'+chapterLevels(j).filter(i=>save.best[i]).length+'/'+chapterLevels(j).length+'</small></span>'+(!chapterLevels(j).some(i=>missionUnlocked(save,i))?icon('campaign/ui_lock','chapter-lock'):'')+'</button>').join('');
  const nodes=levels.slice(ch.start,ch.end).map((l,k)=>{const i=ch.start+k,n=save.best[i]||0,locked=!missionUnlocked(save,i);return '<button class="pin campaign-pin '+(n?'complete ':'')+(i===unlocked&&!finished?'current':'')+'" style="left:'+pins[k][0]+'%;top:'+pins[k][1]+'%" data-level="'+i+'" aria-label="Level '+(i+1)+': '+l.name+'" '+(locked?'disabled':'')+'>'+(locked?icon('campaign/ui_lock'):i+1)+'<span class="campaign-pin-stars">'+Array.from({length:3},(_,j)=>icon('campaign/ui_star',j<n?'lit':'unlit')).join('')+'</span></button>'}).join('');
  const challenges=chapterLevels(campaignChapter).slice(8).map(i=>'<button class="challenge-pin '+(save.best[i]?'complete':'')+'" data-level="'+i+'" '+(!missionUnlocked(save,i)?'disabled':'')+' aria-label="'+levels[i].name+'">'+icon(!missionUnlocked(save,i)?'campaign/ui_lock':'campaign/ui_star')+'<b>'+(i+1)+'</b><span>'+icon('ui/timer_reference')+formatTime(levels[i].time)+'</span><small>'+Array.from({length:3},(_,k)=>icon('campaign/ui_star',k<(save.best[i]||0)?'lit':'unlit')).join('')+'</small></button>').join('');
  const next=levels[unlocked];
@@ -40,7 +40,7 @@ function finish(){
  effects.setScene('menu');paused=true;
  const win=farm.status==='won',i=farm.level,stars=win?medalFor(farm.spec,farm.time):0,previous=save.best[i]||0;
  const earned=win?earnMedal(save,i,stars):0;if(win){persist();campaignChapter=chapterFor(unlockedLevel(save))}
- const next=win&&i<levels.length-1,champion=win&&i===levels.length-1;
+ const next=win&&nextMission(i)!==null,champion=win&&nextMission(i)===null;
  const confetti=win?'<div class="result-confetti" aria-hidden="true">'+Array.from({length:28},(_,n)=>'<i style="--x:'+((n*37+9)%100)+'%;--delay:'+(n%7*.09)+'s;--drift:'+((n%2?1:-1)*(24+n%5*12))+'px;--spin:'+(n%2?240:-240)+'deg;--hue:'+([42,82,17,190,320][n%5])+'"></i>').join('')+'</div>':'';
  const starArt=Array.from({length:3},(_,n)=>'<div class="result-star '+(n<stars?'earned':'empty')+'" style="--delay:'+(180+n*210)+'ms">'+icon('campaign/ui_star')+'</div>').join('');
  const goals=Object.entries(farm.spec.goals).map(([k,target])=>{const current=Math.min(target,k==='cash'?farm.cash:farm.made[k]||0);return '<div class="result-goal '+(current>=target?'done':'')+'">'+icon(k==='cash'?'goods/coins':k==='fox'?'animals/fox':'goods/'+k)+'<strong>'+current+'/'+target+'</strong>'+(current>=target?icon('campaign/ui_check','result-check'):'')+'</div>'}).join('');

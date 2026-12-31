@@ -87,7 +87,24 @@ const trip=truckPose(f.truck,f.truckDuration),truckKey=f.upgrades.truck?'upgrade
  sprite(c,truckKey,trip.x,588,145,110,trip.flip,1,f.truck?-Math.abs(Math.sin(t*18))*1.6:0,f.truck?null:{kind:'sell'});}
  c.restore();
  if(!f.truck)sprite(c,'campaign/ui_arrow',1000,615,32,28);
- else{c.save();c.globalAlpha=.55;sprite(c,truckKey,1000,583,68,54);c.restore();c.save();c.lineWidth=5;c.strokeStyle='#59442a';c.beginPath();c.arc(1000,550,34,0,Math.PI*2);c.stroke();c.strokeStyle='#f0da86';c.beginPath();c.arc(1000,550,34,-Math.PI/2,-Math.PI/2+Math.PI*2*trip.progress);c.stroke();c.restore();}
+ else{
+ const p=trip.progress,outbound=p<.46,returning=p>.54;
+ const travel=outbound?p/.46:returning?(1-p)/.46:1;
+ const tx=945+110*Math.max(0,Math.min(1,travel));
+ c.save();
+ c.fillStyle='#59402bee';c.strokeStyle='#f1d49a';c.lineWidth=2;
+ c.beginPath();c.roundRect(908,519,184,100,12);c.fill();c.stroke();
+ c.fillStyle='#c6a674';c.beginPath();c.roundRect(932,566,136,9,4);c.fill();
+ c.strokeStyle='#fff0c1';c.lineWidth=1.5;c.setLineDash([5,5]);c.beginPath();c.moveTo(939,570);c.lineTo(1061,570);c.stroke();c.setLineDash([]);
+ sprite(c,'buildings/warehouse',934,551,39,34);
+ sprite(c,'buildings/market',1066,551,39,34,false,1,(!outbound&&!returning)?-Math.pow(Math.sin(t*8),2)*2:0);
+ sprite(c,truckKey,tx,578,49,38,outbound||!returning,1,(outbound||returning)?-Math.abs(Math.sin(t*18))*1.3:0);
+ const value='+'+f.cargo;c.font='bold 17px system-ui';const tw=c.measureText(value).width;
+ const left=1000-(tw+30)/2;
+ sprite(c,'goods/coins',left+12,607,25,25);
+ c.fillStyle='#fff1bc';c.textAlign='left';c.textBaseline='middle';c.fillText(value,left+30,595);
+ c.restore();
+ }
 if(f.spec.hatch){sprite(c,'upgrades/incubator',830,600,115,100,false,1,0,{kind:'hatch'});if(f.incubatorReady)sprite(c,'animals/hen',830,550,48,48,false,1,Math.sin(t*5)*3);else if(f.incubator)meter(c,830,610,1-f.incubator/12);if(f.supply>0)sprite(c,'upgrades/helicopter',1120-((6-f.supply)/6)*330,210,155,100,false,1,Math.sin(t*12)*3)}
 for(let g of f.grass){let w=16+Math.min(4.5,g.hp)*19;sprite(c,'terrain/grass_'+(1+Math.floor(g.x+g.y)%3),g.x,g.y+10,w,40)}
 const list=[...f.animals.map(a=>({a,isFox:false})),...f.foxes.map(a=>({a,isFox:true}))].sort((p,q)=>p.a.y-q.a.y);

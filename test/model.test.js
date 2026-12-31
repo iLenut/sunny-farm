@@ -5,3 +5,5 @@ test('water and locked animals',()=>{const f=new Farm(0,()=>.5);assert.equal(f.b
 test('warehouse is bounded',()=>{const f=new Farm();for(let i=0;i<24;i++)assert.ok(f.store('egg'));assert.equal(f.store('egg'),false)});
 test('goal completion and timeout',()=>{const f=new Farm();f.made.egg=8;f.cash=230;f.tick(.1);assert.equal(f.status,'won');const g=new Farm();g.time=.1;g.tick(.1);assert.equal(g.status,'lost')});
 test('captured fox stays bounded when warehouse is full',()=>{const f=new Farm();for(let i=0;i<24;i++)f.store('egg');f.foxes.push({x:500,y:300,hits:3,life:20});for(let i=0;i<8;i++)f.click(500,300);assert.equal(f.foxes[0].hits,4);f.sell();f.click(500,300);assert.equal(f.foxes.length,0);assert.equal(f.inventory.fox,1)});
+
+test('permanent upgrades affect simulation',()=>{const f=new Farm(5,()=>.5,{warehouse:2,truck:2,well:2,bakery:2,cage:2});assert.equal(f.capacity,40);assert.equal(f.water,9);assert.equal(f.truckCapacity,20);assert.equal(f.captureHits,2);f.store('egg');f.machine(0);f.machine(0);assert.equal(f.machines[0].time,3);f.store('egg');f.sell();assert.equal(f.truck,4)});

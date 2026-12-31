@@ -13,8 +13,11 @@ In Settings → Pages, select Deploy from a branch, main, / (root). The project 
 
 ## Structure
 - src/model.js: simulation and campaign
-- src/art.js: original procedural vector artwork
+- src/art.js: illustrated sprite renderer and asset preloading
 - src/main.js: browser input, UI, rendering loop and progress
 - test/model.test.js: simulation unit tests
 
 Initial playable foundation; visual polish and campaign balancing require browser playtesting.
+
+## Campaign upgrades
+Earn up to three stars per level. Replaying a level awards only the improvement over your best medal. Buy permanent improvements on the campaign map. Saves are local to the browser. Artwork is bundled in assets/.

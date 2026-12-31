@@ -84,3 +84,5 @@ footer section{position:relative;z-index:3;align-self:end;margin:8px;max-width:n
 
 /* Warehouse HUD is read-only until its dedicated loading dialog opens. */
 #stock .stock-tile{min-width:52px;padding:4px}#stock .stock-tile>button{cursor:pointer;min-height:40px}#stock .stock-tile>button:hover{background:#ffffff18}#stock .stock-tile>button b{font:800 16px system-ui}.cargo-dialog .subtitle{color:#76532f}.cargo-dialog #cancelCargo{background:linear-gradient(#eee0bf,#c8ac7c)}
+
+#sound[aria-pressed="true"]{background:linear-gradient(#d5ef91,#85b84c);color:#345020}#sound{white-space:nowrap}

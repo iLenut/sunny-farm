@@ -21,9 +21,20 @@ const valley=[
  {...advanced,name:'Market rush',time:400,cash:750,herd:['hen','hen','cow','cow','sheep'],goals:{pie:8,butter:8,cloth:7,cash:2100},intro:'pie'},
  {...advanced,name:'Valley festival',time:490,cash:950,herd:['hen','hen','cow','cow','sheep','sheep'],fox:[35,40,52],goals:{pie:12,butter:12,yarn:12,fox:5,cash:3000},intro:'yarn'}
 ];
-export const levels=[...original,...valley].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
+const hills=[
+ {...mixed,name:'A fresh start',time:320,cash:95,herd:[],grass:0,water:3,goals:{egg:10,cake:5,cash:400},intro:'grass'},
+ {...mixed,name:'Dry pasture',time:340,cash:25,herd:['hen','hen','cow'],grass:0,water:0,goals:{egg:10,milk:8,cash:500},intro:'cow'},
+ {...mixed,name:'Trading places',time:400,cash:20,herd:['hen','sheep','sheep'],grass:2,water:2,goals:{cheese:8,cloth:6,cash:850},intro:'sheep'},
+ {...mixed,name:'The last coins',time:450,cash:15,herd:[],grass:0,water:0,stock:{egg:5},goals:{egg:12,cake:10,cash:650},intro:'bakery'},
+ {...mixed,name:'Foxwood watch',time:410,cash:85,herd:['hen','cow'],grass:1,water:1,fox:[35,24,36],goals:{fox:10,cheese:8,cash:1200},intro:'fox'},
+ {...advanced,name:'From flour to fortune',time:480,cash:180,herd:['hen','hen'],grass:0,water:2,goals:{cake:10,pie:12,cash:1600},intro:'pie'},
+ {...advanced,name:'Small farm, big orders',time:560,cash:300,herd:['cow','sheep'],grass:2,water:1,goals:{butter:12,yarn:12,cash:2300},intro:'yarn'},
+ {...advanced,name:'Harvest summit',time:680,cash:180,herd:['hen','cow','sheep'],grass:0,water:0,fox:[45,28,40],goals:{pie:15,butter:15,yarn:15,fox:10,cash:4000},intro:'yarn'}
+];
+export const levels=[...original,...valley,...hills].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
 export const chapters=[
  {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',map:'campaign/sunny_meadow',pins:[[15.7,83],[34.5,84],[40,64],[35.8,46],[52,60],[72,67],[72,39],[85,25]],start:0,end:8},
- {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:8,end:16}
+ {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:8,end:16},
+ {name:'Market Hills',subtitle:'Build from almost nothing',icon:'buildings/warehouse',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:16,end:24}
 ];
 export const chapterFor=i=>Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));

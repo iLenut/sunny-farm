@@ -364,3 +364,56 @@
 .mission-starting img{width:26px;height:26px;object-fit:contain}
 @media(max-height:500px){#dialog .campaign-tool{min-height:0;padding:3px 5px}#dialog .campaign-tool img,#dialog .campaign-tool svg{width:25px;height:25px}.mission-starting img{width:20px;height:20px}.mission-starting{margin:3px auto}}
 @media(max-width:500px){.campaign-tab b{font-size:11px}.campaign-tab>img{display:none}#dialog .campaign-tool{flex-basis:54px}.campaign-tool span{font-size:10px!important}}
+
+/* Market loading board: fixed-size pages instead of scrolling inventory. */
+#dialog.cargo-dialog{position:relative;width:min(96vw,850px);max-width:850px!important;max-height:calc(100dvh - 16px);padding:clamp(7px,1.4dvh,15px)!important;overflow:hidden;border:5px solid #98622e;box-shadow:0 0 0 2px #f4d48a,inset 0 0 0 3px #ffe4a3,0 20px 70px #17170ecc;--cargo-unit:min(1vw,1.45dvh,8px)}
+#dialog .cargo-top{position:relative;justify-content:center;margin:0 0 7px}
+#dialog .cargo-top h1{margin:0;font:900 clamp(20px,4.2dvh,34px) Georgia;color:#75451f}
+#dialog .cargo-top #cancelCargo{position:absolute;right:0;top:0;width:calc(var(--cargo-unit)*5);height:calc(var(--cargo-unit)*5);min-width:0;padding:0;margin:0;background:none;border:0;box-shadow:none}
+#dialog .cargo-top #cancelCargo img{width:100%;height:100%;object-fit:contain}
+#dialog .cargo-board{grid-template-columns:minmax(0,1fr) calc(var(--cargo-unit)*4) minmax(0,1fr);gap:5px}
+#dialog .cargo-side{display:flex;flex-direction:column;padding:calc(var(--cargo-unit)*.8);border:2px solid #b98e54;background:linear-gradient(#e9c997,#d8b27e);box-shadow:inset 0 2px 6px #91633125}
+#dialog .truck-side{background:linear-gradient(#e0e9b3,#c2d198);border-color:#95a961}
+#dialog .cargo-sign{grid-template-columns:calc(var(--cargo-unit)*8) 1fr;grid-template-rows:1fr 8px;gap:4px;margin-bottom:5px}
+#dialog .cargo-sign>img{width:calc(var(--cargo-unit)*8);height:calc(var(--cargo-unit)*6.5)}
+#dialog .cargo-sign>b{font:900 clamp(12px,2.7dvh,21px) system-ui;color:#68411f}
+#dialog .cargo-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,calc(var(--cargo-unit)*12.2));gap:4px;min-height:0;max-height:none;overflow:hidden;align-content:start}
+#dialog .cargo-tile{box-sizing:border-box;display:grid;grid-template-rows:1fr auto auto;gap:2px;padding:3px;border:1px solid #bf9559;border-radius:8px;background:linear-gradient(#fff4d4,#f2d6a0);box-shadow:0 1px 2px #70451f35;min-height:0;overflow:hidden}
+#dialog .cargo-product{display:grid;place-items:center;position:relative;min-height:0;height:auto}
+#dialog .cargo-product img{width:calc(var(--cargo-unit)*6);height:calc(var(--cargo-unit)*5.8);object-fit:contain}
+#dialog .cargo-product b{position:absolute;right:0;bottom:0;padding:1px 4px;font:800 clamp(10px,2dvh,15px) system-ui;border-radius:5px}
+.cargo-item-price{display:flex;align-items:center;justify-content:center;gap:2px;font:800 clamp(9px,1.8dvh,13px) system-ui;color:#77502d}
+.cargo-item-price img{width:calc(var(--cargo-unit)*2);height:calc(var(--cargo-unit)*2);object-fit:contain}
+#dialog .cargo-controls{gap:4px}
+#dialog .cargo-controls button{flex:1;min-width:0;min-height:0;height:calc(var(--cargo-unit)*3.1);margin:0;padding:0;border:1px solid #ba8c4c;border-radius:6px;box-shadow:0 2px 0 #9c6c35;background:linear-gradient(#fff3ce,#e6bd77);font:900 clamp(12px,2.7dvh,20px)/1 system-ui;color:#68411f}
+#dialog .cargo-controls button:active{transform:translateY(1px);box-shadow:none}
+#dialog .cargo-pages{height:calc(var(--cargo-unit)*3);display:flex;align-items:center;justify-content:center;gap:8px}
+#dialog .cargo-pages button{padding:0 5px;margin:0;min-width:0;height:100%;font:bold 18px/1 system-ui}
+#dialog .cargo-pages b{font:800 11px system-ui}
+#dialog .cargo-livestock{margin:0;padding:4px;border:1px solid #a87c4a;background:#b98c4c26}
+#dialog .cargo-livestock-label{margin-bottom:3px;font:800 clamp(10px,2dvh,13px) system-ui}
+#dialog .cargo-livestock-label img{width:calc(var(--cargo-unit)*2.8);height:calc(var(--cargo-unit)*2.8)}
+#dialog .cargo-animal-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:calc(var(--cargo-unit)*11.5);gap:4px}
+#dialog .cargo-animal-grid .cargo-tile{background:linear-gradient(#fff2cb,#e8c38b);border-color:#aa7a43}
+#dialog .cargo-empty,#dialog .cargo-animal-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.28;pointer-events:none}
+#dialog .cargo-empty{grid-row:1/-1}
+#dialog .cargo-empty img{width:calc(var(--cargo-unit)*15);height:calc(var(--cargo-unit)*13);object-fit:contain;filter:grayscale(.6)}
+#dialog .cargo-animal-empty img{width:calc(var(--cargo-unit)*5);height:calc(var(--cargo-unit)*5);object-fit:contain}
+#dialog .cargo-direction img{width:100%}
+#dialog .cargo-actions{display:grid;grid-template-columns:calc(var(--cargo-unit)*7) 1fr minmax(65px,32%);gap:9px;margin-top:8px}
+#dialog .cargo-actions button{width:auto;height:calc(var(--cargo-unit)*6.8);min-width:0;margin:0;padding:3px 7px;border:2px solid #f1d899;border-radius:10px;background:linear-gradient(#fff0bd,#ddb577);box-shadow:0 3px 0 #98622e}
+#dialog .cargo-actions #dispatchCargo{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#b8e278,#5d913d);box-shadow:0 3px 0 #3f642b;color:#fffbe4}
+#dialog .cargo-actions #dispatchCargo img{width:calc(var(--cargo-unit)*7);height:100%;object-fit:contain}
+#dialog .cargo-go,#dialog .cargo-reset-symbol{font:900 clamp(18px,4dvh,30px)/1 system-ui}
+#dialog .cargo-coins{justify-content:center;background:#775031;border:2px solid #e8c278;border-radius:10px;color:#fff4ce;font:900 clamp(16px,3.8dvh,26px) system-ui}
+#dialog .cargo-coins img{width:calc(var(--cargo-unit)*4.5);height:calc(var(--cargo-unit)*4.5)}
+#dialog .cargo-confirm{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#382718b8;border-radius:12px}
+#dialog .cargo-confirm-panel{padding:15px;border:3px solid #c59652;background:linear-gradient(#fff2cc,#e7bd80);border-radius:14px;box-shadow:0 8px 24px #38271888}
+.cargo-confirm-animals,.cargo-confirm-buttons{display:flex;align-items:center;justify-content:center;gap:10px}
+.cargo-confirm-animals span{display:flex;align-items:center;gap:2px;font:900 20px system-ui}
+.cargo-confirm-animals img{width:clamp(32px,8vw,65px);height:clamp(32px,8vw,65px);object-fit:contain}
+.cargo-confirm-arrow{color:#63943e}
+#dialog .cargo-confirm-buttons button{width:48px;height:48px;padding:0;min-width:0;background:transparent;border:0;box-shadow:none}
+#dialog .cargo-confirm-buttons img{width:100%;height:100%;object-fit:contain}
+@media(max-height:480px){#dialog.cargo-dialog{--cargo-unit:min(1vw,1.1dvh,6px)}#dialog .cargo-top{margin-bottom:3px}#dialog .cargo-actions{margin-top:4px}}
+@media(max-width:480px){#dialog.cargo-dialog{--cargo-unit:min(1.7vw,1.15dvh,6px)}#dialog .cargo-board{gap:3px}#dialog .cargo-tile{padding:2px}#dialog .cargo-controls{gap:2px}}

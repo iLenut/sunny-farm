@@ -352,3 +352,15 @@
 #dispatchCargo.confirm-animals{border:2px solid #e8bb64;background:#ffe5a0;border-radius:10px;box-shadow:0 2px 0 #9c6c35}
 .cargo-direction img{transform:rotate(-90deg)}
 @media(max-height:500px){#dialog.cargo-dialog{padding:5px 8px 8px}.cargo-grid{min-height:44px;max-height:28dvh}.cargo-livestock{padding:3px;margin-top:4px}.cargo-livestock-label{margin:0}.cargo-livestock-label img{width:17px;height:17px}.cargo-animal-grid .cargo-product{height:30px}.cargo-animal-grid .cargo-product img{width:28px;height:28px}.cargo-actions{margin-top:4px}}
+
+/* Consistent campaign controls, and a compact starting-resource preview. */
+#dialog .campaign-footer{align-items:stretch}
+#dialog .campaign-tool{flex:0 0 clamp(58px,12vw,96px);min-height:60px;padding:5px 6px;gap:3px}
+#dialog .campaign-tool img,#dialog .campaign-tool svg{width:36px;height:36px;display:block;object-fit:contain;flex:none}
+#dialog .campaign-tool svg{color:#85582e}
+#dialog .campaign-tool span{font:800 12px Georgia}
+.mission-starting{display:flex;justify-content:center;align-items:center;gap:5px;margin:6px auto 10px;flex-wrap:wrap}
+.mission-starting>span{display:flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #c49858;border-radius:8px;background:#fff0c966;color:#6b4828;font:800 14px system-ui}
+.mission-starting img{width:26px;height:26px;object-fit:contain}
+@media(max-height:500px){#dialog .campaign-tool{min-height:0;padding:3px 5px}#dialog .campaign-tool img,#dialog .campaign-tool svg{width:25px;height:25px}.mission-starting img{width:20px;height:20px}.mission-starting{margin:3px auto}}
+@media(max-width:500px){.campaign-tab b{font-size:11px}.campaign-tab>img{display:none}#dialog .campaign-tool{flex-basis:54px}.campaign-tool span{font-size:10px!important}}

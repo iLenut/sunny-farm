@@ -14,6 +14,14 @@ spawn(k){this.animals.push({k,x:this.r(320,800),y:this.r(230,440),hunger:80,prod
 get count(){return Object.values(this.inventory).reduce((a,b)=>a+b,0)}
 store(k){if(this.count>=this.capacity){this.notice='Warehouse full! Sell goods.';return false}this.inventory[k]++;this.made[k]=(this.made[k]||0)+1;return true}
 buy(k){if(this.status!=='play'||!animals[k]||!this.spec.animals.includes(k)||this.cash<animals[k].cost||this.animals.length>=12)return false;this.cash-=animals[k].cost;this.spawn(k);this.emit('buy',{k});return true}
+ animalSalePrice(k){return Object.hasOwn(animals,k)?Math.floor(animals[k].cost*.6):0}
+ sellAnimal(k){if(this.status!=='play'||this.training||!this.animalSalePrice(k))return false;
+ // Keep at least one animal; otherwise a player can strand a mission without income.
+ if(this.animals.length<=1)return false;
+ const candidates=this.animals.filter(a=>a.k===k);if(!candidates.length)return false;
+ const a=candidates.reduce((best,v)=>v.hunger<best.hunger?v:best);
+ const value=this.animalSalePrice(k);this.animals.splice(this.animals.indexOf(a),1);this.cash+=value;this.emit('sale',{value,x:a.x,y:a.y});return true}
+
 plant(x,y){if(this.status!=='play'||x<240||x>930||y<190||y>500)return false;if(!this.water){this.wellHintUntil=this.elapsed+2;return false}const patch=this.grass.find(g=>Math.hypot(g.x-x,g.y-y)<22);if(!patch&&this.grass.length>=35)return false;this.water--;if(patch){patch.hp+=3}else this.grass.push({x,y,hp:3});this.emit('plant',{x,y});return true}
 fill(){if(this.status!=='play'||this.refill||this.water===this.waterMax)return false;if(this.cash<10&&this.water>0)return false;this.cash=Math.max(0,this.cash-10);this.wellHintUntil=0;this.refill=3-this.upgrades.well*.5;this.notice='Refilling the well…';this.emit('water');return true}
 target(x,y){let f=this.foxes.find(a=>Math.hypot(x-a.x,y-(a.y-8))<49);if(f)return {kind:'fox',entity:f};let d=this.drops.filter(a=>Math.hypot(x-a.x,y-a.y)<32).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];return d?{kind:'drop',entity:d}:null}

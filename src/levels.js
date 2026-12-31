@@ -23,7 +23,7 @@ const valley=[
 ];
 export const levels=[...original,...valley].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
 export const chapters=[
- {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',start:0,end:8},
- {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',start:8,end:16}
+ {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',map:'campaign/sunny_meadow',pins:[[15.7,83],[34.5,84],[40,64],[35.8,46],[52,60],[72,67],[72,39],[85,25]],start:0,end:8},
+ {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:8,end:16}
 ];
 export const chapterFor=i=>Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));

@@ -1,10 +1,10 @@
 // Illustrated sprite renderer. All world positions use the simulation's 1200×720 coordinate system.
-import {animals,recipes} from './model.js';import {workshopOutput,workProgress} from './workshop.js';import {flightPose} from './flight.js';import {waterRatio,approachFill} from './water-gauge.js';import {outlineMask,sameTarget} from './outline.js';
+import {animals,recipes} from './model.js';import {truckPose} from './truck-route.js';import {workshopOutput,workProgress} from './workshop.js';import {flightPose} from './flight.js';import {waterRatio,approachFill} from './water-gauge.js';import {outlineMask,sameTarget} from './outline.js';
 export const WIDTH=1200,HEIGHT=720;
 const images=new Map(),outlines=new Map();let hoverTarget=null,activeTarget=null;
 export const asset=key=>new URL('../assets/'+key+'.webp',import.meta.url).href;
 const names=['bakery','dairy','weaver'];
-const keys=['goods/coins','ui/build','campaign/ui_arrow','campaign/ui_spark','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
+const keys=['ui/water','goods/coins','ui/build','campaign/ui_arrow','campaign/ui_spark','terrain/farm_ground','terrain/tree','terrain/pine','terrain/bush','terrain/flowers','terrain/grass_1','terrain/grass_2','terrain/grass_3','terrain/hay','terrain/rocks','terrain/barrel','buildings/farmhouse','buildings/coop','buildings/barn','buildings/well','buildings/warehouse','buildings/truck','buildings/market',...names.map(k=>'buildings/'+k),...names.flatMap(k=>[2,3].map(n=>'upgrades/'+k+'_'+n)),'upgrades/truck_2','upgrades/helicopter','upgrades/incubator','upgrades/water_tower','upgrades/cage',...['hen','cow','sheep','fox','fox_angry'].map(k=>'animals/'+k),...['egg','milk','wool','cake','cheese','cloth','flour','pie','butter','yarn'].map(k=>'goods/'+k)];
 export async function preload(){await Promise.all(keys.map(key=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images.set(key,img);resolve()};img.onerror=()=>reject(new Error('Missing artwork: '+key));img.src=asset(key)})))}
 function makeCanvas(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
 function sprite(c,key,x,y,w,maxHeight=Infinity,flip=false,alpha=1,bob=0,target=null,pose=null){const im=images.get(key);if(!im)return;let h=w*im.height/im.width;if(h>maxHeight){w*=maxHeight/h;h=maxHeight}c.save();c.translate(x,y+bob);c.scale(flip?-1:1,1);if(pose){c.rotate(pose.tilt||0);c.scale(1,pose.squash||1)}
@@ -59,7 +59,7 @@ function readyProduct(c,o,t){
 export function draw(c,f,t,hover=null,pressed=null){hoverTarget=hover;activeTarget=pressed;if(!images.size)return;if(!backdrop&&images.has('terrain/farm_ground'))backdrop=scenery();if(backdrop)c.drawImage(backdrop,0,0);if(!f)return;
 // Warehouse capacity is visible even without opening its menu.
 warehouseGauge(c,f,t);
-sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);
+sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);if(!f.refill&&!f.water){const urgent=t<(f.wellHintUntil||0);sprite(c,'ui/water',180,354,urgent?48:34,48,false,.8+.2*Math.sin(t*5),-Math.abs(Math.sin(t*4))*8);}
 for(let i=0;i<f.spec.unlock;i++){
  const x=320+160*i,m=f.machines[i],k=names[i],n=f.upgrades[k],r=f.recipe(i);
  sprite(c,m.owned&&(n||m.advanced)?'upgrades/'+k+'_'+Math.min(3,1+n+(m.advanced?1:0)):'buildings/'+k,x,588,150,130,false,m.owned?1:.48,0,{kind:'machine',key:i});
@@ -67,9 +67,15 @@ for(let i=0;i<f.spec.unlock;i++){
  if(m.time){workAnimation(c,i,x,t,workProgress(m));continue}
  if(!m.ready)recipePlaque(c,x,598,r,!!f.inventory[r.input]&&(!r.extra||!!f.inventory[r.extra]));
 }
-let p=f.truck?1-f.truck/f.truckDuration:0,dx=f.truck?Math.sin(p*Math.PI)*310:0;let truckKey=f.upgrades.truck?'upgrades/truck_2':'buildings/truck';sprite(c,truckKey,1000+dx,588,145,110,p<.5,1,0,f.truck?null:{kind:'sell'});if(!f.truck)sprite(c,'campaign/ui_arrow',1000,615,32,28);else if(dx<140)meter(c,1000+dx,603,p);
+const trip=truckPose(f.truck,f.truckDuration),truckKey=f.upgrades.truck?'upgrades/truck_2':'buildings/truck';
+ c.save();c.beginPath();c.rect(0,0,WIDTH,HEIGHT);c.clip();
+ if(trip.visible){if(f.truck){for(let j=0;j<3;j++){const v=(t*4+j/3)%1;c.save();c.globalAlpha=(1-v)*.28;c.fillStyle='#e2c18b';c.beginPath();c.ellipse(trip.x+(trip.flip?1:-1)*(48+v*34),590,4+v*9,3+v*4,0,0,Math.PI*2);c.fill();c.restore()}}
+ sprite(c,truckKey,trip.x,588,145,110,trip.flip,1,f.truck?-Math.abs(Math.sin(t*18))*1.6:0,f.truck?null:{kind:'sell'});}
+ c.restore();
+ if(!f.truck)sprite(c,'campaign/ui_arrow',1000,615,32,28);
+ else{c.save();c.globalAlpha=.55;sprite(c,truckKey,1000,583,68,54);c.restore();c.save();c.lineWidth=5;c.strokeStyle='#59442a';c.beginPath();c.arc(1000,550,34,0,Math.PI*2);c.stroke();c.strokeStyle='#f0da86';c.beginPath();c.arc(1000,550,34,-Math.PI/2,-Math.PI/2+Math.PI*2*trip.progress);c.stroke();c.restore();}
 if(f.level>=3){sprite(c,'upgrades/incubator',830,600,115,100,false,1,0,{kind:'hatch'});if(f.incubatorReady)sprite(c,'animals/hen',830,550,48,48,false,1,Math.sin(t*5)*3);else if(f.incubator)meter(c,830,610,1-f.incubator/12);if(f.supply>0)sprite(c,'upgrades/helicopter',1120-((6-f.supply)/6)*330,210,155,100,false,1,Math.sin(t*12)*3)}
-for(let g of f.grass){let w=16+g.hp*19;sprite(c,'terrain/grass_'+(1+Math.floor(g.x+g.y)%3),g.x,g.y+10,w,40)}
+for(let g of f.grass){let w=16+Math.min(4.5,g.hp)*19;sprite(c,'terrain/grass_'+(1+Math.floor(g.x+g.y)%3),g.x,g.y+10,w,40)}
 const list=[...f.animals.map(a=>({a,isFox:false})),...f.foxes.map(a=>({a,isFox:true}))].sort((p,q)=>p.a.y-q.a.y);
 for(let {a,isFox} of list){let moving=isFox?a.hits<f.captureHits-1:a.moving,faceRight=Math.cos(a.angle||0)>=0;let key='animals/'+(isFox&&a.hits?'fox_angry':a.k);let w=a.k==='hen'?68:isFox?100:a.k==='cow'?115:100;const running=isFox?moving:a.activity==='run',eating=!isFox&&a.activity==='eat';const phase=t*(running?19:eating?13:8)+a.x*.04;let bob=running?-Math.abs(Math.sin(phase))*8:moving?-Math.abs(Math.sin(phase))*2:eating?0:Math.sin(t*2+a.x)*.6;const pose={tilt:eating?.13+.15*Math.sin(phase):running?.12:0,squash:eating?1-.12*(.5+.5*Math.sin(phase)):1};if(running){c.save();c.fillStyle='#c6a67477';for(let j=0;j<3;j++){const p=(t*3+j/3)%1;c.globalAlpha=(1-p)*.6;c.beginPath();c.arc(a.x-Math.cos(a.angle||0)*(12+p*28),a.y-Math.sin(a.angle||0)*(12+p*28)+10,2+p*4,0,Math.PI*2);c.fill()}c.restore()}
 sprite(c,key,a.x,a.y+14,w,a.k==='hen'?68:100,a.k==='cow'||a.k==='sheep'?faceRight:!faceRight,1,bob,{kind:isFox?'fox':'animal',entity:a},pose);

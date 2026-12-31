@@ -102,3 +102,39 @@
 #dialog .transfer-caption{display:none}
 #dialog .transfer-row{background:#fff0c966;border-color:#bb935c}
 #dialog .transfer-buttons button{border-radius:8px}
+
+/* An illustrated shop tray gives animal silhouettes a clean contrast. */
+#game-hud #shop{flex:0 1 auto;padding:calc(7 * var(--u)) calc(18 * var(--u));background:linear-gradient(180deg,#f9e3ae,#d5ae71);border:2px solid #f4d899;border-radius:calc(20 * var(--u));box-shadow:inset 0 0 0 2px #987044,0 4px 8px #2c26194d;gap:calc(12 * var(--u))}
+#game-hud #shop .animal-token{height:calc(76 * var(--u));width:calc(76 * var(--u));flex-basis:calc(76 * var(--u))}
+#game-hud #shop .animal-token>img{height:83%;width:92%}
+#game-hud #shop .animal-token .price{bottom:calc(-3 * var(--u))}
+#dialog.cargo-dialog{width:min(94vw,630px);padding:10px 14px 14px;overflow:auto}
+.cargo-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cargo-top>img{width:26px;height:26px;object-fit:contain;opacity:.7}
+.cargo-top button,.cargo-actions button{background:none;border:0;box-shadow:none;padding:0;min-width:0}
+.cargo-top button img{width:32px;height:32px}
+.cargo-board{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:6px;align-items:stretch}
+.cargo-side{border-radius:12px;background:#98653820;border:1px solid #b98e54;padding:7px;min-width:0}
+.cargo-side.truck-side{background:#a1bb682b;border-color:#95a961}
+.cargo-sign{display:grid;grid-template-columns:58px 1fr;grid-template-rows:1fr 8px;align-items:center;gap:3px;margin-bottom:8px}
+.cargo-sign>img{width:58px;height:50px;object-fit:contain;grid-row:1/3}
+.cargo-sign>b{font:800 16px system-ui;text-align:center}
+.cargo-sign>i{background:#79532d66;border-radius:5px;height:7px;overflow:hidden}
+.cargo-sign em{height:100%;display:block;background:#80ac46;transition:width .15s}
+.cargo-direction{display:grid;place-items:center}.cargo-direction img{width:26px;object-fit:contain}
+.cargo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:5px;align-content:start;min-height:84px;max-height:40dvh;overflow:auto}
+.cargo-tile{background:#fff0c8b3;border:1px solid #bd975d;border-radius:9px;padding:4px;min-width:0}
+.cargo-tile.depleted{opacity:.5}
+.cargo-product{height:53px;position:relative;display:grid;place-items:center}
+.cargo-product img{width:48px;height:48px;object-fit:contain}
+.cargo-product b{position:absolute;bottom:0;right:0;border-radius:6px;background:#68472a;color:#fff4d5;padding:1px 5px;font:800 14px system-ui}
+.cargo-controls{display:flex;gap:3px}.cargo-controls button{flex:1;padding:2px;min-width:0;min-height:27px;font:800 19px system-ui;display:flex;align-items:center;justify-content:center;gap:0}
+.cargo-controls button img{width:13px;height:14px;object-fit:contain}
+.truck-side .cargo-controls button img{transform:rotate(180deg)}
+.cargo-actions{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.cargo-actions button{position:relative;width:55px;height:47px}
+.cargo-actions button>img{width:100%;height:100%;object-fit:contain}
+.cargo-actions #clearCargo img{transform:rotate(180deg);width:32px}
+.cargo-actions #dispatchCargo img+img{position:absolute;right:-2px;bottom:-2px;width:25px;height:25px}
+.cargo-coins{display:flex;align-items:center;gap:4px;font:800 23px system-ui}.cargo-coins img{width:32px;height:32px}
+@media(max-width:480px){#dialog.cargo-dialog{padding:7px}.cargo-board{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:3px}.cargo-direction img{width:18px}.cargo-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.cargo-side{padding:4px}.cargo-sign{grid-template-columns:40px 1fr}.cargo-sign>img{width:40px;height:38px}}

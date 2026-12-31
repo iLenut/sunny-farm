@@ -93,9 +93,6 @@ export function drawMargins(c,w,h,scale,x,y){
  const fw=WIDTH*scale,fh=HEIGHT*scale;g.shadowColor='#080e0b99';g.shadowBlur=22;g.fillStyle='#19291e';g.fillRect(x-2,y-2,fw+4,fh+4);g.shadowBlur=0;g.strokeStyle='#a99a6d';g.lineWidth=1;g.strokeRect(x-.5,y-.5,fw+1,fh+1);surround={key,cv}}
  c.drawImage(surround.cv,0,0);
 }
-export function drawInteraction(c,hover,pressed){
- const h=pressed?.kind==='ground'?pressed:hover?.kind==='ground'?hover:null;if(!h)return;
- c.save();c.strokeStyle='#e7d8ac';c.lineWidth=1.5;c.beginPath();c.arc(h.x,h.y,12,0,Math.PI*2);c.stroke();c.restore()
-}
+// Cursor rendering is handled independently of sprite highlights.
 
 export function drawCollection(c,flights){for(const f of flights){const p=flightPose(f);const key=f.k==='fox'?'animals/fox':'goods/'+f.k;sprite(c,key,p.x,p.y+p.size*.42,p.size,p.size,false,p.alpha)}}

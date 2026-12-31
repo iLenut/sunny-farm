@@ -72,7 +72,7 @@ function readyProduct(c,o,t){
 export function draw(c,f,t,hover=null,pressed=null){hoverTarget=hover;activeTarget=pressed;if(!images.size)return;if(!backdrop&&images.has('terrain/farm_ground'))backdrop=scenery();if(backdrop)c.drawImage(backdrop,0,0);if(!f)return;
 // Warehouse capacity is visible even without opening its menu.
 warehouseGauge(c,f,t);
-sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);if(!f.refill&&!f.water){const urgent=t<(f.wellHintUntil||0);sprite(c,'ui/water',180,354,urgent?48:34,48,false,.8+.2*Math.sin(t*5),-Math.abs(Math.sin(t*4))*8);}
+sprite(c,f.upgrades.well===2?'upgrades/water_tower':'buildings/well',180,477,130,135,false,1,0,{kind:'fill'});wellGauge(c,f,t);if(!f.refill&&f.water<f.waterMax)price(c,180,509,10);if(!f.refill&&!f.water&&t<(f.wellHintUntil||0)){sprite(c,'ui/water',180,354,48,48,false,.8+.2*Math.sin(t*5),-Math.abs(Math.sin(t*4))*8);}
 for(let i=0;i<f.spec.unlock;i++){
  const x=320+160*i,m=f.machines[i],k=names[i],n=f.upgrades[k],r=f.recipe(i);
  sprite(c,m.owned&&(n||m.advanced)?'upgrades/'+k+'_'+Math.min(3,1+n+(m.advanced?1:0)):'buildings/'+k,x,588,150,130,false,m.owned?1:.48,0,{kind:'machine',key:i});

@@ -52,11 +52,14 @@ const hillsChallenges=[
 ];
 export const levels=[...original,...valley,...hills,...meadowChallenges,...valleyChallenges,...hillsChallenges].map((l,i)=>({...l,id:i+1,advanced:l.advanced||[],hatch:!!l.hatch,flour:!!l.flour}));
 export const chapters=[
- {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',map:'campaign/sunny_meadow',pins:[[15.7,83],[34.5,84],[40,64],[35.8,46],[52,60],[72,67],[72,39],[85,25]],start:0,end:8},
- {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25]],start:8,end:16},
- {name:'Market Hills',subtitle:'Build from almost nothing',icon:'buildings/warehouse',map:'campaign/market_hills',pins:[[14,82],[23,66],[41,86],[65,76],[86,67],[46,54],[68,33],[88,25]],start:16,end:24}
+ {name:'Sunny Meadow',subtitle:'First harvest',icon:'buildings/farmhouse',map:'campaign/sunny_meadow',pins:[[15.7,83],[34.5,84],[40,64],[35.8,46],[52,60],[72,67],[72,39],[85,25],[62,21],[46,24],[25,28],[12,51]],start:0,end:8},
+ {name:'Golden Valley',subtitle:'Master the market',icon:'buildings/market',map:'campaign/golden_valley',pins:[[15.7,83],[34.5,84],[28,50],[39,65],[52,60],[72,67],[72,39],[85,25],[62,20],[45,25],[23,29],[12,52]],start:8,end:16},
+ {name:'Market Hills',subtitle:'Build from almost nothing',icon:'buildings/warehouse',map:'campaign/market_hills',pins:[[14,82],[23,66],[41,86],[65,76],[86,67],[46,54],[68,33],[88,25],[52,22],[34,29],[15,39],[85,45]],start:16,end:24}
 ];
 export const chapterLevels=c=>[...Array.from({length:8},(_,k)=>c*8+k),...Array.from({length:4},(_,k)=>24+c*4+k)];
 export const chapterFor=i=>i>=24?Math.min(2,Math.floor((i-24)/4)):Math.max(0,chapters.findIndex(c=>i>=c.start&&i<c.end));
 export const missionOrder=chapters.flatMap((_,i)=>chapterLevels(i));
 export const nextMission=i=>missionOrder[missionOrder.indexOf(i)+1]??null;
+
+// Display consecutive campaign numbers while retaining the original save identifiers.
+export const missionNumber=i=>missionOrder.indexOf(i)+1;

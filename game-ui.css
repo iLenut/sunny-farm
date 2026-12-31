@@ -168,3 +168,13 @@
 .art-upgrades .upgrade-card button{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 10px;font:800 17px system-ui}
 .art-upgrades .upgrade-card button img{width:24px;height:24px;object-fit:contain}
 .upgrade-benefit{font:800 13px system-ui;color:#65421e;white-space:nowrap}
+
+/* Readable, text-free gameplay hints. */
+#tooltip{width:max-content;max-width:min(330px,calc(100vw - 20px));padding:9px 12px;background:#392a1af5}
+#tooltip .tip-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#tooltip .tip-row+.tip-row{margin-top:7px;padding-top:6px;border-top:1px solid #e8bb6440}
+#tooltip .tip-item{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+#tooltip .tip-item img{width:38px;height:38px;object-fit:contain}
+#tooltip .tip-item strong{font:800 16px system-ui;color:#fff4d8}
+#tooltip .tip-arrow{width:23px;height:23px;object-fit:contain}
+#tooltip .tip-row>span:not(.tip-item){font:800 20px system-ui;color:#ffdf91}

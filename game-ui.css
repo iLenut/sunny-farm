@@ -423,3 +423,12 @@
 
 /* Extra missions use a separate compact challenge trail, preserving map pins. */
 .challenge-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 0}.challenge-pin{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 5px!important;border:1px solid #e8c486!important;border-radius:8px!important;background:linear-gradient(#fff0c3,#d6ab6c)!important;color:#68411f!important;box-shadow:0 2px #98622e!important}.challenge-pin>img{width:20px;height:20px;object-fit:contain}.challenge-pin span,.challenge-pin small{display:flex;align-items:center;gap:2px;font-size:10px}.challenge-pin span img,.challenge-pin small img{width:13px;height:13px;object-fit:contain}.challenge-pin .unlit{filter:grayscale(1);opacity:.45}.challenge-pin:disabled{opacity:.55}.challenge-pin.complete{background:linear-gradient(#e1edaf,#a1bf69)!important}@media(max-height:500px){.challenge-strip{margin-top:3px}.challenge-pin{padding:2px!important}.challenge-pin span{display:none}}
+
+/* Three distinct visual signals: quantity badge, coin price, capacity blocks. */
+#dialog .cargo-product .cargo-qty{top:0;bottom:auto;right:0;min-width:1.55em;padding:2px 4px;box-sizing:border-box;text-align:center;background:#634326;border:1px solid #fff0c1;color:#fff8df;font:900 clamp(11px,2.1dvh,17px) system-ui;line-height:1.1;box-shadow:0 1px 2px #53351c55}
+#dialog .cargo-meta{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;line-height:1}
+#dialog .cargo-price{display:inline-flex;align-items:center;gap:2px;color:#754619;background:#ffe8a6;border:1px solid #d6aa59;border-radius:4px;padding:1px 3px;font:900 clamp(10px,1.9dvh,15px) system-ui}
+#dialog .cargo-price img{width:calc(var(--cargo-unit)*2.1);height:calc(var(--cargo-unit)*2.1);object-fit:contain}
+#dialog .cargo-space{display:inline-flex;align-items:center;justify-content:center;border-left:1px solid #bca27b;padding-left:4px;min-width:0}
+#dialog .cargo-space-blocks{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:1px;align-items:center}
+#dialog .cargo-space-blocks i{display:block;width:clamp(3px,.85dvh,6px);height:clamp(3px,.85dvh,6px);border:1px solid #587b80;background:#92b4b5;border-radius:1px;box-sizing:border-box}

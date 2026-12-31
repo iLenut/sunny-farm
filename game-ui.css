@@ -277,7 +277,7 @@
 .campaign-tab .chapter-lock{width:19px;height:19px;flex:none;margin-left:2px}
 #dialog .campaign-map{position:relative;aspect-ratio:504/211;border:4px solid #946035;border-radius:13px;overflow:hidden;box-shadow:0 4px 0 #c3975c,inset 0 0 15px #3c260f80}
 .campaign-map.chapter-1{background-color:#b6b16b}
-.campaign-map.chapter-1:before{content:'';position:absolute;inset:0;background:#f8bc4824;pointer-events:none}
+.campaign-map.chapter-1:before{content:none}
 .campaign-map-label{position:absolute;left:8px;top:8px;z-index:1;padding:5px 12px;border:1px solid #f4d58c;border-radius:8px;background:#5d4029de;color:#fff1ce;font:900 clamp(11px,2vw,17px) Georgia;box-shadow:0 2px 5px #0004}
 #dialog .campaign-pin{width:5.7%;min-width:28px;max-width:54px;aspect-ratio:1;border:3px solid #ffe4a3;box-shadow:0 3px 0 #79411b,0 3px 8px #0006;z-index:2;font:900 clamp(12px,2vw,22px) Georgia}
 #dialog .campaign-pin.current{z-index:3;box-shadow:0 3px 0 #79411b,0 0 0 4px #fff8ac,0 0 20px 5px #ffcf39;animation:campaign-current 1.8s ease-in-out infinite}
@@ -331,3 +331,9 @@
 #sound[data-enabled="true"] img,#campaignSound[data-enabled="true"] img,#soundToggle[data-enabled="true"] img{filter:none;opacity:1}
 #soundToggle[data-enabled="true"] .pause-switch{background:#75a944;border-color:#528330}
 #soundToggle[data-enabled="true"] .pause-switch:after{left:12px}
+
+/* Native 12:5 campaign illustrations; percentage markers stay attached to the artwork. */
+#dialog .campaign-map{aspect-ratio:12/5;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+#dialog .campaign-map .campaign-pin{width:5.2%;max-width:49px;min-width:25px;padding:0;line-height:1}
+#dialog .campaign-pin-stars{top:90%}
+.campaign-header>div:first-child{flex:1;min-width:0}

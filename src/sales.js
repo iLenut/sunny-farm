@@ -1,0 +1,1 @@
+export function cargoPlan(inventory,requested,capacity,goods){let count=0,value=0,items={};for(const k of Object.keys(goods)){let n=requested[k];if(!Number.isSafeInteger(n)||n<=0)continue;let qty=Math.min(n,inventory[k]||0,capacity-count);if(qty<=0)continue;items[k]=qty;count+=qty;value+=qty*goods[k][1]}return {items,count,value}}

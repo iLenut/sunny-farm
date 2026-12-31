@@ -1,6 +1,8 @@
 export function simulateCampaignLevel(Farm,level,seed,owned={}){
  let n=seed;const random=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296);const f=new Farm(level,random,owned);const goals=f.spec.goals,advanced=['pie','butter','yarn'];
  for(let ticks=0;ticks<10000&&f.status==='play';ticks++){
+ if(!f.animals.length&&!f.truck&&f.spec.animals.includes('hen')){if(f.cash>=65)f.buy('hen');else if(f.inventory.egg&&f.spec.hatch&&f.cash>=20)f.hatch();else if(f.incubatorReady)f.hatch();else if(f.count)f.sellCargo({...f.inventory})}if(f.incubatorReady)f.hatch();
+ const needed=[['hen','egg','cake','pie',65],['cow','milk','cheese','butter',180],['sheep','wool','cloth','yarn',230]];for(const [k,...rest] of needed){const cost=rest.pop();if(f.spec.animals.includes(k)&&rest.some(g=>(goals[g]||0)>(f.made[g]||0))&&!f.animals.some(a=>a.k===k)&&f.cash>=cost+10)f.buy(k)}
  f.tick(.25);for(const fox of [...f.foxes])for(let i=0;i<f.captureHits;i++)f.click(fox.x,fox.y);for(const d of [...f.drops])f.click(d.x,d.y,true);
  for(const a of f.animals)if(a.hunger<78&&f.water&&!f.grass.some(g=>g.hp>0&&Math.hypot(g.x-a.x,g.y-a.y)<35))f.plant(a.x,a.y);if(!f.water)f.fill();
  for(let i=0;i<f.spec.unlock;i++){const m=f.machines[i],base=['cake','cheese','cloth'][i],adv=advanced[i],need=(goals[base]||0)>(f.made[base]||0),advNeed=(goals[adv]||0)>(f.made[adv]||0);if(m.ready){f.machine(i);continue}if(m.time)continue;if(!m.owned){if(need||advNeed)f.machine(i);continue}if(advNeed&&f.spec.advanced.includes(i)&&!m.advanced)f.upgradeMachine(i);if(m.advanced)f.setStage(i,advNeed&&(i!==0||f.inventory.cake>0)?2:1);const r=f.recipe(i);if(advNeed&&i===0&&!f.inventory.flour)f.orderFlour();if((need||advNeed)&&f.inventory[r.input]&&(!r.extra||f.inventory[r.extra]))f.machine(i)}

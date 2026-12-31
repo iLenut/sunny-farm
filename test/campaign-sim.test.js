@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Farm,levels} from '../src/model.js';import {simulateCampaignLevel} from './helpers/campaign-sim.js';
+test('every mission is completable without permanent upgrades across multiple seeds',()=>{for(let i=0;i<levels.length;i++)for(const seed of [42,123,2026]){const f=simulateCampaignLevel(Farm,i,seed);assert.equal(f.status,'won', 'mission '+(i+1)+' seed '+seed);assert.ok(f.time<=f.spec.time*1.5)}});

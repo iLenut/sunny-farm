@@ -47,3 +47,6 @@ The farm uses a centered shell containing the top money, time, objectives, anima
 
 ## Audio assets
 Upload sound packs to `assets/audio/inbox/` with their original filenames and license files. See `assets/audio/README.md` for recommended sources. The current synthesized audio remains until recordings are selected and wired to events.
+
+## Campaign progression
+Eight missions now introduce features in order: eggs, bakery, dairy, incubator, sheep/weaver, pie and flour logistics, predators/butter, final yarn production. All unlocks are declared in the level specification. Permanent upgrades remain optional and future workshop/cage upgrades are gated by mission progress. A deterministic campaign simulation exercises the complete economy on three seeds per mission without upgrades; medal targets are based on simulated completion times, not a hard deadline. UI remains icon-first.

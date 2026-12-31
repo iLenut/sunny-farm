@@ -150,3 +150,21 @@
 #game-hud .mission-ribbon{top:calc(8 * var(--u));padding:calc(3 * var(--u)) calc(9 * var(--u));border-radius:8px;font-size:clamp(10px,calc(14 * var(--u)),18px);opacity:.85}
 #game-hud .game-tools{top:calc(76 * var(--u))}
 @media(max-width:600px) and (orientation:portrait){#game-hud #farm-top{top:calc(25 * var(--u));gap:calc(5 * var(--u))}#game-hud .game-tools{top:calc(-72 * var(--u))}}
+
+/* Campaign panels use existing game illustrations and numeric badges. */
+.mission-emblem,.upgrade-balance{display:flex;align-items:center;justify-content:center;gap:6px;font:900 28px Georgia;color:#664220;margin:0 auto 10px}
+.mission-emblem img,.upgrade-balance img{width:37px;height:37px;object-fit:contain}
+.mission-intro{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 15px}
+.mission-intro img{width:min(20%,100px);height:85px;object-fit:contain}
+.mission-medals{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.mission-medals span{display:flex;align-items:center;gap:2px;font:800 14px system-ui}
+.mission-medals img{width:19px;height:19px}
+.mission-actions{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}
+.mission-actions button{background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
+.mission-actions button img{width:64px;height:64px;object-fit:contain}
+.art-upgrades .upgrade-card{background:linear-gradient(#ffedc5,#d6af72);border:1px solid #b68b50;gap:5px}
+.art-upgrades .upgrade-card.locked{opacity:.55}
+.art-upgrades .upgrade-card>img{width:96px;height:83px;object-fit:contain}
+.art-upgrades .upgrade-card button{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 10px;font:800 17px system-ui}
+.art-upgrades .upgrade-card button img{width:24px;height:24px;object-fit:contain}
+.upgrade-benefit{font:800 13px system-ui;color:#65421e;white-space:nowrap}

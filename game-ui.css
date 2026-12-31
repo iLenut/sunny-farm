@@ -417,3 +417,6 @@
 #dialog .cargo-confirm-buttons img{width:100%;height:100%;object-fit:contain}
 @media(max-height:480px){#dialog.cargo-dialog{--cargo-unit:min(1vw,1.1dvh,6px)}#dialog .cargo-top{margin-bottom:3px}#dialog .cargo-actions{margin-top:4px}}
 @media(max-width:480px){#dialog.cargo-dialog{--cargo-unit:min(1.7vw,1.15dvh,6px)}#dialog .cargo-board{gap:3px}#dialog .cargo-tile{padding:2px}#dialog .cargo-controls{gap:2px}}
+
+/* Compact per-item space indicator alongside price. */
+.cargo-item-price{gap:2px;white-space:nowrap}.cargo-volume{display:inline-flex;align-items:center;gap:1px;margin-left:3px;padding-left:3px;border-left:1px solid #b78c55;color:#745331}.cargo-volume img{width:calc(var(--cargo-unit)*2);height:calc(var(--cargo-unit)*2);object-fit:contain}

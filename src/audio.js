@@ -85,10 +85,10 @@ export class AudioBank{
  }
  get state(){return this.muted?'off':this.error?'unavailable':this.context?.state==='running'?'on':'locked'}
  async unlock(){if(this.muted)return false;try{
- if(!this.context){this.context=this.makeAudio();this.master=this.context.createGain();this.master.gain.value=.85;this.master.connect(this.context.destination);this.context.onstatechange=()=>{this.onState(this.state);if(this.state==='on')this.syncLoops()}}
- if(this.context.state!=='running'){if(!this.pending)this.pending=Promise.resolve(this.context.resume()).finally(()=>this.pending=null);await this.pending}
+ if(!this.context||this.context.state==='closed'){this.pending=null;this.buffers.clear();this.prewarmed=false;this.context=this.makeAudio();this.master=this.context.createGain();this.master.gain.value=this.muted?0:.85;this.master.connect(this.context.destination);this.context.onstatechange=()=>{this.onState(this.state);if(this.state==='on')this.syncLoops()}}
+ if(this.context.state!=='running'){const attempt=Promise.resolve(this.context.resume());this.pending=attempt;try{await Promise.race([attempt,new Promise(resolve=>setTimeout(resolve,1500))])}finally{if(this.pending===attempt)this.pending=null}}
  this.error=null;this.onState(this.state);if(this.state!=='on')return false;
- if(!this.prewarmed){this.prewarmed=true;for(const [group,files] of Object.entries(clips))if(group!=='music'&&group!=='ambient'&&group!=='bear'&&group!=='dog')for(const file of files)this.load(file)}
+ if(!this.prewarmed){this.prewarmed=true;for(const group of ['click','pickup','coin','water','hen'])this.load(clips[group][0])}
  this.syncLoops();return true;
  }catch(e){this.error=String(e);this.onState(this.state);return false}}
  load(file){if(!this.buffers.has(file)){const pending=Promise.resolve().then(()=>this.fetchClip(file)).then(bytes=>this.context.decodeAudioData(bytes)).catch(()=>{if(this.buffers.get(file)===pending)this.buffers.delete(file);return null});this.buffers.set(file,pending)}return this.buffers.get(file)}
